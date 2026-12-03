@@ -11,7 +11,7 @@ export const guideTextEn = {
   },
   'compress-pdf-to-200kb': {
     title: 'How to compress a PDF to 200 KB (or any size)',
-    desc: 'Make a PDF smaller than a size limit, like 200 KB or 1 MB, for forms and job portals.',
+    desc: 'Reduce PDF size to 200 KB or 1 MB for forms and job portals. A free PDF compressor that works on your phone, no upload.',
     intro: 'Many websites, exam forms and job portals only accept a PDF under a size limit, such as 200 KB. The "Compress PDF to a size" tool tries stronger and stronger settings until your file is under the number you type.',
     steps: ['Open the Compress PDF to a size tool.', 'Add your PDF.', 'Type the size you need in KB. For 1 MB, type 1024.', 'Press the button. The tool tries lighter settings first and only goes stronger if it must.', 'Download the result and check that the pages are still easy to read.'],
     tips: ['PDFs made of scanned pictures shrink a lot. PDFs that are mostly text shrink very little, because text is already small.', 'The strongest setting turns pages into pictures, so you cannot select the text afterwards.', 'If the target cannot be reached, split the file into two parts or scan again at a lower quality.'],

@@ -1,4 +1,7 @@
 # Changelog
+## Growth pass 2: search wording
+- From Search Console (28 days): "compress pdf to 200kb" and similar get many views and no clicks. The 200 KB guide and tool page already existed, so only the descriptions were reworded ("reduce PDF size to 200 KB", "PDF compressor"). Split PDF title now also says "PDF cutter" (people search that). Position data was not seen, so the cause (low ranking vs weak snippet) is a guess.
+
 ## Growth pass 1: exact-size guides
 - 7 new guides (English and Hindi, 29 guides in all): PDF to 50 KB, 100 KB, 500 KB, 1 MB and photo to 20 KB, 100 KB, 200 KB. They aim at "compress to N KB" searches. Each has its own steps, tips and text, and links to the Compress PDF to Size or Image to Exact Size tool.
 - New: guideSizeList.js, guideSizeEn.js, guideSizeHi.js. They are merged into the existing guide lists, so the guides index, sitemap and prerender pick them up.
