@@ -48,5 +48,5 @@
 
 /* Longer written explanation under each tool */
 .about-section { display: grid; gap: 1.25rem; padding-top: 1.5rem; border-top: 1px solid var(--border); max-width: 46rem; }
-.about-block h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+.about-block h2, .about-block h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
 .about-block p { margin: 0; line-height: 1.7; }

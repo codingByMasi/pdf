@@ -1,4 +1,8 @@
 # Changelog
+## Growth pass 4: longer text on the 14 tool group pages
+- Each group page (Organize, Edit, Sign, Convert to PDF, and so on) now has two written sections, English and Hindi, in the page and in the built plain-HTML page. Reason: Search Console showed many of these pages as "Crawled, not indexed" because they were mostly lists of links.
+- New: src/shared/i18n/hubAboutEn.js, hubAboutHi.js and a test. Hindi wording needs a native speaker's check.
+
 ## Growth pass 3: size guides link to each other
 - Each size guide now lists the other guides for the same tool ("Other size guides"), in the page and in the built plain-HTML page, English and Hindi. Helps visitors and gives search engines a clear group.
 
