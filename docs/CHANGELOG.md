@@ -1,4 +1,8 @@
 # Changelog
+## Growth pass 5: Google Analytics
+- Google Analytics 4 (id in config.analytics) is added to every built page by scripts/analyticsSetup.js, with the security rules widened for it only. EEA, UK and Swiss visitors start with analytics cookies off. Privacy page updated in English and Hindi.
+- Not tested: real data arriving in Google Analytics (needs the live site), and whether the consent default is enough for every EU rule; ask a lawyer.
+
 ## Growth pass 4: longer text on the 14 tool group pages
 - Each group page (Organize, Edit, Sign, Convert to PDF, and so on) now has two written sections, English and Hindi, in the page and in the built plain-HTML page. Reason: Search Console showed many of these pages as "Crawled, not indexed" because they were mostly lists of links.
 - New: src/shared/i18n/hubAboutEn.js, hubAboutHi.js and a test. Hindi wording needs a native speaker's check.

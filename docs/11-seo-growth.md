@@ -36,9 +36,12 @@ Nobody can promise a Google ranking. This list does the honest things that help:
 - Backlinks that are fair: ask college and exam-help websites to link a guide; write a useful answer on Quora or StackExchange that links the guide; list the site in "free tools" lists. Do not buy links.
 - Keep adding guides. One honest guide per common question (for example "how to compress a PDF for a visa form") is the strongest long-term search help.
 
-## Counting visitors without cookies
-- Cloudflare Web Analytics is free, has no cookies and does not track people across sites. Turn it on in the Cloudflare dashboard (Analytics > Web Analytics) for the site. It adds one small script, so also allow `static.cloudflareinsights.com` in `public/_headers` (script-src and connect-src), and update the Privacy page to mention it. Do this only if you want counts; the site works fine without.
-- Files and text are never sent, with or without the counter.
+## Counting visitors (Google Analytics 4, built)
+- The measurement id is `config.analytics.measurementId` in src/config.js. The build step scripts/analyticsSetup.js adds the counter to every page and opens the security rules (CSP) just for Google's analytics addresses. An empty id turns it off.
+- For visitors from the EEA, UK and Switzerland, analytics cookies are off by default (Google consent mode); everyone else is counted normally. Google signals and ad personalisation are off.
+- Files and what people type in tools are never sent. In Google Analytics, Admin > Data streams > Enhanced measurement: switch off "File downloads" and "Site search" to be safe.
+- Privacy page (EN and HI) says Google Analytics is used. Have it checked by a lawyer (docs/10-legal.md).
+- Real visitor counts: Google Analytics "Realtime" report shows within a minute of a visit; the daily reports take about a day.
 
 ## Checks to repeat after every big change
 - `npm test`, `npm run build`.
