@@ -5,7 +5,7 @@ Status: `[x]` done and pushed, `[ ]` to do, `[-]` skipped (reason given). Tick i
 Every item must work fully in the browser, with no server and no upload.
 
 ## Left out on purpose (never to be built here)
-- [-] OCR (scanned PDF to text): big and slow in a browser, and it counts as an AI tool.
+- [x] OCR (Image to Text and Scanned PDF to Text, English and Hindi): built with tesseract.js, files hosted on our own site. Accuracy is lower than paid cloud OCR.
 - [-] Password lock and unlock for PDFs: ruled out earlier.
 - [-] Certified digital signatures: need a server and a trusted authority.
 - [-] AI background removal: needs an AI model. Only a simple colour-based remover may be built (weak, stated on its page).
@@ -156,7 +156,7 @@ Not built unless the owner asks.
 ## Q. From the pdf24 comparison
 - [x] Invert colours, Halve pages, Poster, PDF overlay, Assemble PDF
 - [x] Make PDF fillable
-- [ ] Ideas not built yet: SVG to PDF/PNG, TIFF to PDF (needs a small MIT library), PDF to SVG, Print PDF. Not possible in the browser: Word/Excel/PowerPoint conversions, PDF/A, passwords, OCR.
+- [ ] Ideas not built yet: SVG to PDF/PNG, TIFF to PDF (needs a small MIT library), PDF to SVG, Print PDF. Not possible in the browser: Word/Excel/PowerPoint conversions, PDF/A, passwords.
 
 ## Launch (not tools, matters most)
 - [ ] Deploy per docs/05-deploy.md, set siteUrl and contactEmail in src/config.js, have Privacy and Terms reviewed (docs/10-legal.md), test on real phones and in Firefox and Safari.

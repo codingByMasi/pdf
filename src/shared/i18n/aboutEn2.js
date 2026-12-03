@@ -73,7 +73,7 @@ export const aboutEn2 = {
   "tool.pdfToText.about1h": "What PDF to Text does",
   "tool.pdfToText.about1p": "PDF to Text pulls the words out of a PDF and saves them as a plain text file. You can then paste them into a document, search them, translate them or edit them. It works well on PDFs made from a word processor or a website.",
   "tool.pdfToText.about2h": "Why a scan gives no text",
-  "tool.pdfToText.about2p": "A scanned PDF only holds pictures of words, not the words themselves. A browser cannot read those without OCR, and this site does not offer OCR. If the result is empty, that is usually the reason. Tables and columns come out as lines of text, so the layout may need tidying.",
+  "tool.pdfToText.about2p": "A scanned PDF only holds pictures of words, not the words themselves. Reading them needs OCR, which is a different tool on this site: Scanned PDF to Text. If the result here is empty, that is usually the reason. Tables and columns come out as lines of text, so the layout may need tidying.",
   "tool.pdfToText.about3h": "Private by design",
   "tool.pdfToText.about3p": "Reading the text happens in your browser, so a contract, a letter or a report is never uploaded. Check the result for odd line breaks, especially in Hindi, and fix them in your own editor. Pictures in the PDF are not part of the text file.",
 

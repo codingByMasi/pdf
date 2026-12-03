@@ -32,7 +32,7 @@ Legend: built = works now. Planned steps: (b) Organize, (c) Convert and PDF to I
 | 24 | Compress PDF | Compress | built (basic, plus a strongest option) | compress |
 | 25 | PDF Scanner | Scan | built | scanner |
 
-Not built, on purpose (need a server or a paid service): PDF to Word/Excel/PPT, Word/Excel/PPT to PDF, ODT/ODS/ODP/RTF/HWP/EPUB/Pages to PDF, OCR, PDF/A, AI tools, Translate, password Unlock/Protect, Request Signatures, Share PDF.
+Not built, on purpose (need a server or a paid service): PDF to Word/Excel/PPT, Word/Excel/PPT to PDF, ODT/ODS/ODP/RTF/HWP/EPUB/Pages to PDF, PDF/A, AI tools, Translate, password Unlock/Protect, Request Signatures, Share PDF.
 
 ## Screens
 - Home: tools grouped by category, a search box (matches name and description in the chosen language), "Your files never leave your device."
