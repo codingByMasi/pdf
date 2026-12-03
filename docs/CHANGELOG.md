@@ -1,4 +1,7 @@
 # Changelog
+## AdSense content pass 3: the last 93 tool pages
+- Every tool page now has written text (aboutEn3.js, aboutHi3.js, built from the rows files by buildAbout.js): two short sections for the 93 smaller tools. A check of the built pages shows every tool page has at least about 970 characters of readable text. English and Hindi.
+- Still short on purpose or by nature: Contact, and the category pages (about 400 to 550 characters). Hindi text unchecked by a native speaker.
 ## AdSense content pass 2: 25 more tools and all 22 guides
 - 25 more tool pages got the three-section text (aboutEn2.js, aboutHi2.js). Every guide got a "more help" section with two paragraphs (guideMoreEn.js, guideMoreHi.js). English and Hindi. The text is also in the plain HTML made at build.
 - Still thin: about 90 smaller tool pages, the category pages and the Hindi text is unchecked by a native speaker.

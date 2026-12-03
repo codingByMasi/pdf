@@ -7,7 +7,7 @@ export function ToolAbout({ toolId }) {
   return (
     <section className="about-section" aria-labelledby="about-heading">
       <h2 id="about-heading" className="visually-hidden">{t('tool.aboutTitle')}</h2>
-      {[1, 2, 3].map((n) => (
+      {[1, 2, 3].filter((n) => t(`tool.${toolId}.about${n}h`) !== `tool.${toolId}.about${n}h`).map((n) => (
         <div key={n} className="about-block">
           <h3>{t(`tool.${toolId}.about${n}h`)}</h3>
           <p>{t(`tool.${toolId}.about${n}p`)}</p>

@@ -1,6 +1,7 @@
 // English text for the whole site. Keys must match the other language file.
 import { aboutEn } from './aboutEn.js';
 import { aboutEn2 } from './aboutEn2.js';
+import { aboutEn3 } from './aboutEn3.js';
 export const en = {
   "nav.skip": "Skip to main content",
   "nav.home": "Go to the home page",
@@ -3048,4 +3049,5 @@ export const en = {
   "fillable.note": "Blue boxes show where the fill-in fields will be. They do not change your original page. Fields on turned pages may need a check.",
   ...aboutEn,
   ...aboutEn2,
+  ...aboutEn3,
 };
