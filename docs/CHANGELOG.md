@@ -1,4 +1,11 @@
 # Changelog
+## Growth pass 7: easier start and next steps
+- After comparing the live Merge PDF pages of iLovePDF, Smallpdf and PDF24 with ours: all three have one big filled "choose files" button as the focus. Ours was a small outline button. It is now a large filled button.
+- On phones and tablets the "Drop your files here" line is hidden (nobody drags files on a phone); the button and the privacy line stay.
+- The "Add to favourites" button is now a small star next to the title, so the file box starts higher.
+- After a file is ready, 3 links show what people often do next (Compress PDF first, then tools of the same group).
+- Checked at 320, 390 and 1440 px in Chrome only; no sideways scroll. Not checked in other browsers.
+
 ## Growth pass 6: format pages
 - New pages PNG to PDF, JPEG to PDF, WebP to PDF and HEIC to PDF (own address, title, steps, questions and three written sections, English and Hindi). They use the same screen as JPG to PDF. Reason: people search for each file type by name.
 - Also added the share pictures that were missing for 8 older tools (Invert, Halve, Poster, Assemble, Make Fillable, PDF Layer and others).

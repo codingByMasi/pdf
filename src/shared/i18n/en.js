@@ -362,6 +362,7 @@ export const en = {
   "download.title": "Your file is ready",
   "download.doneText": "It was made on your device. Nothing was uploaded.",
   "download.startOver": "Start over",
+  "next.heading": "What would you like to do next?",
   "tool.howKicker": "Easy as 1, 2, 3",
   "tool.faqKicker": "Good to know",
   "tool.faqText": "Short answers to common questions.",

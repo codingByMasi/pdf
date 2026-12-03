@@ -34,7 +34,7 @@ export function DropZone({ kind, multiple, disabled, compact, onFiles }) {
       <p className="drop-title">{t('drop.title')}</p>
       <p className="drop-hint">{t(`drop.${kind}Hint`)}</p>
       <p className="drop-private"><Icon name="lock" size={16} />{t('drop.private')}</p>
-      <Button variant="secondary" disabled={disabled} onClick={() => inputRef.current.click()}>
+      <Button variant={compact ? 'secondary' : 'primary'} className="drop-choose" disabled={disabled} onClick={() => inputRef.current.click()}>
         {t(multiple ? 'drop.choose' : 'drop.chooseOne')}
       </Button>
       <input
