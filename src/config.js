@@ -16,5 +16,6 @@ export const config = {
     maxFiles: 50,
     maxThumbPages: 150,
     maxImagePages: 100,
+    maxOcrPages: 30,
   },
 };
