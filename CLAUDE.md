@@ -24,7 +24,7 @@ More tools and features were asked for later. The master checklist with status i
 - Compress: 24 Compress PDF (basic: re-save and shrink embedded images; say honestly it helps little on text-only PDFs).
 - Scan: 25 PDF Scanner (phone camera or photos to PDF, with crop and rotate).
 
-NOT BUILT (need a server or a paid service, never add): PDF to Word/Excel/PPT, Word/Excel/PPT to PDF, ODT/ODS/ODP/RTF/HWP/EPUB/Pages to PDF, OCR, PDF/A, all AI tools, Translate, Unlock/Protect with passwords, Request Signatures, Share PDF.
+NOT BUILT (need a server or a paid service, never add): PDF to Word/Excel/PPT, Word/Excel/PPT to PDF, ODT/ODS/ODP/RTF/HWP/EPUB/Pages to PDF, PDF/A, all AI tools, Translate, Unlock/Protect with passwords, Request Signatures, Share PDF.
 
 ## Tool structure
 - Each tool is its own folder: src/features/tools/<toolName>/.

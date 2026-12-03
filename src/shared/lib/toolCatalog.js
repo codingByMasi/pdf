@@ -31,6 +31,8 @@ export const tools = [
   { id: 'pdfToPng', path: '/pdf-to-png', category: 'toImage', icon: 'image', kind: 'pdf', multiple: false, format: 'png' },
   { id: 'flatten', path: '/flatten-pdf', category: 'protect', icon: 'layers', kind: 'pdf', multiple: false },
   { id: 'compress', path: '/compress-pdf', category: 'compress', icon: 'compress', kind: 'pdf', multiple: false },
+  { id: 'imageToText', path: '/image-to-text', category: 'scan', icon: 'text', kind: 'image', multiple: true },
+  { id: 'ocrPdf', path: '/ocr-pdf', category: 'scan', icon: 'text', kind: 'pdf', multiple: false },
   { id: 'scanner', path: '/pdf-scanner', category: 'scan', icon: 'scan', kind: 'image', multiple: true },
   { id: 'reverse', path: '/reverse-pdf-pages', category: 'organize', icon: 'reverse', kind: 'pdf', multiple: false },
   { id: 'duplicate', path: '/duplicate-pdf-pages', category: 'organize', icon: 'copy', kind: 'pdf', multiple: false },

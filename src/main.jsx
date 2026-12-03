@@ -8,6 +8,7 @@ import './styles/layout.css';
 import './styles/home.css';
 import './styles/tool.css';
 import './styles/components.css';
+import './styles/ocr.css';
 import './styles/images.css';
 import './styles/text.css';
 import './styles/editor.css';

@@ -1,5 +1,6 @@
 // English text for the whole site. Keys must match the other language file.
 import { formatPagesEn } from './formatPagesEn.js';
+import { ocrTextEn } from './ocrTextEn.js';
 import { hubAboutEn } from './hubAboutEn.js';
 import { aboutEn } from './aboutEn.js';
 import { aboutEn2 } from './aboutEn2.js';
@@ -1748,7 +1749,7 @@ export const en = {
   "help.s4.h": "\"This file is too big\" or the page is slow",
   "help.s4.p": "Everything runs on your own device, so a very big file needs a lot of memory. Close other tabs, try on a computer instead of an old phone, or split the file into smaller parts first.",
   "help.s5.h": "\"No readable text\" or the text cannot be selected",
-  "help.s5.p": "Some PDFs are only pictures of paper (scans). They have no real text, so tools that read text cannot work on them. We do not offer text reading from pictures (OCR). If you have the original Word or other file, make a new PDF from it.",
+  "help.s5.p": "Some PDFs are only pictures of paper (scans). They have no real text, so tools that read text cannot work on them. To get words out of a scan, use Scanned PDF to Text (OCR), which reads English and Hindi but can make mistakes. If you have the original Word or other file, a new PDF from it is better.",
   "help.s6.h": "Question marks in my new PDF",
   "help.s6.p": "Our tools write English and Hindi. Letters from other languages, and some rare symbols, cannot be drawn and are shown as a question mark. The tool tells you how many were replaced.",
   "help.s7.h": "Where did my download go?",
@@ -2124,7 +2125,7 @@ export const en = {
   "tool.pdfToText.faq1q": "Is my file uploaded?",
   "tool.pdfToText.faq1a": "No. Everything happens inside your browser. Your file never leaves your device.",
   "tool.pdfToText.faq2q": "Why is my text empty?",
-  "tool.pdfToText.faq2a": "If the PDF is a scan, it only holds pictures of words, and a browser cannot read those without OCR, which this site does not offer.",
+  "tool.pdfToText.faq2a": "If the PDF is a scan, it only holds pictures of words, and the words need OCR. Use the Scanned PDF to Text tool on this site for that.",
   "tool.markdownToPdf.name": "Markdown to PDF",
   "tool.markdownToPdf.desc": "Turn Markdown text into a clean PDF.",
   "tool.markdownToPdf.step1": "Add a Markdown file, or paste your text.",
@@ -3056,4 +3057,5 @@ export const en = {
   ...aboutEn3,
   ...hubAboutEn,
   ...formatPagesEn,
+  ...ocrTextEn,
 };

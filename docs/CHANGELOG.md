@@ -1,4 +1,11 @@
 # Changelog
+## Growth pass 8: OCR (text from pictures)
+- New tools Image to Text and Scanned PDF to Text. They read English, Hindi or both, show the text to copy and offer a .txt download. All work happens in the browser; the reading program and language files are hosted on our own site under /ocr (about 16 MB, loaded only when the tool is used).
+- PDF input reads the first 30 pages (config.limits.maxOcrPages).
+- Security rule widened by one word: script-src now has 'wasm-unsafe-eval' so WebAssembly can run.
+- Updated the older texts that said OCR is not offered (PDF to Text, Help, CLAUDE.md, roadmap).
+- Not tested yet: Firefox, Safari, phones. Accuracy on Hindi is lower than English.
+
 ## Growth pass 7: easier start and next steps
 - After comparing the live Merge PDF pages of iLovePDF, Smallpdf and PDF24 with ours: all three have one big filled "choose files" button as the focus. Ours was a small outline button. It is now a large filled button.
 - On phones and tablets the "Drop your files here" line is hidden (nobody drags files on a phone); the button and the privacy line stay.
