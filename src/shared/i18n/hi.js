@@ -1,4 +1,5 @@
 // Hindi text for the whole site. Keys must match the other language file.
+import { formatPagesHi } from './formatPagesHi.js';
 import { hubAboutHi } from './hubAboutHi.js';
 import { aboutHi } from './aboutHi.js';
 import { aboutHi2 } from './aboutHi2.js';
@@ -3053,4 +3054,5 @@ export const hi = {
   ...aboutHi2,
   ...aboutHi3,
   ...hubAboutHi,
+  ...formatPagesHi,
 };

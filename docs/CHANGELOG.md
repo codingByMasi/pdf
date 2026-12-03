@@ -1,4 +1,9 @@
 # Changelog
+## Growth pass 6: format pages
+- New pages PNG to PDF, JPEG to PDF, WebP to PDF and HEIC to PDF (own address, title, steps, questions and three written sections, English and Hindi). They use the same screen as JPG to PDF. Reason: people search for each file type by name.
+- Also added the share pictures that were missing for 8 older tools (Invert, Halve, Poster, Assemble, Make Fillable, PDF Layer and others).
+- HEIC still only works in browsers that can open HEIC (mainly Safari); the page says so.
+
 ## Growth pass 5: Google Analytics
 - Google Analytics 4 (id in config.analytics) is added to every built page by scripts/analyticsSetup.js, with the security rules widened for it only. EEA, UK and Swiss visitors start with analytics cookies off. Privacy page updated in English and Hindi.
 - Not tested: real data arriving in Google Analytics (needs the live site), and whether the consent default is enough for every EU rule; ask a lawyer.
