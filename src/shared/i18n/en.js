@@ -1444,6 +1444,7 @@ export const en = {
   "guides.tipsHeading": "Good to know",
   "guides.openTool": "Open the tool: {tool}",
   "guides.all": "All guides",
+  "guides.sameToolHeading": "Other size guides",
   "guides.updated": "Last checked: {date}",
   "guides.read": "Read the guide",
   "guides.forTool": "Guide: {title}",

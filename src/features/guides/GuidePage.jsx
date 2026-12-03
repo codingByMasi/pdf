@@ -5,7 +5,7 @@ import { Link } from '../../shared/ui/Link.jsx';
 import { Icon } from '../../shared/ui/Icon.jsx';
 import { findToolById } from '../../shared/lib/toolCatalog.js';
 import { ShareLine } from '../../shared/ui/ShareLine.jsx';
-import { guidesPath, GUIDE_DATE } from './guideList.js';
+import { guides, guidesPath, GUIDE_DATE } from './guideList.js';
 import { guideTextFor, guideMoreFor } from './guideText.js';
 
 export function GuidePage({ guide }) {
@@ -13,6 +13,7 @@ export function GuidePage({ guide }) {
   const text = guideTextFor(lang, guide.slug);
   const more = guideMoreFor(lang, guide.slug);
   const tool = findToolById(guide.tool);
+  const same = guides.filter((x) => x.tool === guide.tool && x.slug !== guide.slug);
   usePageMeta({ title: text.title, description: text.desc, path: guide.path, image: guide.tool });
   return (
     <article className="info-page guide-page">
@@ -42,6 +43,12 @@ export function GuidePage({ guide }) {
           <section>
             <h2>{more.h}</h2>
             {more.p.map((para, i) => <p key={i}>{para}</p>)}
+          </section>
+        ) : null}
+        {same.length ? (
+          <section>
+            <h2>{t('guides.sameToolHeading')}</h2>
+            <ul className="guide-tips">{same.map((x) => <li key={x.slug}><Link to={x.path}>{guideTextFor(lang, x.slug).title}</Link></li>)}</ul>
           </section>
         ) : null}
         <p className="guide-date">{t('guides.updated', { date: GUIDE_DATE })}</p>
