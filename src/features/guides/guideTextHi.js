@@ -1,5 +1,7 @@
 // Hindi text of the how-to guides. Same guides and same order of steps as guideTextEn.js.
+import { guideSizeTextHi } from './guideSizeHi.js';
 export const guideTextHi = {
+  ...guideSizeTextHi,
   'merge-pdf-on-iphone': {
     title: 'iPhone या Android फ़ोन पर PDF फ़ाइलें कैसे जोड़ें',
     desc: 'बिना ऐप डाउनलोड किए फ़ोन पर दो या ज़्यादा PDF को एक फ़ाइल में जोड़ें। मुफ़्त और निजी।',

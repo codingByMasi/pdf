@@ -1,5 +1,7 @@
 // English text of the how-to guides. Each guide: title, desc, intro, steps (list), tips (list).
+import { guideSizeTextEn } from './guideSizeEn.js';
 export const guideTextEn = {
+  ...guideSizeTextEn,
   'merge-pdf-on-iphone': {
     title: 'How to merge PDF files on an iPhone or Android phone',
     desc: 'Join two or more PDFs into one file on your phone without installing an app. Free and private.',
