@@ -1,6 +1,7 @@
 // Hindi text for the whole site. Keys must match the other language file.
 import { aboutHi } from './aboutHi.js';
 import { aboutHi2 } from './aboutHi2.js';
+import { aboutHi3 } from './aboutHi3.js';
 export const hi = {
   "nav.skip": "मुख्य भाग पर जाएँ",
   "nav.home": "होम पेज पर जाएँ",
@@ -3048,4 +3049,5 @@ export const hi = {
   "fillable.note": "नीले बॉक्स दिखाते हैं कि भरने वाले फ़ील्ड कहाँ होंगे। वे आपका असली पेज नहीं बदलते। घुमाए हुए पेज पर फ़ील्ड जाँच लें।",
   ...aboutHi,
   ...aboutHi2,
+  ...aboutHi3,
 };
