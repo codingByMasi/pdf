@@ -1,6 +1,7 @@
 // English text for the whole site. Keys must match the other language file.
 import { formatPagesEn } from './formatPagesEn.js';
 import { ocrTextEn } from './ocrTextEn.js';
+import { calcTextEn } from './calcTextEn.js';
 import { hubAboutEn } from './hubAboutEn.js';
 import { aboutEn } from './aboutEn.js';
 import { aboutEn2 } from './aboutEn2.js';
@@ -3058,4 +3059,5 @@ export const en = {
   ...hubAboutEn,
   ...formatPagesEn,
   ...ocrTextEn,
+  ...calcTextEn,
 };

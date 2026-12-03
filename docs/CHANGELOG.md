@@ -1,4 +1,9 @@
 # Changelog
+## Growth pass 9: India calculators
+- New tools CGPA to Percentage (CBSE x 9.5, plain x 10, Mumbai University), SIP Calculator and Compound Interest Calculator, English and Hindi, each with its own address, steps, questions and three written sections.
+- Also added the share pictures for the two OCR tools, which were missing.
+- Honest limits: CGPA rules differ by board and university, so the page says to use the official rule for forms. SIP assumes a fixed return and is not financial advice. Checked in Chrome only.
+
 ## Growth pass 8: OCR (text from pictures)
 - New tools Image to Text and Scanned PDF to Text. They read English, Hindi or both, show the text to copy and offer a .txt download. All work happens in the browser; the reading program and language files are hosted on our own site under /ocr (about 16 MB, loaded only when the tool is used).
 - PDF input reads the first 30 pages (config.limits.maxOcrPages).
