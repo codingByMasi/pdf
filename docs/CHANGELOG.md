@@ -1,4 +1,7 @@
 # Changelog
+## Growth pass 3: size guides link to each other
+- Each size guide now lists the other guides for the same tool ("Other size guides"), in the page and in the built plain-HTML page, English and Hindi. Helps visitors and gives search engines a clear group.
+
 ## Growth pass 2: search wording
 - From Search Console (28 days): "compress pdf to 200kb" and similar get many views and no clicks. The 200 KB guide and tool page already existed, so only the descriptions were reworded ("reduce PDF size to 200 KB", "PDF compressor"). Split PDF title now also says "PDF cutter" (people search that). Position data was not seen, so the cause (low ranking vs weak snippet) is a guess.
 

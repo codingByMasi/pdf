@@ -1444,6 +1444,7 @@ export const hi = {
   "guides.tipsHeading": "ध्यान रखें",
   "guides.openTool": "टूल खोलें: {tool}",
   "guides.all": "सारी गाइड",
+  "guides.sameToolHeading": "दूसरे आकार की गाइड",
   "guides.updated": "आख़िरी जाँच: {date}",
   "guides.read": "गाइड पढ़ें",
   "guides.forTool": "गाइड: {title}",
