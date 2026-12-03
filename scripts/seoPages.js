@@ -36,10 +36,12 @@ export function describeRoute(route, text, config, lang = 'en') {
     const steps = [1, 2, 3].map((n) => t(`${p}step${n}`));
     const faq = [1, 2].map((n) => ({ q: t(`${p}faq${n}q`), a: t(`${p}faq${n}a`) }));
     const guide = guides.find((g) => g.tool === route.id);
+    const about = text[`${p}about1h`] ? [1, 2, 3].map((n) => `<h3>${h(t(`${p}about${n}h`))}</h3><p>${h(t(`${p}about${n}p`))}</p>`).join('') : '';
     const same = tools.filter((x) => x.category === tool.category && x.id !== tool.id).slice(0, 4);
     const body =
       `<h1>${h(t(`${p}name`))}</h1><p>${h(t(`${p}desc`))}</p>` +
       `<h2>${h(t('tool.howTo'))}</h2><ol>${steps.map((s) => `<li>${h(s)}</li>`).join('')}</ol>` +
+      about +
       `<h2>${h(t('tool.faq'))}</h2>${faq.map(({ q, a }) => `<h3>${h(q)}</h3><p>${h(a)}</p>`).join('')}` +
       (guide ? `<p>${link(guide.path, t('guides.forTool', { title: guideTexts[lang][guide.slug].title }))}</p>` : '') +
       `<h2>${h(t('related.heading'))}</h2>${list(same.map((x) => `<li>${link(x.path, t(`tool.${x.id}.name`))}</li>`))}` +
