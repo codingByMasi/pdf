@@ -1,4 +1,5 @@
 // Hindi text for the whole site. Keys must match the other language file.
+import { formatPagesHi } from './formatPagesHi.js';
 import { hubAboutHi } from './hubAboutHi.js';
 import { aboutHi } from './aboutHi.js';
 import { aboutHi2 } from './aboutHi2.js';
@@ -360,6 +361,7 @@ export const hi = {
   "progress.keepOpen": "कृपया यह टैब खुला रखें।",
   "download.title": "आपकी फ़ाइल तैयार है",
   "download.doneText": "यह आपके डिवाइस पर बनी है। कुछ भी अपलोड नहीं हुआ।",
+  "next.heading": "अब आगे क्या करना चाहेंगे?",
   "download.startOver": "फिर से शुरू करें",
   "tool.howKicker": "बहुत आसान",
   "tool.faqKicker": "जानने लायक",
@@ -3053,4 +3055,5 @@ export const hi = {
   ...aboutHi2,
   ...aboutHi3,
   ...hubAboutHi,
+  ...formatPagesHi,
 };

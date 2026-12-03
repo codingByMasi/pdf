@@ -37,8 +37,8 @@ export function ToolPage({ tool }) {
         <div>
           <h1>{name}</h1>
           <p>{t(`tool.${tool.id}.desc`)}</p>
-          <FavouriteButton toolId={tool.id} />
         </div>
+        <FavouriteButton toolId={tool.id} />
       </section>
       <Suspense fallback={<div className="screen-loading"><StatusMessage kind="info">{t('tool.loading')}</StatusMessage></div>}>
         <Screen tool={tool} />

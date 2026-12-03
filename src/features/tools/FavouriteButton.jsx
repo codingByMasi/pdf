@@ -8,8 +8,8 @@ export function FavouriteButton({ toolId }) {
   const { favourites, toggleFavourite } = useToolMemory();
   const on = favourites.includes(toolId);
   return (
-    <button type="button" className="fav-button" aria-pressed={on} onClick={() => toggleFavourite(toolId)}>
-      <Icon name="star" size={18} /> {t(on ? 'fav.remove' : 'fav.add')}
+    <button type="button" className="fav-button" aria-pressed={on} onClick={() => toggleFavourite(toolId)} aria-label={t(on ? 'fav.remove' : 'fav.add')} title={t(on ? 'fav.remove' : 'fav.add')}>
+      <Icon name="star" size={22} />
     </button>
   );
 }

@@ -7,6 +7,7 @@ import { DropZone } from '../../shared/ui/DropZone.jsx';
 import { FileList } from '../../shared/ui/FileList.jsx';
 import { ProgressBar } from '../../shared/ui/ProgressBar.jsx';
 import { StatusMessage } from '../../shared/ui/StatusMessage.jsx';
+import { NextSteps } from './NextSteps.jsx';
 
 export function ToolWorkspace({ tool, selection, job, reorderable, hasFiles = true, children, action, error }) {
   const { t } = useI18n();
@@ -36,6 +37,7 @@ export function ToolWorkspace({ tool, selection, job, reorderable, hasFiles = tr
       ) : null}
       {job.busy ? <ProgressBar value={job.progress} /> : null}
       {job.result ? <DownloadButton blob={job.result.blob} fileName={job.result.fileName} onStartOver={selection.clear} /> : null}
+      {job.result ? <NextSteps tool={tool} /> : null}
       {job.result?.noteKey ? <StatusMessage kind="info">{t(job.result.noteKey, job.result.noteVars)}</StatusMessage> : null}
     </section>
   );

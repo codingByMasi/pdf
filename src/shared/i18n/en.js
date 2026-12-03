@@ -1,4 +1,5 @@
 // English text for the whole site. Keys must match the other language file.
+import { formatPagesEn } from './formatPagesEn.js';
 import { hubAboutEn } from './hubAboutEn.js';
 import { aboutEn } from './aboutEn.js';
 import { aboutEn2 } from './aboutEn2.js';
@@ -361,6 +362,7 @@ export const en = {
   "download.title": "Your file is ready",
   "download.doneText": "It was made on your device. Nothing was uploaded.",
   "download.startOver": "Start over",
+  "next.heading": "What would you like to do next?",
   "tool.howKicker": "Easy as 1, 2, 3",
   "tool.faqKicker": "Good to know",
   "tool.faqText": "Short answers to common questions.",
@@ -3053,4 +3055,5 @@ export const en = {
   ...aboutEn2,
   ...aboutEn3,
   ...hubAboutEn,
+  ...formatPagesEn,
 };
