@@ -1,4 +1,7 @@
 # Changelog
+## AdSense content pass 2: 25 more tools and all 22 guides
+- 25 more tool pages got the three-section text (aboutEn2.js, aboutHi2.js). Every guide got a "more help" section with two paragraphs (guideMoreEn.js, guideMoreHi.js). English and Hindi. The text is also in the plain HTML made at build.
+- Still thin: about 90 smaller tool pages, the category pages and the Hindi text is unchecked by a native speaker.
 ## AdSense content pass 1: longer text on 16 tool pages
 - Why: a check of the live site showed most tool pages had only about 500 characters of text, which AdSense can call "low value". 16 main tools now have three written sections each (about 190 words): what it does, tips, limits and privacy. English and Hindi.
 - New: ToolAbout.jsx, aboutEn.js, aboutHi.js. The plain-HTML pages made at build (scripts/seoPages.js) include the text too, so crawlers that do not run scripts see it.

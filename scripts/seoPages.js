@@ -4,6 +4,7 @@ import { pageTitle } from '../src/shared/lib/pageTitle.js';
 import { guides, guidesPath, GUIDE_DATE } from '../src/features/guides/guideList.js';
 import { guideTextEn } from '../src/features/guides/guideTextEn.js';
 import { guideTextHi } from '../src/features/guides/guideTextHi.js';
+import { guideMoreFor } from '../src/features/guides/guideText.js';
 import { hubs, hubForCategory } from '../src/features/hubs/hubList.js';
 import { escapeHtml as h, fill, urlFor } from './seoShared.js';
 import { guideGraph, homeGraph, listGraph, toolGraph } from './seoSchema.js';
@@ -61,11 +62,12 @@ export function describeRoute(route, text, config, lang = 'en') {
   }
   if (route.kind === 'guide') {
     const g = guideTexts[lang][route.id];
+    const more = guideMoreFor(lang, route.id);
     const tool = tools.find((x) => x.id === route.tool);
     const parents = [{ name: t('guides.title'), url: urlFor(config, lang, guidesPath) }];
     const body =
       `<h1>${h(g.title)}</h1><p>${h(g.intro)}</p><h2>${h(t('guides.stepsHeading'))}</h2><ol>${g.steps.map((s) => `<li>${h(s)}</li>`).join('')}</ol>` +
-      `<p>${link(tool.path, t('guides.openTool', { tool: t(`tool.${tool.id}.name`) }))}</p><h2>${h(t('guides.tipsHeading'))}</h2>${list(g.tips.map((s) => `<li>${h(s)}</li>`))}`;
+      `<p>${link(tool.path, t('guides.openTool', { tool: t(`tool.${tool.id}.name`) }))}</p><h2>${h(t('guides.tipsHeading'))}</h2>${list(g.tips.map((s) => `<li>${h(s)}</li>`))}${more ? `<h2>${h(more.h)}</h2>${more.p.map((x) => `<p>${h(x)}</p>`).join('')}` : ''}`;
     return out(g.title, g.desc, body, guideGraph({ ...base, name: g.title, description: g.desc, parents }, g.steps, GUIDE_DATE), route.tool);
   }
   const p = `${route.id}.`;
