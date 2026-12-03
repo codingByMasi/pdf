@@ -12,6 +12,7 @@ import { noticeFor } from '../../shared/lib/toolNotices.js';
 import { toolScreens } from './toolRegistry.js';
 import { HowToSteps } from './HowToSteps.jsx';
 import { FaqList } from './FaqList.jsx';
+import { ToolAbout } from './ToolAbout.jsx';
 import { hubForCategory } from '../hubs/hubList.js';
 import { RelatedTools } from './RelatedTools.jsx';
 import { FavouriteButton } from './FavouriteButton.jsx';
@@ -45,6 +46,7 @@ export function ToolPage({ tool }) {
       {noticeFor(tool.id) ? <p className="legal-note">{t(noticeFor(tool.id))}</p> : null}
       <TrustRow />
       <HowToSteps toolId={tool.id} />
+      <ToolAbout toolId={tool.id} />
       <FaqList toolId={tool.id} />
       <ShareLine title={name} />
       <RelatedTools tool={tool} />

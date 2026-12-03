@@ -1,4 +1,8 @@
 # Changelog
+## AdSense content pass 1: longer text on 16 tool pages
+- Why: a check of the live site showed most tool pages had only about 500 characters of text, which AdSense can call "low value". 16 main tools now have three written sections each (about 190 words): what it does, tips, limits and privacy. English and Hindi.
+- New: ToolAbout.jsx, aboutEn.js, aboutHi.js. The plain-HTML pages made at build (scripts/seoPages.js) include the text too, so crawlers that do not run scripts see it.
+- Still thin: about 115 other tool pages and the 22 guides (guides are only about 100 words each). Hindi text needs a native reader.
 ## Step (r): Make PDF Fillable
 - New tool: place text boxes, tick boxes and drop-down lists on pages and save a PDF with real fill-in fields (pdf-lib, no new library). Reuses the page editor with a new "field" item.
 - Limits: field names and list words use plain English letters only; fields on turned pages not checked in real viewers; not tried in Firefox, Safari or on phones.
