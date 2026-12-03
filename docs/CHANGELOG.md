@@ -1,4 +1,9 @@
 # Changelog
+## Growth pass 1: exact-size guides
+- 7 new guides (English and Hindi, 29 guides in all): PDF to 50 KB, 100 KB, 500 KB, 1 MB and photo to 20 KB, 100 KB, 200 KB. They aim at "compress to N KB" searches. Each has its own steps, tips and text, and links to the Compress PDF to Size or Image to Exact Size tool.
+- New: guideSizeList.js, guideSizeEn.js, guideSizeHi.js. They are merged into the existing guide lists, so the guides index, sitemap and prerender pick them up.
+- Not tested: real search ranking, Hindi wording (needs a native speaker), phones other than Chrome.
+
 ## AdSense content pass 3: the last 93 tool pages
 - Every tool page now has written text (aboutEn3.js, aboutHi3.js, built from the rows files by buildAbout.js): two short sections for the 93 smaller tools. A check of the built pages shows every tool page has at least about 970 characters of readable text. English and Hindi.
 - Still short on purpose or by nature: Contact, and the category pages (about 400 to 550 characters). Hindi text unchecked by a native speaker.
