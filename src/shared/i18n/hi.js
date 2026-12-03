@@ -1,4 +1,5 @@
 // Hindi text for the whole site. Keys must match the other language file.
+import { hubAboutHi } from './hubAboutHi.js';
 import { aboutHi } from './aboutHi.js';
 import { aboutHi2 } from './aboutHi2.js';
 import { aboutHi3 } from './aboutHi3.js';
@@ -3051,4 +3052,5 @@ export const hi = {
   ...aboutHi,
   ...aboutHi2,
   ...aboutHi3,
+  ...hubAboutHi,
 };

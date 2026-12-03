@@ -40,6 +40,14 @@ export function HubPage({ hub }) {
           </ul>
         </>
       ) : null}
+      <section className="about-section">
+        {[1, 2].map((n) => (
+          <div key={n} className="about-block">
+            <h2>{t(`hub.${hub.category}.about${n}h`)}</h2>
+            <p>{t(`hub.${hub.category}.about${n}p`)}</p>
+          </div>
+        ))}
+      </section>
       <p className="hub-privacy">{t('hub.privacy')}</p>
     </article>
   );

@@ -53,7 +53,7 @@ export function describeRoute(route, text, config, lang = 'en') {
     const hub = hubs.find((x) => x.category === route.id);
     const name = t(`category.${route.id}`);
     const group = tools.filter((x) => x.category === route.id);
-    const body = `<h1>${h(t(`hub.${route.id}.seoTitle`))}</h1><p>${h(t(`hub.${route.id}.intro`))}</p>${list(group.map((x) => `<li>${link(x.path, t(`tool.${x.id}.name`))} - ${h(t(`tool.${x.id}.desc`))}</li>`))}<p>${h(t('hub.privacy'))}</p>`;
+    const body = `<h1>${h(t(`hub.${route.id}.seoTitle`))}</h1><p>${h(t(`hub.${route.id}.intro`))}</p>${list(group.map((x) => `<li>${link(x.path, t(`tool.${x.id}.name`))} - ${h(t(`tool.${x.id}.desc`))}</li>`))}${[1, 2].map((n) => `<h2>${h(t(`hub.${route.id}.about${n}h`))}</h2><p>${h(t(`hub.${route.id}.about${n}p`))}</p>`).join('')}<p>${h(t('hub.privacy'))}</p>`;
     return out(t(`hub.${route.id}.seoTitle`), t(`hub.${route.id}.seoDesc`), body, listGraph({ ...base, url: urlFor(config, lang, hub.path), name, description: t(`hub.${route.id}.seoDesc`), parents: [], items: group.map((x) => ({ name: t(`tool.${x.id}.name`), url: urlFor(config, lang, x.path) })) }));
   }
   if (route.kind === 'guides') {

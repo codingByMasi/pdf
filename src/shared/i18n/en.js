@@ -1,4 +1,5 @@
 // English text for the whole site. Keys must match the other language file.
+import { hubAboutEn } from './hubAboutEn.js';
 import { aboutEn } from './aboutEn.js';
 import { aboutEn2 } from './aboutEn2.js';
 import { aboutEn3 } from './aboutEn3.js';
@@ -3051,4 +3052,5 @@ export const en = {
   ...aboutEn,
   ...aboutEn2,
   ...aboutEn3,
+  ...hubAboutEn,
 };
