@@ -6,11 +6,12 @@ import { Icon } from '../../shared/ui/Icon.jsx';
 import { findToolById } from '../../shared/lib/toolCatalog.js';
 import { ShareLine } from '../../shared/ui/ShareLine.jsx';
 import { guidesPath, GUIDE_DATE } from './guideList.js';
-import { guideTextFor } from './guideText.js';
+import { guideTextFor, guideMoreFor } from './guideText.js';
 
 export function GuidePage({ guide }) {
   const { t, lang } = useI18n();
   const text = guideTextFor(lang, guide.slug);
+  const more = guideMoreFor(lang, guide.slug);
   const tool = findToolById(guide.tool);
   usePageMeta({ title: text.title, description: text.desc, path: guide.path, image: guide.tool });
   return (
@@ -37,6 +38,12 @@ export function GuidePage({ guide }) {
           <h2>{t('guides.tipsHeading')}</h2>
           <ul className="guide-tips">{text.tips.map((s, i) => <li key={i}>{s}</li>)}</ul>
         </section>
+        {more ? (
+          <section>
+            <h2>{more.h}</h2>
+            {more.p.map((para, i) => <p key={i}>{para}</p>)}
+          </section>
+        ) : null}
         <p className="guide-date">{t('guides.updated', { date: GUIDE_DATE })}</p>
         <ShareLine title={text.title} />
       </div>

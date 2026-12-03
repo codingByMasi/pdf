@@ -3,6 +3,8 @@ import { describe, it, expect } from 'vitest';
 import { guides } from './guideList.js';
 import { guideTextEn } from './guideTextEn.js';
 import { guideTextHi } from './guideTextHi.js';
+import { guideMoreEn } from './guideMoreEn.js';
+import { guideMoreHi } from './guideMoreHi.js';
 import { tools } from '../../shared/lib/toolCatalog.js';
 
 describe('guides', () => {
@@ -22,5 +24,14 @@ describe('guides', () => {
   });
   it('points every guide to a real tool', () => {
     for (const g of guides) expect(tools.some((t) => t.id === g.tool), g.slug).toBe(true);
+  });
+  it('has the extra text for every guide, in both languages, with two long paragraphs', () => {
+    for (const slug of Object.keys(guideTextEn)) {
+      for (const more of [guideMoreEn, guideMoreHi]) {
+        expect(more[slug]?.h, slug).toBeTruthy();
+        expect(more[slug].p.length, slug).toBe(2);
+        for (const para of more[slug].p) expect(para.length, slug).toBeGreaterThan(200);
+      }
+    }
   });
 });
