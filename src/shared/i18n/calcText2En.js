@@ -7,14 +7,14 @@ export const calcText2En = {
   'gst.amount': 'Amount (₹)', 'gst.rate': 'GST rate (%)', 'gst.quick': 'Common rates',
   'gst.base': 'Price without GST', 'gst.gst': 'GST amount', 'gst.half': 'CGST or SGST (each half)', 'gst.total': 'Price with GST',
   'gst.bad': 'Please enter an amount and a GST rate.', 'gst.range': 'These numbers are too big. The GST rate can be up to 100%.',
-  'gst.note': 'For sales inside one state, GST is split equally into CGST and SGST. For sales between states it is one IGST of the full amount. Check the rate for your item on the official GST site.',
+  'gst.note': 'For sales inside one state, GST is split equally into CGST and SGST. For sales between states it is one IGST of the full amount. This page does not know what your item is, so it uses only the rate you type. Check the right rate on the official GST site.',
   'simple.amount': 'Starting amount (₹)', 'simple.rate': 'Interest per year (%)', 'simple.years': 'Years', 'simple.interest': 'Interest', 'simple.total': 'Total amount',
-  'simple.bad': 'Please enter an amount, a yearly interest rate and the number of years.', 'simple.range': 'These numbers are too big. Use up to 100 years and 100% interest.',
+  'simple.note': 'This is a guide only. Most bank deposits and loans use compound interest, so they will give a different figure. Tax is not counted.', 'simple.bad': 'Please enter an amount, a yearly interest rate and the number of years.', 'simple.range': 'These numbers are too big. Use up to 100 years and 100% interest.',
   'fd.kindLabel': 'Which deposit?', 'fd.fd': 'Fixed deposit (FD)', 'fd.rd': 'Recurring deposit (RD)',
   'fd.amountFd': 'Amount you deposit (₹)', 'fd.amountRd': 'Amount you deposit each month (₹)', 'fd.rate': 'Interest per year (%)', 'fd.years': 'Years',
   'fd.invested': 'Money you put in', 'fd.interest': 'Interest earned', 'fd.maturity': 'Amount at the end',
   'fd.bad': 'Please enter an amount, a yearly interest rate and the number of years.', 'fd.range': 'These numbers are too big. Use up to 50 years and 50% interest.',
-  'fd.note': 'This adds interest every 3 months, which most Indian banks do. Your bank may count days a little differently, and tax on interest is not taken off. For the exact figure, ask your bank.',
+  'fd.note': 'This adds interest every 3 months, which most Indian banks do. Your bank may count days a little differently. Tax on the interest, penalties for taking money out early and special rates for senior citizens are not counted. For the exact figure, ask your bank.',
   ...make({
     gstCalc: {
       seoTitle: 'GST Calculator – Add or Remove GST Online', seoDesc: 'Add GST to a price or take it out, with the CGST and SGST split. 5, 12, 18 and 28 percent. Free, no login, nothing you type leaves your device.',

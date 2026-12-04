@@ -28,6 +28,7 @@ export default function CompoundCalcTool() {
       {r.ok ? (
         <ResultGrid items={[{ label: t('compound.interest'), value: rupees(r.interest) }, { label: t('compound.total'), value: rupees(r.amount) }]} />
       ) : <StatusMessage title={t('error.heading')}>{t(r.errorKey)}</StatusMessage>}
+      <p>{t('compound.note')}</p>
     </TextToolShell>
   );
 }

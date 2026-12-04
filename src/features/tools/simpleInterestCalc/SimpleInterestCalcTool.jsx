@@ -25,6 +25,7 @@ export default function SimpleInterestCalcTool() {
       {r.ok ? (
         <ResultGrid items={[{ label: t('simple.interest'), value: rupees(r.interest) }, { label: t('simple.total'), value: rupees(r.total) }]} />
       ) : <StatusMessage title={t('error.heading')}>{t(r.errorKey)}</StatusMessage>}
+      <p>{t('simple.note')}</p>
     </TextToolShell>
   );
 }
