@@ -1,4 +1,8 @@
 # Changelog
+## Growth pass 10: more India calculators
+- New tools GST Calculator (add or remove GST, CGST/SGST split), FD and RD Calculator (interest added every 3 months) and Simple Interest Calculator, English and Hindi, with steps, questions, three written sections and share pictures.
+- Honest limits: GST rate is typed by the user (the page does not know the item's real rate). FD/RD ignore tax, early-exit penalty and senior-citizen rates; banks may count days differently. Checked in Chrome only at 360px.
+- Research note: password generator, invoice generator, EMI, PDF compare, table-to-CSV and a colour-based background remover already exist, so they were not rebuilt.
 ## Growth pass 9: India calculators
 - New tools CGPA to Percentage (CBSE x 9.5, plain x 10, Mumbai University), SIP Calculator and Compound Interest Calculator, English and Hindi, each with its own address, steps, questions and three written sections.
 - Also added the share pictures for the two OCR tools, which were missing.

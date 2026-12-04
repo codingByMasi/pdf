@@ -14,7 +14,7 @@ export const calcTextEn = {
   'sip.note': 'This is an estimate. Real returns change from year to year and are not guaranteed. This is not financial advice.',
   'compound.amount': 'Starting amount (₹)', 'compound.rate': 'Interest per year (%)', 'compound.years': 'Years', 'compound.timesLabel': 'Interest is added', 'compound.yearly': 'Every year', 'compound.half': 'Every 6 months', 'compound.quarter': 'Every 3 months', 'compound.monthly': 'Every month',
   'compound.interest': 'Interest earned', 'compound.total': 'Total amount',
-  'compound.bad': 'Please enter an amount, a yearly interest rate and the number of years.', 'compound.range': 'These numbers are too big. Use up to 100 years and 100% interest.',
+  'compound.note': 'This is a guide only. Banks may round differently and may add interest on different days. Tax is not counted.', 'compound.bad': 'Please enter an amount, a yearly interest rate and the number of years.', 'compound.range': 'These numbers are too big. Use up to 100 years and 100% interest.',
   ...make({
     cgpaCalc: {
       seoTitle: 'CGPA to Percentage Calculator – CBSE and University', seoDesc: 'Change CGPA into percentage, or percentage into CGPA, with the CBSE 9.5 rule or others. Free, no login, nothing you type leaves your device.',
