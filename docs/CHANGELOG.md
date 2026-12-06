@@ -1,4 +1,7 @@
 # Changelog
+## Content pass: 5 long guides (AdSense low-value-content fix)
+- Five in-depth guides in English and Hindi (about 700 words each): portal uploads, protecting private details, how PDF compression works, combining documents for a visa or loan, and whether online PDF tools are safe. Guide pages can now show extra headed sections; prerender includes them.
+- Honest limits: this is our best guess at why AdSense said no (low-value content); Google gave no reason. Hindi was not checked by a native speaker. Checked by tests and build only.
 ## Growth pass 10: more India calculators
 - New tools GST Calculator (add or remove GST, CGST/SGST split), FD and RD Calculator (interest added every 3 months) and Simple Interest Calculator, English and Hindi, with steps, questions, three written sections and share pictures.
 - Honest limits: GST rate is typed by the user (the page does not know the item's real rate). FD/RD ignore tax, early-exit penalty and senior-citizen rates; banks may count days differently. Checked in Chrome only at 360px.

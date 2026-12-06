@@ -23,6 +23,11 @@ export const guides = [
   { slug: 'resize-photo-for-online-forms', tool: 'imageResize' },
   { slug: 'calculate-loan-emi', tool: 'emiCalc' },
   { slug: 'extract-pages-from-pdf', tool: 'extract' },
+  { slug: 'upload-documents-to-government-portal', tool: 'compressTarget' },
+  { slug: 'protect-privacy-before-sharing-pdf', tool: 'redact' },
+  { slug: 'how-pdf-compression-works', tool: 'compress' },
+  { slug: 'combine-documents-for-visa-or-loan', tool: 'merge' },
+  { slug: 'are-online-pdf-tools-safe', tool: 'merge' },
   ...sizeGuides,
 ].map((g) => ({ ...g, path: `/guides/${g.slug}` }));
 
