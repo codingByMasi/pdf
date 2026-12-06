@@ -1,4 +1,9 @@
 # Changelog
+## Content pass 3: AdSense research fixes
+- Tool pages can now show a fourth and fifth text block. Added them (English and Hindi) to eight main tools: Merge, Split, Compress, JPG to PDF, Sign, Rotate, PDF to JPG, Form Filler.
+- The 'for guidance only, not financial advice' note now shows on SIP, compound, GST, FD/RD and simple interest calculators too (EMI had it already).
+- Honest limit: most tool pages are still about 300 to 500 words; reports from other sites suggest 800. Hindi not checked by a native speaker.
+
 ## Content pass 2: 5 more long guides
 - Clear phone scans, PDF or JPG, resume PDF, sending large PDFs, how loan EMI is calculated (worked example checked against the formula). English and Hindi. Hindi not checked by a native speaker.
 

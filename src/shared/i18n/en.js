@@ -7,6 +7,7 @@ import { hubAboutEn } from './hubAboutEn.js';
 import { aboutEn } from './aboutEn.js';
 import { aboutEn2 } from './aboutEn2.js';
 import { aboutEn3 } from './aboutEn3.js';
+import { aboutMoreEn } from './aboutMoreEn.js';
 export const en = {
   "nav.skip": "Skip to main content",
   "nav.home": "Go to the home page",
@@ -3057,6 +3058,7 @@ export const en = {
   ...aboutEn,
   ...aboutEn2,
   ...aboutEn3,
+  ...aboutMoreEn,
   ...hubAboutEn,
   ...formatPagesEn,
   ...ocrTextEn,
