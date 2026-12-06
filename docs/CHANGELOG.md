@@ -1,4 +1,7 @@
 # Changelog
+## Content pass 2: 5 more long guides
+- Clear phone scans, PDF or JPG, resume PDF, sending large PDFs, how loan EMI is calculated (worked example checked against the formula). English and Hindi. Hindi not checked by a native speaker.
+
 ## Content pass: 5 long guides (AdSense low-value-content fix)
 - Five in-depth guides in English and Hindi (about 700 words each): portal uploads, protecting private details, how PDF compression works, combining documents for a visa or loan, and whether online PDF tools are safe. Guide pages can now show extra headed sections; prerender includes them.
 - Honest limits: this is our best guess at why AdSense said no (low-value content); Google gave no reason. Hindi was not checked by a native speaker. Checked by tests and build only.
