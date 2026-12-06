@@ -45,6 +45,12 @@ export function GuidePage({ guide }) {
             {more.p.map((para, i) => <p key={i}>{para}</p>)}
           </section>
         ) : null}
+        {(more?.extra ?? []).map((sec) => (
+          <section key={sec.h}>
+            <h2>{sec.h}</h2>
+            {sec.p.map((para, i) => <p key={i}>{para}</p>)}
+          </section>
+        ))}
         {same.length ? (
           <section>
             <h2>{t('guides.sameToolHeading')}</h2>

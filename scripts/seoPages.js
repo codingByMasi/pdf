@@ -2,14 +2,11 @@
 import { groupByCategory, tools } from '../src/shared/lib/toolCatalog.js';
 import { pageTitle } from '../src/shared/lib/pageTitle.js';
 import { guides, guidesPath, GUIDE_DATE } from '../src/features/guides/guideList.js';
-import { guideTextEn } from '../src/features/guides/guideTextEn.js';
-import { guideTextHi } from '../src/features/guides/guideTextHi.js';
-import { guideMoreFor } from '../src/features/guides/guideText.js';
+import { guideTexts, guideMoreFor } from '../src/features/guides/guideText.js';
 import { hubs, hubForCategory } from '../src/features/hubs/hubList.js';
 import { escapeHtml as h, fill, urlFor } from './seoShared.js';
 import { guideGraph, homeGraph, listGraph, toolGraph } from './seoSchema.js';
 
-const guideTexts = { en: guideTextEn, hi: guideTextHi };
 const list = (items) => `<ul>${items.join('')}</ul>`;
 
 // text: the language file (en or hi). Returns { title, description, body, jsonLd, image }.
@@ -68,7 +65,7 @@ export function describeRoute(route, text, config, lang = 'en') {
     const parents = [{ name: t('guides.title'), url: urlFor(config, lang, guidesPath) }];
     const body =
       `<h1>${h(g.title)}</h1><p>${h(g.intro)}</p><h2>${h(t('guides.stepsHeading'))}</h2><ol>${g.steps.map((s) => `<li>${h(s)}</li>`).join('')}</ol>` +
-      `<p>${link(tool.path, t('guides.openTool', { tool: t(`tool.${tool.id}.name`) }))}</p><h2>${h(t('guides.tipsHeading'))}</h2>${list(g.tips.map((s) => `<li>${h(s)}</li>`))}${more ? `<h2>${h(more.h)}</h2>${more.p.map((x) => `<p>${h(x)}</p>`).join('')}` : ''}` +
+      `<p>${link(tool.path, t('guides.openTool', { tool: t(`tool.${tool.id}.name`) }))}</p><h2>${h(t('guides.tipsHeading'))}</h2>${list(g.tips.map((s) => `<li>${h(s)}</li>`))}${more ? `<h2>${h(more.h)}</h2>${more.p.map((x) => `<p>${h(x)}</p>`).join('')}` : ''}${(more?.extra ?? []).map((e) => `<h2>${h(e.h)}</h2>${e.p.map((x) => `<p>${h(x)}</p>`).join('')}`).join('')}` +
       (same.length ? `<h2>${h(t('guides.sameToolHeading'))}</h2>${list(same.map((x) => `<li>${link(x.path, guideTexts[lang][x.slug].title)}</li>`))}` : '');
     return out(g.title, g.desc, body, guideGraph({ ...base, name: g.title, description: g.desc, parents }, g.steps, GUIDE_DATE), route.tool);
   }

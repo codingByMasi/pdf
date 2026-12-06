@@ -1,4 +1,8 @@
 # Changelog
+## Content pass: 5 long guides (AdSense low-value-content fix)
+- Five in-depth guides in English and Hindi (about 700 words each): portal uploads, protecting private details, how PDF compression works, combining documents for a visa or loan, and whether online PDF tools are safe. Guide pages can now show extra headed sections; prerender includes them.
+- Honest limits: this is our best guess at why AdSense said no (low-value content); Google gave no reason. Hindi was not checked by a native speaker. Checked by tests and build only.
+
 ## Growth pass 9: India calculators
 - New tools CGPA to Percentage (CBSE x 9.5, plain x 10, Mumbai University), SIP Calculator and Compound Interest Calculator, English and Hindi, each with its own address, steps, questions and three written sections.
 - Also added the share pictures for the two OCR tools, which were missing.

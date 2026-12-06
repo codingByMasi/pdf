@@ -1,11 +1,13 @@
 // Checks that both languages have the same guides, with the same number of steps and tips.
 import { describe, it, expect } from 'vitest';
 import { guides } from './guideList.js';
-import { guideTextEn } from './guideTextEn.js';
-import { guideTextHi } from './guideTextHi.js';
-import { guideMoreEn } from './guideMoreEn.js';
-import { guideMoreHi } from './guideMoreHi.js';
+import { guideTexts, guideMores } from './guideText.js';
 import { tools } from '../../shared/lib/toolCatalog.js';
+
+const guideTextEn = guideTexts.en;
+const guideTextHi = guideTexts.hi;
+const guideMoreEn = guideMores.en;
+const guideMoreHi = guideMores.hi;
 
 describe('guides', () => {
   it('has words in both languages for every guide', () => {
@@ -32,6 +34,14 @@ describe('guides', () => {
         expect(more[slug].p.length, slug).toBe(2);
         for (const para of more[slug].p) expect(para.length, slug).toBeGreaterThan(200);
       }
+    }
+  });
+  it('keeps the long guides in step: same extra sections in both languages, each with real length', () => {
+    for (const slug of Object.keys(guideMoreEn)) {
+      const a = guideMoreEn[slug].extra ?? [];
+      const b = guideMoreHi[slug].extra ?? [];
+      expect(b.length, slug).toBe(a.length);
+      for (const sec of [...a, ...b]) for (const para of sec.p) expect(para.length, slug).toBeGreaterThan(100);
     }
   });
 });
