@@ -34,7 +34,7 @@ export function describeRoute(route, text, config, lang = 'en') {
     const steps = [1, 2, 3].map((n) => t(`${p}step${n}`));
     const faq = [1, 2].map((n) => ({ q: t(`${p}faq${n}q`), a: t(`${p}faq${n}a`) }));
     const guide = guides.find((g) => g.tool === route.id);
-    const about = text[`${p}about1h`] ? [1, 2, 3].filter((n) => text[`${p}about${n}h`]).map((n) => `<h3>${h(t(`${p}about${n}h`))}</h3><p>${h(t(`${p}about${n}p`))}</p>`).join('') : '';
+    const about = text[`${p}about1h`] ? [1, 2, 3, 4, 5].filter((n) => text[`${p}about${n}h`]).map((n) => `<h3>${h(t(`${p}about${n}h`))}</h3><p>${h(t(`${p}about${n}p`))}</p>`).join('') : '';
     const same = tools.filter((x) => x.category === tool.category && x.id !== tool.id).slice(0, 4);
     const body =
       `<h1>${h(t(`${p}name`))}</h1><p>${h(t(`${p}desc`))}</p>` +
