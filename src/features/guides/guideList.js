@@ -28,6 +28,11 @@ export const guides = [
   { slug: 'how-pdf-compression-works', tool: 'compress' },
   { slug: 'combine-documents-for-visa-or-loan', tool: 'merge' },
   { slug: 'are-online-pdf-tools-safe', tool: 'merge' },
+  { slug: 'fix-blurry-scanned-documents', tool: 'scanner' },
+  { slug: 'pdf-or-jpg-which-format-to-send', tool: 'jpgToPdf' },
+  { slug: 'make-a-resume-pdf-that-gets-read', tool: 'resumeMaker' },
+  { slug: 'send-large-pdf-on-whatsapp-or-email', tool: 'compress' },
+  { slug: 'how-loan-emi-is-calculated', tool: 'emiCalc' },
   ...sizeGuides,
 ].map((g) => ({ ...g, path: `/guides/${g.slug}` }));
 
