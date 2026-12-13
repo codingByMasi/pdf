@@ -71,7 +71,9 @@ export function describeRoute(route, text, config, lang = 'en') {
   }
   const p = `${route.id}.`;
   const sections = Array.from({ length: route.sections }, (_, i) => `<h2>${h(t(`${p}s${i + 1}.h`))}</h2><p>${h(t(`${p}s${i + 1}.p`))}</p>`);
-  return out(t(`${p}seoTitle`), t(`${p}seoDesc`), `<h1>${h(t(`${p}title`))}</h1><p>${h(t(`${p}intro`))}</p>${sections.join('')}`);
+  // The contact page must show the real address in plain HTML, for crawlers that do not run scripts.
+  const mail = route.id === 'contact' ? `<p>${h(t('contact.s1.h'))}: <a href="mailto:${h(config.contactEmail)}">${h(config.contactEmail)}</a></p>` : '';
+  return out(t(`${p}seoTitle`), t(`${p}seoDesc`), `<h1>${h(t(`${p}title`))}</h1><p>${h(t(`${p}intro`))}</p>${sections.join('')}${mail}`);
 }
 
 // Page shown for unknown addresses. Hidden from search engines.
