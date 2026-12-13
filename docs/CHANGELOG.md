@@ -1,4 +1,7 @@
 # Changelog
+## Content pass 4: longer text on 12 page tools
+- Added a third and fourth text block (English and Hindi) to Reverse, Duplicate, Split by Size, Pages per Sheet, Resize, Header and Footer, Bookmarks, Compare, Grayscale, Remove Blank, Margins and Borders, Stamp. About 80 tools still have the short two-block text.
+- Honest limit: Hindi not checked by a native speaker. Checked by tests and build only.
 ## Content pass 3: AdSense research fixes
 - Tool pages can now show a fourth and fifth text block. Added them (English and Hindi) to eight main tools: Merge, Split, Compress, JPG to PDF, Sign, Rotate, PDF to JPG, Form Filler.
 - The 'for guidance only, not financial advice' note now shows on SIP, compound, GST, FD/RD and simple interest calculators too (EMI had it already).
