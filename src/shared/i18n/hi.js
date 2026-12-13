@@ -9,6 +9,7 @@ import { aboutHi2 } from './aboutHi2.js';
 import { aboutHi3 } from './aboutHi3.js';
 import { aboutMoreHi } from './aboutMoreHi.js';
 import { aboutMore3Hi } from './aboutMore3Hi.js';
+import { aboutMore4Hi } from './aboutMore4Hi.js';
 export const hi = {
   "nav.skip": "मुख्य भाग पर जाएँ",
   "nav.home": "होम पेज पर जाएँ",
@@ -3061,6 +3062,7 @@ export const hi = {
   ...aboutHi3,
   ...aboutMoreHi,
   ...aboutMore3Hi,
+  ...aboutMore4Hi,
   ...hubAboutHi,
   ...formatPagesHi,
   ...ocrTextHi,

@@ -1,4 +1,7 @@
 # Changelog
+## Content pass 5: longer text on 12 more page tools
+- Third and fourth text block (English and Hindi) added to Background Colour, Booklet, Highlight Words, Find and Replace, Add QR Code, Attach Files, Extract Attachments, Split by Bookmarks, Check PDF, Invert, Halve and Poster. About 68 tools still have the short two-block text. Hindi not checked by a native speaker.
+
 ## Content pass 4: longer text on 12 page tools
 - Added a third and fourth text block (English and Hindi) to Reverse, Duplicate, Split by Size, Pages per Sheet, Resize, Header and Footer, Bookmarks, Compare, Grayscale, Remove Blank, Margins and Borders, Stamp. About 80 tools still have the short two-block text.
 - Honest limit: Hindi not checked by a native speaker. Checked by tests and build only.

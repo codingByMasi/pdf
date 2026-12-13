@@ -9,6 +9,7 @@ import { aboutEn2 } from './aboutEn2.js';
 import { aboutEn3 } from './aboutEn3.js';
 import { aboutMoreEn } from './aboutMoreEn.js';
 import { aboutMore3En } from './aboutMore3En.js';
+import { aboutMore4En } from './aboutMore4En.js';
 export const en = {
   "nav.skip": "Skip to main content",
   "nav.home": "Go to the home page",
@@ -3061,6 +3062,7 @@ export const en = {
   ...aboutEn3,
   ...aboutMoreEn,
   ...aboutMore3En,
+  ...aboutMore4En,
   ...hubAboutEn,
   ...formatPagesEn,
   ...ocrTextEn,
