@@ -95,6 +95,14 @@ describe('applyToTemplate', () => {
   });
 });
 
+describe('contact page', () => {
+  it.each(['en', 'hi'])('shows the email address in plain HTML (%s)', (lang) => {
+    const { info } = infos(lang).find((x) => x.route.id === 'contact');
+    expect(info.body).toContain(`href="mailto:${config.contactEmail}"`);
+    expect(info.body).toContain(`>${config.contactEmail}</a>`);
+  });
+});
+
 describe('sitemap and robots', () => {
   const xml = buildSitemap(routes, 'https://site.test', '2026-01-02');
   it('lists every page once in each language, with language links', () => {
