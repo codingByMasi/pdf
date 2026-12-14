@@ -1,4 +1,6 @@
 // Draws text onto a picture (a canvas) with a chosen width, text size and colours. Works with English and Hindi.
+import { colourToCss } from '../../../shared/lib/parseColour.js';
+
 export const THEMES = {
   white: { background: '#ffffff', ink: '#17263d' },
   dark: { background: '#17263d', ink: '#f4f7ff' },
@@ -34,9 +36,18 @@ export function wrapLines(measure, text, maxWidth) {
   return lines;
 }
 
+// For a typed background { r, g, b, a }: dark text on a light colour, light text on a dark one (see-through counts as lighter).
+export function inkFor({ r, g, b, a = 1 }) {
+  const light = ((0.299 * r + 0.587 * g + 0.114 * b) / 255) * a + (1 - a);
+  return light > 0.55 ? THEMES.white.ink : THEMES.dark.ink;
+}
+
 // Returns { canvas, cut } where cut is true if the text was too long for one picture.
-export function renderTextImage(text, { width = 1080, size = 40, theme = 'white' } = {}, makeCanvas = () => document.createElement('canvas')) {
-  const colors = THEMES[theme] ?? THEMES.white;
+// background: optional typed colour { r, g, b, a } used in place of the theme; the text colour is then chosen for it.
+export function renderTextImage(text, { width = 1080, size = 40, theme = 'white', background = null } = {}, makeCanvas = () => document.createElement('canvas')) {
+  const colors = background
+    ? { background: colourToCss(background), ink: inkFor(background) }
+    : THEMES[theme] ?? THEMES.white;
   const pad = Math.round(size * 1.2);
   const canvas = makeCanvas();
   const context = canvas.getContext('2d');

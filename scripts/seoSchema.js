@@ -45,7 +45,7 @@ export function toolGraph(c, steps, faq) {
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       },
       howTo(c.name, steps),
-      faqPage(faq),
+      ...(faq.length ? [faqPage(faq)] : []),
       crumbs([c.home, ...parents, { name: c.name, url: c.url }]),
     ],
   };

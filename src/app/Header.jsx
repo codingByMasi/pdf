@@ -8,7 +8,7 @@ import { BrandName } from './BrandName.jsx';
 import { LanguageSwitch } from './LanguageSwitch.jsx';
 
 const links = [
-  { to: '/', key: 'nav.tools' },
+  { to: '/#tools', key: 'nav.tools' },
   { to: '/guides', key: 'nav.guides' },
   { to: '/help', key: 'help.title' },
   { to: '/privacy', key: 'privacy.title' },

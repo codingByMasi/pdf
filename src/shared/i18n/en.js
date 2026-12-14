@@ -3,6 +3,7 @@ import { formatPagesEn } from './formatPagesEn.js';
 import { ocrTextEn } from './ocrTextEn.js';
 import { calcTextEn } from './calcTextEn.js';
 import { calcText2En } from './calcText2En.js';
+import { colourTextEn } from './colourTextEn.js';
 import { hubAboutEn } from './hubAboutEn.js';
 import { aboutEn } from './aboutEn.js';
 import { aboutEn2 } from './aboutEn2.js';
@@ -3063,6 +3064,20 @@ export const en = {
   "fillable.options": "List words (one on each line)",
   "fillable.optionsHint": "Use English letters. Other letters become a question mark.",
   "fillable.note": "Blue boxes show where the fill-in fields will be. They do not change your original page. Fields on turned pages may need a check.",
+  "home.group.edit": "Edit and sign",
+  "home.group.toPdf": "Convert to and from PDF",
+  "home.group.organize": "Organize and compress",
+  "home.groupsLabel": "Go to a group of tools",
+  "home.groupButton": "{group} ({count})",
+  "home.aboutTitle": "About this site",
+  "home.aboutText1": "{site} has free tools for PDFs, photos and everyday documents, in English and Hindi.",
+  "home.aboutText2": "Every tool runs inside your web browser, on your own phone or computer. Your files are not uploaded to any server, and you do not need an account.",
+  "home.guidesTitle": "Popular guides",
+  "home.guidesAll": "See all guides",
+  "related.guides": "Guides for this tool",
+  "guides.group.convert": "Convert and scan",
+  "guides.group.more": "Documents, calculators and typing",
+  "guides.group.other": "More guides",
   ...aboutEn,
   ...aboutEn2,
   ...aboutEn3,
@@ -3080,4 +3095,5 @@ export const en = {
   ...ocrTextEn,
   ...calcTextEn,
   ...calcText2En,
+  ...colourTextEn,
 };

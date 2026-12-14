@@ -20,21 +20,36 @@ export function splitPath(raw) {
   return { lang: 'en', path: clean };
 }
 
-// Gives the real address of a page path in a language: ("hi", "/") becomes "/hi".
+// Gives the real address of a page path in a language: ("hi", "/") becomes "/hi", ("hi", "/#tools") becomes "/hi#tools".
 export function localize(lang, path) {
   if (lang !== 'hi') return path;
-  return path === '/' ? HINDI : `${HINDI}${path}`;
+  const [page, hash] = path.split('#');
+  return (page === '/' ? HINDI : `${HINDI}${page}`) + (hash ? `#${hash}` : '');
 }
 
 const rawPath = () => window.location.pathname;
 const currentPath = () => splitPath(rawPath()).path;
 
-// raw: the real address (already with /hi when needed).
+// After a page change: go to the #part of the address once the new page is drawn, or to the top.
+function scrollAfterChange(hash) {
+  if (!hash) {
+    window.scrollTo(0, 0);
+    return;
+  }
+  requestAnimationFrame(() => {
+    const target = document.getElementById(hash);
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  });
+}
+
+// raw: the real address (already with /hi when needed). It may end in #part, like "/#tools".
 export function navigate(raw) {
-  if (raw === rawPath()) return;
-  window.history.pushState({}, '', raw);
+  const hash = raw.split('#')[1] ?? '';
+  if (raw === rawPath() + window.location.hash && !hash) return;
+  if (raw !== rawPath() + window.location.hash) window.history.pushState({}, '', raw);
   listeners.forEach((callback) => callback());
-  window.scrollTo(0, 0);
+  scrollAfterChange(hash);
 }
 
 // Changes the address to another language without adding a history entry.

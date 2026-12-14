@@ -1,4 +1,23 @@
 # Changelog
+## Type your own colour (hex or rgba)
+- New shared colour chooser (src/shared/ui/ColourInput.jsx) with a reader for typed colours (src/shared/lib/parseColour.js): #RGB, #RGBA, #RRGGBB, #RRGGBBAA (with or without #), rgb() and rgba() (see-through as 0 to 1 or a percent), spaces and any case, and common names like white or light blue. A colour swatch fills the text box with hex; a wrong colour shows a short message and is not used; a small preview shows see-through colours on a checker pattern.
+- PDF Background Colour: new "Custom colour" choice next to the ready colours. The see-through number is used as the colour's opacity in the PDF. The typed colour is remembered on this device.
+- Photo Collage Maker: "Custom colour" background. The collage is a JPG, so a see-through colour is mixed with white.
+- Remove Picture Background: besides tapping the picture, you can type the colour to remove (hex or rgb). See-through is ignored there, and the page says so.
+- Black and White Image, Border (border colour) and Text to Image (background colour, text colour chosen for you): "Custom colour" too.
+- Left as they are: Add Text to Image, Stamp PDF and QR Code Generator (text or code colours, not backgrounds; a custom QR colour can make the code hard to scan), Certificate and Name Plate (ready styles only), Passport Photo Sheet, Barcode Maker, Rotate, Crop and GIF Maker (no colour choice today, white is fixed).
+- Not checked in a real browser (no browser was available): checked by tests (colour reader, chooser, PDF background task, text colour choice) and the build only. Hindi not checked by a native speaker.
+
+## Easier to find tools
+- Search: a tool shows when any useful word matches, best match first, in one ranked list. Words in the tool name count more. Everyday words work ("reduce", "shrink", "size", "KB" find Compress; "combine" finds Merge; "photo" finds image tools; a few Hindi words too, in src/shared/lib/searchSynonyms.js). "PDF" alone does not keep a tool when better words were typed. On the Hindi site the English tool words are searched too.
+- Home page: a row of group buttons with counts under Popular tools (plain #group links; they open the group). On phones the row scrolls sideways inside itself.
+- Home page only: Fill & Sign is shown inside "Edit and sign", PDF to Image inside "Convert to and from PDF", Compress inside "Organize and compress" (11 groups instead of 14). Group pages (/tools/...), addresses, sitemap and breadcrumbs keep the 14 real groups.
+- Home page ends with a short "About this site" text and 6 popular guides with a "See all guides" link.
+- Tool pages: a question is not repeated when it is already a heading in the text above (Compress PDF had it twice; the Hindi question was changed to match its heading). Every guide for a tool is listed, not only the first.
+- Guides page: guides sit under headings (Compress, Organize, Edit and sign, Convert and scan, Image tools, Documents, calculators and typing).
+- Home headline wraps evenly on wide screens; the menu's "All tools" goes to the tool list.
+- Not checked in a real browser (no browser was available): checked by tests (searching, grouping, questions, prerender) and the build only. Hindi not checked by a native speaker.
+
 ## About page wording
 - The "Who we are" section of the About page (English and Hindi) now reads as an independent website based in India, with the site email. No personal name, and no claim of a company. Hindi not checked by a native speaker.
 
