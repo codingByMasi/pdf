@@ -7,11 +7,13 @@ import { findToolById } from '../../shared/lib/toolCatalog.js';
 import { ShareLine } from '../../shared/ui/ShareLine.jsx';
 import { guides, guidesPath, guideDate } from './guideList.js';
 import { guideTextFor, guideMoreFor } from './guideText.js';
+import { useGuideDeep } from './useGuideDeep.js';
 
 export function GuidePage({ guide }) {
   const { t, lang } = useI18n();
   const text = guideTextFor(lang, guide.slug);
   const more = guideMoreFor(lang, guide.slug);
+  const deep = useGuideDeep(lang, guide.slug);
   const tool = findToolById(guide.tool);
   const same = guides.filter((x) => x.tool === guide.tool && x.slug !== guide.slug);
   usePageMeta({ title: text.title, description: text.desc, path: guide.path, image: guide.tool });
@@ -45,7 +47,7 @@ export function GuidePage({ guide }) {
             {more.p.map((para, i) => <p key={i}>{para}</p>)}
           </section>
         ) : null}
-        {(more?.extra ?? []).map((sec) => (
+        {[...(more?.extra ?? []), ...deep].map((sec) => (
           <section key={sec.h}>
             <h2>{sec.h}</h2>
             {sec.p.map((para, i) => <p key={i}>{para}</p>)}
