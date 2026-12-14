@@ -131,10 +131,10 @@ export const aboutEn2 = {
   "tool.resumeMaker.about2h": "Writing a good resume",
   "tool.resumeMaker.about2p": "Keep it to one page if you can. Start each work line with what you did and what came of it. Put your newest job first. Check spelling and phone numbers twice. A plain layout is easy for both people and the programs that companies use to read resumes.",
   "tool.resumeMaker.about3h": "Your details stay with you",
-  "tool.resumeMaker.about3p": "What you type stays in your browser and is gone when you close the page, unless you choose to save your details on your own device. Nothing is sent to us. Download your PDF before you leave, because the page will not remember it for you.",
+  "tool.resumeMaker.about3p": "What you type stays in your browser and is gone when you close the page. Nothing is sent to us. Download your PDF before you leave, because the page will not remember it for you.",
 
   "tool.emiCalc.about1h": "What EMI Calculator does",
-  "tool.emiCalc.about1p": "EMI Calculator finds the monthly payment for a loan, the total interest you will pay and the balance after each month. Enter the loan amount, the yearly interest rate and the time to repay. It helps you compare loans before you sign.",
+  "tool.emiCalc.about1p": "EMI Calculator finds the monthly payment for a loan, the total interest you will pay and how much of the loan is left at the end of each year. Enter the loan amount, the yearly interest rate and the time to repay. It helps you compare loans before you sign.",
   "tool.emiCalc.about2h": "Reading the result",
   "tool.emiCalc.about2p": "The table shows how much of each payment is interest and how much reduces the loan. At the start most of the payment is interest, and it shifts to the loan amount over time. Try a shorter time and see how the total interest falls while the monthly amount rises.",
   "tool.emiCalc.about3h": "Not the bank's final word",

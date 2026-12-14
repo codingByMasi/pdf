@@ -160,3 +160,8 @@ Not built unless the owner asks.
 
 ## Launch (not tools, matters most)
 - [ ] Deploy per docs/05-deploy.md, set siteUrl and contactEmail in src/config.js, have Privacy and Terms reviewed (docs/10-legal.md), test on real phones and in Firefox and Safari.
+
+## AdSense content (Dec 2026)
+- [x] Every tool page has four text blocks in English and Hindi, About page names the owner, Contact shows the email
+- [ ] Wait for Search Console's "Crawled, currently not indexed" check to finish, then ask AdSense to review again
+- [ ] Have a native speaker read the Hindi text
