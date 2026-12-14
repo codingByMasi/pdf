@@ -1,4 +1,7 @@
 # Changelog
+## About page wording
+- The "Who we are" section of the About page (English and Hindi) now reads as an independent website based in India, with the site email. No personal name, and no claim of a company. Hindi not checked by a native speaker.
+
 ## Content pass 6: every tool page now has four text blocks
 - Third and fourth text block (English and Hindi) for the last 69 tool pages, so no tool page is left with the short two-block text. Each block was written from the tool's own code, with real uses, what to check and honest limits.
 - The first question on 40 tools that take no file no longer asks "Is my file uploaded?". It now asks something a user of that tool would ask.
