@@ -18,6 +18,15 @@ describe('imagesToPdf', () => {
     expect(width).toBeCloseTo(841.89, 1);
     expect(height).toBeCloseTo(595.28, 1);
   });
+  it('reads pictures given as a view into a bigger buffer', async () => {
+    const wrap = (bytes) => {
+      const big = new Uint8Array(bytes.length + 40);
+      big.set(bytes, 17);
+      return big.subarray(17, 17 + bytes.length);
+    };
+    const doc = await loadPdf(await imagesToPdf([{ bytes: wrap(tinyJpg), type: 'jpg' }, { bytes: wrap(tinyPng), type: 'png' }]));
+    expect(doc.getPageCount()).toBe(2);
+  });
   it('reports a picture it cannot read', async () => {
     await expect(imagesToPdf([{ bytes: new Uint8Array([1, 2, 3]), type: 'png' }])).rejects.toMatchObject({
       errorKey: 'error.imageBad',

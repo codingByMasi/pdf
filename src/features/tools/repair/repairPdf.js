@@ -14,12 +14,23 @@ export async function repairPdf(bytes) {
   const output = await createPdf();
   let lost = 0;
   const count = source.getPageCount();
-  for (let i = 0; i < count; i += 1) {
-    try {
-      const [page] = await output.copyPages(source, [i]);
-      output.addPage(page);
-    } catch {
-      lost += 1;
+  // One copyPages call keeps shared pictures and fonts stored once. Only if that fails, pages are copied one by one
+  // (bigger file, but every page that can be read is kept).
+  let copied = null;
+  try {
+    copied = await output.copyPages(source, source.getPageIndices());
+  } catch {
+    copied = null;
+  }
+  if (copied) copied.forEach((page) => output.addPage(page));
+  else {
+    for (let i = 0; i < count; i += 1) {
+      try {
+        const [page] = await output.copyPages(source, [i]);
+        output.addPage(page);
+      } catch {
+        lost += 1;
+      }
     }
   }
   if (output.getPageCount() === 0) throw Object.assign(new Error('no pages'), { errorKey: 'error.repairFailed' });

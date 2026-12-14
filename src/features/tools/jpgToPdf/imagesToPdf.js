@@ -22,6 +22,12 @@ function pageFor(image, pageMode, margin) {
   return { page: { width: width + 2 * margin, height: height + 2 * margin }, x: margin, y: margin, width, height };
 }
 
+// pdf-lib reads a picture from the start of its buffer, so a view into a bigger buffer is copied first.
+function ownBytes(bytes) {
+  if (bytes instanceof ArrayBuffer) return new Uint8Array(bytes);
+  return bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength ? bytes : bytes.slice();
+}
+
 // images: [{ bytes, type: 'jpg' | 'png' }]. Returns the PDF as a Uint8Array.
 export async function imagesToPdf(images, { pageMode = 'fit', margin } = {}, onProgress) {
   const edge = Number.isFinite(margin) ? Math.max(0, margin) : pageMode === 'fit' ? 0 : MARGIN;
@@ -29,7 +35,8 @@ export async function imagesToPdf(images, { pageMode = 'fit', margin } = {}, onP
   for (let i = 0; i < images.length; i += 1) {
     let embedded;
     try {
-      embedded = images[i].type === 'png' ? await doc.embedPng(images[i].bytes) : await doc.embedJpg(images[i].bytes);
+      const bytes = ownBytes(images[i].bytes);
+      embedded = images[i].type === 'png' ? await doc.embedPng(bytes) : await doc.embedJpg(bytes);
     } catch {
       throw Object.assign(new Error('bad image'), { errorKey: 'error.imageBad' });
     }

@@ -23,11 +23,14 @@ export async function halvePages(bytes, { cut }, onProgress) {
   const source = await loadPdf(bytes);
   const output = await createPdf();
   const count = source.getPageCount();
+  // One copyPages call for every half (each page listed twice): each half gets its own page, pictures are shared.
+  const copies = await output.copyPages(source, source.getPageIndices().flatMap((i) => [i, i]));
   for (let i = 0; i < count; i += 1) {
     const turn = ((source.getPage(i).getRotation().angle % 360) + 360) % 360;
     const parts = PARTS[cut][turn] ?? PARTS[cut][0];
-    for (const part of parts) {
-      const [copy] = await output.copyPages(source, [i]);
+    for (let p = 0; p < parts.length; p += 1) {
+      const part = parts[p];
+      const copy = copies[i * 2 + p];
       const box = halfBox(copy.getMediaBox(), part);
       copy.setMediaBox(box.x, box.y, box.width, box.height);
       copy.setCropBox(box.x, box.y, box.width, box.height);
