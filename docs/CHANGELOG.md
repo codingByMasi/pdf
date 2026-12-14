@@ -1,4 +1,13 @@
 # Changelog
+## Type your own colour (hex or rgba)
+- New shared colour chooser (src/shared/ui/ColourInput.jsx) with a reader for typed colours (src/shared/lib/parseColour.js): #RGB, #RGBA, #RRGGBB, #RRGGBBAA (with or without #), rgb() and rgba() (see-through as 0 to 1 or a percent), spaces and any case, and common names like white or light blue. A colour swatch fills the text box with hex; a wrong colour shows a short message and is not used; a small preview shows see-through colours on a checker pattern.
+- PDF Background Colour: new "Custom colour" choice next to the ready colours. The see-through number is used as the colour's opacity in the PDF. The typed colour is remembered on this device.
+- Photo Collage Maker: "Custom colour" background. The collage is a JPG, so a see-through colour is mixed with white.
+- Remove Picture Background: besides tapping the picture, you can type the colour to remove (hex or rgb). See-through is ignored there, and the page says so.
+- Black and White Image, Border (border colour) and Text to Image (background colour, text colour chosen for you): "Custom colour" too.
+- Left as they are: Add Text to Image, Stamp PDF and QR Code Generator (text or code colours, not backgrounds; a custom QR colour can make the code hard to scan), Certificate and Name Plate (ready styles only), Passport Photo Sheet, Barcode Maker, Rotate, Crop and GIF Maker (no colour choice today, white is fixed).
+- Not checked in a real browser (no browser was available): checked by tests (colour reader, chooser, PDF background task, text colour choice) and the build only. Hindi not checked by a native speaker.
+
 ## Easier to find tools
 - Search: a tool shows when any useful word matches, best match first, in one ranked list. Words in the tool name count more. Everyday words work ("reduce", "shrink", "size", "KB" find Compress; "combine" finds Merge; "photo" finds image tools; a few Hindi words too, in src/shared/lib/searchSynonyms.js). "PDF" alone does not keep a tool when better words were typed. On the Hindi site the English tool words are searched too.
 - Home page: a row of group buttons with counts under Popular tools (plain #group links; they open the group). On phones the row scrolls sideways inside itself.

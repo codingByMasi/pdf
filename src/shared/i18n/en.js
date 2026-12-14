@@ -3,6 +3,7 @@ import { formatPagesEn } from './formatPagesEn.js';
 import { ocrTextEn } from './ocrTextEn.js';
 import { calcTextEn } from './calcTextEn.js';
 import { calcText2En } from './calcText2En.js';
+import { colourTextEn } from './colourTextEn.js';
 import { hubAboutEn } from './hubAboutEn.js';
 import { aboutEn } from './aboutEn.js';
 import { aboutEn2 } from './aboutEn2.js';
@@ -3094,4 +3095,5 @@ export const en = {
   ...ocrTextEn,
   ...calcTextEn,
   ...calcText2En,
+  ...colourTextEn,
 };

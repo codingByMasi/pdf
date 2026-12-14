@@ -3,6 +3,7 @@ import { formatPagesHi } from './formatPagesHi.js';
 import { ocrTextHi } from './ocrTextHi.js';
 import { calcTextHi } from './calcTextHi.js';
 import { calcText2Hi } from './calcText2Hi.js';
+import { colourTextHi } from './colourTextHi.js';
 import { hubAboutHi } from './hubAboutHi.js';
 import { aboutHi } from './aboutHi.js';
 import { aboutHi2 } from './aboutHi2.js';
@@ -3094,4 +3095,5 @@ export const hi = {
   ...ocrTextHi,
   ...calcTextHi,
   ...calcText2Hi,
+  ...colourTextHi,
 };

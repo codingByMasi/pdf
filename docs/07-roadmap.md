@@ -168,6 +168,12 @@ Not built unless the owner asks.
 - [x] Tool pages: no repeated question, all guides of the tool listed; guides page under headings
 - [ ] Check the home page and group buttons on real phones (320 to 400 px), Safari and Firefox
 
+## Type your own colour (Dec 2026)
+- [x] Shared colour chooser: swatch plus a text box for hex or rgba, with a preview and a friendly message for a wrong colour
+- [x] Custom colour in PDF Background Colour (see-through as opacity), Photo Collage, Black and White Image border and Text to Image
+- [x] Remove Picture Background: type the colour to remove (see-through ignored)
+- [ ] Check the colour chooser on real phones (iPhone Safari and Android Chrome colour pickers), Firefox and Samsung Internet
+
 ## AdSense content (Dec 2026)
 - [x] Every tool page has four text blocks in English and Hindi, About page names the owner, Contact shows the email
 - [ ] Wait for Search Console's "Crawled, currently not indexed" check to finish, then ask AdSense to review again

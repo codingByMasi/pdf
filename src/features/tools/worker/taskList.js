@@ -109,7 +109,7 @@ export const tasks = {
 
   pageBorders: ({ bytes, options }, { onProgress }) => addBorders(bytes, options, onProgress),
 
-  background: ({ bytes, name }, { onProgress }) => addBackground(bytes, name, onProgress),
+  background: ({ bytes, name, custom }, { onProgress }) => addBackground(bytes, name, onProgress, custom),
 
   // Returns { bytes, replaced }.
   stamp: ({ bytes, options }, { onProgress }) => addStamp(bytes, options, {}, onProgress),
