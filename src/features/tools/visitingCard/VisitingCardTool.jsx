@@ -17,7 +17,7 @@ export default function VisitingCardTool() {
   const field = (k, label, extra = {}) => <TextField label={label} value={f[k]} onChange={set(k)} {...extra} />;
   const make = async () => ({ ...(await cardPdf({ ...f, accent: style.accent, sheet })), fileName: 'visiting-cards.pdf' });
   return (
-    <DocShell toolId="visitingCard" make={make} canRun={f.name.trim() !== ''}>
+    <DocShell toolId="visitingCard" make={make} formKey={JSON.stringify([sheet, f, style.accent])} canRun={f.name.trim() !== ''}>
       {style.controls}
       <ChoiceGroup chips legend={t('card.sheet')} value={sheet} onChange={setSheet} options={[{ value: 'sheet', label: t('card.ten') }, { value: 'one', label: t('card.one') }]} />
       <div className="form-fields">{field('name', t('card.name'))}{field('title', t('card.jobTitle'))}</div>

@@ -20,7 +20,7 @@ export default function LetterMakerTool() {
   const set = (k) => (e) => setF((now) => ({ ...now, [k]: e.target.value }));
   const make = async () => ({ ...(await letterPdf({ ...f, template, date: dmy(f.date) }, await tFor(style.docLang))), fileName: 'letter.pdf' });
   return (
-    <DocShell toolId="letterMaker" make={make} canRun={f.name.trim() !== '' && f.to.trim() !== ''}>
+    <DocShell toolId="letterMaker" make={make} formKey={JSON.stringify([template, f, style.docLang, style.accent])} canRun={f.name.trim() !== '' && f.to.trim() !== ''}>
       {style.controls}
       <ChoiceGroup legend={t('letter.which')} value={template} onChange={setTemplate} options={TEMPLATES.map((v) => ({ value: v, label: t(`letter.${v}.name`) }))} />
       <div className="form-fields">

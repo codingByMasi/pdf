@@ -2,12 +2,16 @@
 import { useState } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { usePref } from '../../../shared/lib/usePref.js';
+import { parseAmount } from '../../../shared/lib/parseAmount.js';
+import { InputError } from '../../../shared/ui/InputError.jsx';
 import { TextField } from '../../../shared/ui/TextField.jsx';
+import { AmountField } from '../calcKit/AmountField.jsx';
 import { todayText } from '../calcKit/dates.js';
 import { DocShell } from '../docKit/DocShell.jsx';
 import { useDocStyle } from '../docKit/DocStyle.jsx';
 import { ListEditor } from '../docKit/ListEditor.jsx';
 import { tFor } from '../docKit/tFor.js';
+import { findInvoiceProblem } from './invoiceMath.js';
 import { invoicePdf } from './invoicePdf.js';
 
 const BLANK = { desc: '', qty: '1', rate: '' };
@@ -24,9 +28,12 @@ export default function InvoiceMakerTool() {
     const out = await invoicePdf({ ...f, items, gst, accent: style.accent }, await tFor(style.docLang));
     return { ...out, fileName: `invoice-${(f.number || '1').replace(/[^\w-]+/g, '') || '1'}.pdf` };
   };
-  const ready = f.seller.trim() && f.buyer.trim() && items.some((i) => i.desc.trim() && Number(i.rate) > 0);
+  // A box that is not a number stops the invoice with a message naming the box, instead of quietly counting it as 0.
+  const problem = findInvoiceProblem(items, gst);
+  const problemBox = !problem ? '' : problem.field === 'gst' ? t('invoice.gstRate') : `${t('invoice.item')} ${problem.row}: ${t(`invoice.col.${problem.field}`)}`;
+  const ready = !problem && f.seller.trim() && f.buyer.trim() && items.some((i) => i.desc.trim() && parseAmount(i.rate) > 0);
   return (
-    <DocShell toolId="invoiceMaker" make={make} canRun={Boolean(ready)}>
+    <DocShell toolId="invoiceMaker" make={make} formKey={JSON.stringify([f, items, gst, style.docLang, style.accent])} canRun={Boolean(ready)}>
       {style.controls}
       <h3>{t('invoice.you')}</h3>
       <div className="form-fields">{field('seller', t('invoice.seller'))}{field('sellerTax', t('invoice.taxIdLabel'))}</div>
@@ -36,8 +43,9 @@ export default function InvoiceMakerTool() {
       {field('buyerAddress', t('invoice.address'), { multiline: true })}
       <div className="form-fields">{field('number', t('invoice.numberLabel'))}{field('date', t('invoice.dateLabel'), { type: 'date' })}</div>
       <ListEditor legend={t('invoice.items')} itemLabel={t('invoice.item')} items={items} onChange={setItems} blank={BLANK} max={40}
-        fields={[{ key: 'desc', label: t('invoice.col.desc') }, { key: 'qty', label: t('invoice.col.qty'), type: 'number', inputMode: 'decimal' }, { key: 'rate', label: t('invoice.col.rate'), type: 'number', inputMode: 'decimal' }]} />
-      <TextField label={t('invoice.gstRate')} type="number" inputMode="decimal" min="0" max="100" value={gst} onChange={(e) => setGst(e.target.value)} hint={t('invoice.gstHint')} />
+        fields={[{ key: 'desc', label: t('invoice.col.desc') }, { key: 'qty', label: t('invoice.col.qty'), type: 'text', inputMode: 'decimal' }, { key: 'rate', label: t('invoice.col.rate'), type: 'text', inputMode: 'decimal' }]} />
+      <AmountField label={t('invoice.gstRate')} value={gst} onChange={(e) => setGst(e.target.value)} hint={t('invoice.gstHint')} />
+      {problem ? <InputError>{t('calc.notNumber', { box: problemBox })}</InputError> : null}
       {field('notes', t('invoice.notes'), { multiline: true })}
     </DocShell>
   );

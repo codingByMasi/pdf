@@ -28,7 +28,7 @@ export default function TimetableMakerTool() {
     fileName: 'timetable.pdf',
   });
   return (
-    <DocShell toolId="timetableMaker" make={make}>
+    <DocShell toolId="timetableMaker" make={make} formKey={JSON.stringify([days, periods, title, cells, times, style.docLang, style.accent])}>
       {style.controls}
       <TextField label={t('timetable.title')} value={title} onChange={(e) => setTitle(e.target.value)} hint={t('timetable.titleHint')} />
       <ChoiceGroup chips legend={t('timetable.days')} value={days} onChange={setDays} options={[{ value: '5', label: t('timetable.d5') }, { value: '6', label: t('timetable.d6') }]} />
