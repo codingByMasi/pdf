@@ -79,7 +79,8 @@ describe('applyToTemplate', () => {
     expect(html).toContain(`og:image" content="${config.siteUrl}/og/hi/merge.jpg"`);
     expect(html).toContain('twitter:card" content="summary_large_image"');
     expect(html).toContain('application/ld+json');
-    expect(html).toContain('<div id="root"><h1>');
+    expect(html).toContain('<div id="root"><nav aria-label="breadcrumb">');
+    expect(html).toContain('<h1>');
   });
   it('escapes dangerous characters', () => {
     const info = { title: 'a "b" <c>', description: 'x" onload="y', jsonLd: { t: '</script>' }, body: '', image: 'default' };
