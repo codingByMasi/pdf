@@ -1,9 +1,9 @@
 // Counts words, characters, sentences, paragraphs and reading time. Works with Hindi too.
 const NOT_AN_END = '\u2024';
-// Short forms whose dot does not end a sentence (Dr. Rao, Rs. 500, e.g. this).
+// Short forms whose dot does not end a sentence (Dr. A, Rs. 500, e.g. this).
 const SHORT_FORMS = /\b(Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|Smt|Shri|Rs|vs|Fig|approx|Govt|Dept|Mt)\.(?=\s+\S)/gi;
 
-// Hides dots that are not sentence ends: in numbers (3.5), short forms, e.g. / i.e., and initials (R. K. Gupta).
+// Hides dots that are not sentence ends: in numbers (3.5), short forms, e.g. / i.e., and initials (A. B. Traders).
 function hideFalseEnds(text) {
   return text
     .replace(/(\d)\.(?=\d)/g, `$1${NOT_AN_END}`)
