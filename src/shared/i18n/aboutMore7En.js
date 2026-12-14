@@ -33,7 +33,7 @@ export const aboutMore7En = {
   'tool.encodeText.faq1q': 'Is the text I paste sent anywhere?',
   'tool.encodeText.faq1a': 'No. Encoding and decoding are done by your browser on your device, and nothing is sent to a server. A decoded value may still hold a token or a password, so treat the result with care.',
   'tool.markdownPreview.faq1q': 'Will it look the same on GitHub?',
-  'tool.markdownPreview.faq1a': 'Not exactly. This preview shows simple Markdown: headings, lists, quotes, code blocks, tables, bold text, and links as text with the address in brackets. Italics and inline code lose their marks, and pictures are not shown. Check on the final site too.',
+  'tool.markdownPreview.faq1a': 'Not exactly. This preview shows simple Markdown: headings, lists, quotes, code blocks, tables, bold, italic, inline code and links (they open in a new tab). Pictures are not shown, and some extras that GitHub adds are not either. Check on the final site too.',
   'tool.speech.faq1q': 'Is my text sent anywhere?',
   'tool.speech.faq1a': 'This site does not send it. Your browser reads the text with the voices it has. Some browsers also list online voices, and with one of those the browser itself may send the text to its maker\'s service to make the sound. Voices that come with your device work without the internet.',
   'tool.caseConvert.faq1q': 'Is the text I paste sent anywhere?',

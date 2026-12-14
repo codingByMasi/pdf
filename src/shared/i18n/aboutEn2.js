@@ -113,7 +113,7 @@ export const aboutEn2 = {
   "tool.qrMaker.about3p": "The code holds your text itself. It does not go through any website of ours, so it keeps working for ever, and we never see what you put in it. Download it as PNG for everyday use, or SVG if you will print it large.",
 
   "tool.wordCount.about1h": "What Word Counter does",
-  "tool.wordCount.about1p": "Word Counter counts the words, letters and sentences in your text, and shows the reading time. Writers, students and people filling forms use it to meet a limit, such as 250 words for an essay or 500 characters for an application.",
+  "tool.wordCount.about1p": "Word Counter counts the words, characters and sentences in your text, and shows the reading time. Writers, students and people filling forms use it to meet a limit, such as 250 words for an essay or 500 characters for an application.",
   "tool.wordCount.about2h": "How it counts",
   "tool.wordCount.about2p": "Words are counted by spaces and sentences by full stops, including the Hindi purna viram. The numbers change while you type, so you can stop exactly at your limit. Different websites may count in slightly different ways, such as how they treat a hyphen, so leave a little room under a strict limit.",
   "tool.wordCount.about3h": "Nothing is sent",

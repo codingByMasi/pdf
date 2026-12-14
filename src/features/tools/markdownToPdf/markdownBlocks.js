@@ -1,23 +1,10 @@
-// Reads simple Markdown (headings, lists, quotes, code, tables, bold, links) into the same blocks the HTML tool draws.
+// Reads simple Markdown (headings, lists, quotes, code, tables, bold, italic, links) into the same blocks the HTML tool draws.
+import { inlineRuns } from './markdownInline.js';
+
+export { inlineRuns };
+
 const BULLET = /^(\s*)([-*+])\s+(.*)$/;
 const ORDERED = /^(\s*)(\d+)[.)]\s+(.*)$/;
-
-// Turns inline marks into plain runs: **bold** is bold; code, italics and links lose their marks.
-export function inlineRuns(text) {
-  const runs = [];
-  const plain = text
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/\[([^\]]+)\]\(([^)\s]+)[^)]*\)/g, '$1 ($2)')
-    .replace(/`([^`]*)`/g, '$1')
-    .replace(/(^|[^*_])[*_]([^*_\s][^*_]*)[*_](?!\w)/g, '$1$2');
-  const parts = plain.split(/(\*\*[^*]+\*\*|__[^_]+__)/);
-  for (const part of parts) {
-    if (!part) continue;
-    if (/^(\*\*|__)[\s\S]+(\*\*|__)$/.test(part)) runs.push({ text: part.slice(2, -2), bold: true });
-    else runs.push({ text: part, bold: false });
-  }
-  return runs.length ? runs : [{ text: '', bold: false }];
-}
 
 const cells = (line) => line.trim().replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim());
 const isDivider = (line) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line) && line.includes('-');
@@ -70,4 +57,12 @@ export function markdownToBlocks(source) {
   }
   flush();
   return { blocks, skippedImages };
+}
+
+// For the PDF: a link is printed as its words with the address in brackets, so a printed copy still shows it.
+export function printableBlocks(blocks) {
+  return blocks.map((block) => {
+    if (!block.runs) return block;
+    return { ...block, runs: block.runs.map((run) => (run.href ? { text: `${run.text} (${run.href})`, bold: run.bold } : run)) };
+  });
 }
