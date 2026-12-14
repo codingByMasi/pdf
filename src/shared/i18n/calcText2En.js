@@ -4,10 +4,10 @@ const privacy = ['Is anything I type sent anywhere?', 'No. The sums are done ins
 
 export const calcText2En = {
   'gst.modeLabel': 'What do you want?', 'gst.add': 'Add GST to a price', 'gst.remove': 'Take GST out of a price',
-  'gst.amount': 'Amount (₹)', 'gst.rate': 'GST rate (%)', 'gst.quick': 'Common rates',
+  'gst.amount': 'Amount (₹)', 'gst.rate': 'GST rate (%)', 'gst.quick': 'Main rates (since 22 Sept 2025)',
   'gst.base': 'Price without GST', 'gst.gst': 'GST amount', 'gst.half': 'CGST or SGST (each half)', 'gst.total': 'Price with GST',
   'gst.bad': 'Please enter an amount and a GST rate.', 'gst.range': 'These numbers are too big. The GST rate can be up to 100%.',
-  'gst.note': 'For sales inside one state, GST is split equally into CGST and SGST. For sales between states it is one IGST of the full amount. This page does not know what your item is, so it uses only the rate you type. Check the right rate on the official GST site.',
+  'gst.note': 'Since 22 September 2025 the main GST rates are 5% and 18%, and 40% for a few items such as pan masala, tobacco and sugary drinks; the old 12% and 28% rates are gone for most goods. A few items have other rates, such as 0% (nil), 0.25% or 3%: type those in the rate box. For sales inside one state, GST is split equally into CGST and SGST. For sales between states it is one IGST of the full amount. This page does not know what your item is, so it uses only the rate you type. Check the right rate on the official GST site.',
   'simple.amount': 'Starting amount (₹)', 'simple.rate': 'Interest per year (%)', 'simple.years': 'Years', 'simple.interest': 'Interest', 'simple.total': 'Total amount',
   'simple.note': 'This is a guide only. Most bank deposits and loans use compound interest, so they will give a different figure. Tax is not counted.', 'simple.bad': 'Please enter an amount, a yearly interest rate and the number of years.', 'simple.range': 'These numbers are too big. Use up to 100 years and 100% interest.',
   'fd.kindLabel': 'Which deposit?', 'fd.fd': 'Fixed deposit (FD)', 'fd.rd': 'Recurring deposit (RD)',
@@ -17,7 +17,7 @@ export const calcText2En = {
   'fd.note': 'This adds interest every 3 months, which most Indian banks do. Your bank may count days a little differently. Tax on the interest, penalties for taking money out early and special rates for senior citizens are not counted. For the exact figure, ask your bank.',
   ...make({
     gstCalc: {
-      seoTitle: 'GST Calculator – Add or Remove GST Online', seoDesc: 'Add GST to a price or take it out, with the CGST and SGST split. 5, 12, 18 and 28 percent. Free, no login, nothing you type leaves your device.',
+      seoTitle: 'GST Calculator – Add or Remove GST Online', seoDesc: 'Add GST to a price or take it out, with CGST and SGST. New rates 5, 18 and 40 percent, or any rate. Free, no login, nothing leaves your device.',
       name: 'GST Calculator', desc: 'Add GST to a price or take it out, and see the CGST and SGST.',
       step1: 'Choose to add GST or to take it out.', step2: 'Type the amount and pick the GST rate.', step3: 'Read the price, the GST and the CGST and SGST.',
       faq1q: privacy[0], faq1a: privacy[1], faq2q: 'What is CGST and SGST?', faq2a: 'When you sell inside one state, the GST is split in two equal parts: CGST for the central government and SGST for the state. Between states, the full amount is IGST.',
