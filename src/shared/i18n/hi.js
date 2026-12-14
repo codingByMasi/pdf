@@ -1701,7 +1701,7 @@ export const hi = {
   "qrread.linkWarn": "यह एक वेब लिंक है। हम इसे आपके लिए नहीं खोलते। खोलने से पहले देखें कि यह कहाँ जाता है, ख़ासकर पैसों के मामले में।",
   "palette.base": "रंग चुनें",
   "palette.hex": "रंग कोड (hex)",
-  "palette.bad": "कृपया #1d4ed8 जैसा रंग लिखें।",
+  "palette.bad": "कृपया #1d4ed8, 1d4ed8, #f00 या rgb(29, 78, 216) जैसा रंग लिखें।",
   "palette.complementary": "विपरीत रंग",
   "palette.analogous": "पड़ोसी रंग",
   "palette.triadic": "बराबर दूरी के तीन रंग",

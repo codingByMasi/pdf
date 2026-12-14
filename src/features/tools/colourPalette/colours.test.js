@@ -15,6 +15,19 @@ describe('colours', () => {
     expect(p.triadic).toEqual(['#ff0000', '#00ff00', '#0000ff']);
     expect(p.shades).toHaveLength(6);
   });
+  it('keeps the base colour exactly in its own palettes (no rounding drift)', () => {
+    for (const base of ['#1d4ed8', '#3a7bd5', '#123456']) {
+      const p = makePalettes(base);
+      expect(p.complementary[0]).toBe(base);
+      expect(p.analogous[1]).toBe(base);
+      expect(p.triadic[0]).toBe(base);
+    }
+  });
+  it('accepts a colour typed without # or as rgb()', () => {
+    expect(makePalettes('FF0000').complementary).toEqual(['#ff0000', '#00ffff']);
+    expect(makePalettes('rgb(255,0,0)').triadic).toEqual(['#ff0000', '#00ff00', '#0000ff']);
+    expect(makePalettes('#f00').complementary[0]).toBe('#ff0000');
+  });
   it('writes the gradient', () => {
     expect(gradientCss(90.4, ['#fff', '#000'])).toBe('background: linear-gradient(90deg, #fff, #000);');
   });

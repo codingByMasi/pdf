@@ -1701,7 +1701,7 @@ export const en = {
   "qrread.linkWarn": "This is a web link. We do not open it for you. Check where it goes before you open it, especially for payments.",
   "palette.base": "Pick a colour",
   "palette.hex": "Colour code (hex)",
-  "palette.bad": "Please type a colour like #1d4ed8.",
+  "palette.bad": "Please type a colour like #1d4ed8, 1d4ed8, #f00 or rgb(29, 78, 216).",
   "palette.complementary": "Opposite colour",
   "palette.analogous": "Neighbour colours",
   "palette.triadic": "Three colours spaced evenly",

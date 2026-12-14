@@ -1,6 +1,9 @@
 // Colour maths for the palette and gradient tool: hex <-> HSL, matching colours, and the CSS for a gradient.
-export function hexToHsl(hex) {
-  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+import { colourToHex } from '../../../shared/lib/colourText.js';
+
+// Exact HSL (not rounded), so turning a colour and back does not drift (#1d4ed8 stays #1d4ed8).
+function exactHsl(hex) {
+  const m = /^#([0-9a-f]{6})$/.exec(colourToHex(hex) ?? '');
   if (!m) return null;
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16) / 255);
   const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
@@ -8,7 +11,13 @@ export function hexToHsl(hex) {
   const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
   let h = 0;
   if (d) h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  return { h: (Math.round(h * 60) + 360) % 360, s: Math.round(s * 100), l: Math.round(l * 100) };
+  return { h: (h * 60 + 360) % 360, s: s * 100, l: l * 100 };
+}
+
+// Rounded HSL for showing to people. Accepts any colour text that colourToHex reads.
+export function hexToHsl(hex) {
+  const hsl = exactHsl(hex);
+  return hsl && { h: Math.round(hsl.h) % 360, s: Math.round(hsl.s), l: Math.round(hsl.l) };
 }
 
 export function hslToHex({ h, s, l }) {
@@ -21,11 +30,13 @@ export function hslToHex({ h, s, l }) {
 
 const turn = (hsl, deg) => ({ ...hsl, h: (hsl.h + deg + 360) % 360 });
 
-// Sets of matching colours for a base colour (a hex text). Returns null if the hex is wrong.
-export function makePalettes(hex) {
-  const base = hexToHsl(hex);
+// Sets of matching colours for a base colour (colour text). Returns null if the colour cannot be read.
+// The base colour itself is always shown exactly as typed (as #rrggbb).
+export function makePalettes(text) {
+  const exact = colourToHex(text);
+  const base = exactHsl(exact ?? '');
   if (!base) return null;
-  const hexes = (list) => list.map(hslToHex);
+  const hexes = (list) => list.map((c) => (c === base ? exact : hslToHex(c)));
   return {
     complementary: hexes([base, turn(base, 180)]),
     analogous: hexes([turn(base, -30), base, turn(base, 30)]),
