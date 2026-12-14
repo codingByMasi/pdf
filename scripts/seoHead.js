@@ -7,7 +7,7 @@ export function applyToTemplate(html, info, route, config, lang = 'en') {
   const image = `${config.siteUrl}/og/${lang}/${info.image}.jpg`;
   const tags = [
     `<meta name="description" content="${h(info.description)}" />`,
-    `<meta name="robots" content="${info.noindex ? 'noindex' : 'index, follow'}" />`,
+    `<meta name="robots" content="${info.noindex ? 'noindex' : 'index, follow, max-image-preview:large'}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${h(config.siteName)}" />`,
     `<meta property="og:title" content="${h(info.title)}" />`,

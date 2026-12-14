@@ -59,7 +59,7 @@ export function I18nProvider({ children }) {
     () => ({
       lang,
       setLang,
-      t: (key, vars) => translate(languages[lang], fallbackLanguage, key, vars),
+      t: (key, vars) => translate(languages[lang] ?? {}, fallbackLanguage(), key, vars),
     }),
     [lang, setLang],
   );

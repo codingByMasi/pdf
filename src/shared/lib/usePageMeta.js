@@ -43,7 +43,7 @@ export function usePageMeta({ title, description, path, image = 'default', noind
     setTag('meta[property="og:locale"]', meta('property', 'og:locale'), 'content', LOCALES[lang]);
     setTag('meta[name="twitter:title"]', meta('name', 'twitter:title'), 'content', full);
     setTag('meta[name="twitter:description"]', meta('name', 'twitter:description'), 'content', desc);
-    setTag('meta[name="robots"]', meta('name', 'robots'), 'content', noindex ? 'noindex' : 'index, follow');
+    setTag('meta[name="robots"]', meta('name', 'robots'), 'content', noindex ? 'noindex' : 'index, follow, max-image-preview:large');
     if (path === undefined) return;
     const picture = `${config.siteUrl}/og/${lang}/${image}.jpg`;
     setTag('meta[property="og:image"]', meta('property', 'og:image'), 'content', picture);
