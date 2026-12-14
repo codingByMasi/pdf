@@ -49,6 +49,10 @@ Nobody can promise a Google ranking. This list does the honest things that help:
 - View source of a built page (`dist/merge-pdf.html`): title, description, canonical, hreflang, JSON-LD are present.
 - Rich Results Test (search.google.com/test/rich-results) on a tool page and a guide page.
 
+## IndexNow (built)
+- After each live deploy (Cloudflare build of main), scripts/indexNow.js tells Bing, Yandex and other IndexNow engines about every page. Bing also feeds DuckDuckGo, Yahoo and ChatGPT search.
+- The key is `config.indexNowKey` and the same text sits in `public/<key>.txt`. Empty key turns it off. Builds on a computer or on other branches never send.
+
 ## Search engine ownership codes (built, empty until you paste the code)
 - Google Search Console: choose "HTML tag", copy the long code from content="..." and paste it as `seo.googleVerification` in src/config.js.
 - Bing Webmaster Tools: choose "HTML Meta Tag", copy the code from content="..." and paste it as `seo.bingVerification`. (Or use Bing's "Import from Google Search Console", which needs no code.)

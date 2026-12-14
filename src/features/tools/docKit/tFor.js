@@ -4,6 +4,6 @@ import { translate } from '../../../shared/i18n/translate.js';
 
 export async function tFor(lang) {
   await loadLanguage(lang);
-  const dict = languages[lang] ?? fallbackLanguage;
-  return (key, vars) => translate(dict, fallbackLanguage, key, vars);
+  const dict = languages[lang] ?? {};
+  return (key, vars) => translate(dict, fallbackLanguage(), key, vars);
 }

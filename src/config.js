@@ -11,6 +11,8 @@ export const config = {
   analytics: { measurementId: 'G-7K1TK7NL4M' },
   // Paste the code each search engine gives you (just the code, not the whole tag) to prove you own the site. Empty means no tag.
   seo: { googleVerification: '', bingVerification: '' },
+  // IndexNow key (public on purpose; public/<key>.txt holds the same text). Bing, Yandex and others use it to hear about new pages after each live deploy. Empty turns it off.
+  indexNowKey: '69467b1b5abb068e43c54b4570dc2487',
   limits: {
     maxFileMB: 100,
     maxFiles: 50,
