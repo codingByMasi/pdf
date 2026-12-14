@@ -165,3 +165,11 @@ Not built unless the owner asks.
 - [x] Every tool page has four text blocks in English and Hindi, About page names the owner, Contact shows the email
 - [ ] Wait for Search Console's "Crawled, currently not indexed" check to finish, then ask AdSense to review again
 - [ ] Have a native speaker read the Hindi text
+
+## Tool fixes (Dec 2026 tool test)
+- [x] ZIP to PDF with stored zips, page tools file size (one copy of shared pictures and fonts), timetable day names
+- [x] CSS minifier (selector spaces, quoted strings), Markdown preview (italic, code, headings, safe links), word counter sentences and "Characters" label
+- [x] Colour palette (#f00, ff0000, rgb(), exact base colour), invoice (no stale download, commas)
+- [x] GST rate chips 5/18/40 (from 22 Sept 2025), commas in all number boxes, figures not split on phones, calmer error heading that names the box
+- [ ] Check the fixes by hand in Chrome, Firefox and Safari on a phone (320px and 500px), especially result figures and the Markdown preview
+- [ ] Markdown to PDF: draw inline code in a monospace font (needs a monospace font file that covers ₹ and Hindi)

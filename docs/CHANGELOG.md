@@ -1,4 +1,19 @@
 # Changelog
+## Tool fixes (found by the Dec 2026 tool test)
+- ZIP to PDF: zips whose pictures are stored, not packed (made with "store", some phone and backup apps) now work. Before, they gave "picture could not be read".
+- Rotate, Reverse, Delete, Extract, Organize, Duplicate, Split by size, Halve, Redact and Repair: the new file is about the same size as the old one. Before, pictures and fonts used by many pages were copied once per page, so files came out about 4 times bigger (sample: 36 KB in, 160 KB out; now 35 KB).
+- CSS Minifier: keeps the space in "div :first-child" (it changes what the rule matches) and never changes text inside quotes, even "/* ... */" written in a string.
+- Timetable Maker: the day column is as wide as the longest day name in the chosen language, with a smaller font if needed, so "Wednesday" is no longer printed as "Wednesda". Hindi day names checked too.
+- Markdown Preview: *italic*, _italic_ and `code` now show as italic and code, headings are bigger than body text, and links open in a new tab (only web and mail links; anything else stays plain text). Markdown to PDF still prints links as words with the address in brackets.
+- Colour Palette: accepts a colour typed without # ("ff0000"), short ("#f00") or as rgb(255, 0, 0). The colour box and the CSS always use a proper #hex. Your own colour now stays exactly as typed in its palettes (#1d4ed8 no longer shows as #1d4fd7).
+- Invoice Maker: after any change to the form, the old "Your file is ready / Download" disappears, so an old invoice cannot be downloaded by mistake (same for all document makers). Amounts like "50,000" and "5,00,000" are read correctly; a box that is not a number shows a message instead of quietly becoming 0.
+- Word Counter: "3.5", "Dr.", "Rs.", "e.g." and initials such as "R. K." no longer count as the end of a sentence. "Letters" is now called "Characters", because it counts spaces and punctuation too.
+- GST Calculator: rate buttons are now 5%, 18% and 40%, the main rates since 22 September 2025; 12% and 28% were removed for most goods. Any other rate (0%, 0.25%, 3%) can still be typed. Source checked: Press Information Bureau (Ministry of Finance), 3 Sept 2025, "Recommendations of the 56th Meeting of the GST Council" (https://www.pib.gov.in/PressReleasePage.aspx?PRID=2163555): two rates, 18% standard and 5% merit, and a special 40% rate for a few goods, from 22 September 2025.
+- All calculators and the invoice: number boxes accept "5,00,000", "50,000", "1,25,000.75", spaces and ₹. Anything else gets a clear message.
+- Result figures on EMI, SIP, compound and simple interest, FD/RD and other calculators no longer break in the middle of a number on phones. Long figures get a smaller font.
+- Typing mistakes now show "Please check what you typed" instead of "Something went wrong", which stays for real failures. SIP, compound interest, simple interest, FD/RD, EMI and GST now say which box is wrong (for example "Interest per year (%) cannot be less than 0").
+- Honest limits: checked by tests, the build and PDF renders only, not in a real browser or on a phone. The figure-fitting CSS was checked by reasoning for 320px to 500px screens, not on a device. Markdown to PDF still draws inline code in the normal font (there is no monospace font in the PDF font set). Hindi not checked by a native speaker.
+
 ## About page wording
 - The "Who we are" section of the About page (English and Hindi) now reads as an independent website based in India, with the site email. No personal name, and no claim of a company. Hindi not checked by a native speaker.
 
