@@ -41,7 +41,7 @@ export function HubPage({ hub }) {
         </>
       ) : null}
       <section className="about-section">
-        {[1, 2].map((n) => (
+        {[1, 2, 3].filter((n) => n < 3 || t(`hub.${hub.category}.about3h`) !== `hub.${hub.category}.about3h`).map((n) => (
           <div key={n} className="about-block">
             <h2>{t(`hub.${hub.category}.about${n}h`)}</h2>
             <p>{t(`hub.${hub.category}.about${n}p`)}</p>

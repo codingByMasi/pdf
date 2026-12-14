@@ -5,6 +5,7 @@ import { calcTextHi } from './calcTextHi.js';
 import { calcText2Hi } from './calcText2Hi.js';
 import { colourTextHi } from './colourTextHi.js';
 import { hubAboutHi } from './hubAboutHi.js';
+import { hubAbout3Hi } from './hubAbout3Hi.js';
 import { aboutHi } from './aboutHi.js';
 import { aboutHi2 } from './aboutHi2.js';
 import { aboutHi3 } from './aboutHi3.js';
@@ -18,6 +19,10 @@ import { aboutMore8Hi } from './aboutMore8Hi.js';
 import { aboutMore9Hi } from './aboutMore9Hi.js';
 import { aboutMore10Hi } from './aboutMore10Hi.js';
 import { examTextHi } from './examTextHi.js';
+import { aboutDeepAHi } from './aboutDeepAHi.js';
+import { aboutDeepBHi } from './aboutDeepBHi.js';
+import { aboutDeepCHi } from './aboutDeepCHi.js';
+import { aboutDeepDHi } from './aboutDeepDHi.js';
 export const hi = {
   "nav.skip": "मुख्य भाग पर जाएँ",
   "nav.home": "होम पेज पर जाएँ",
@@ -826,7 +831,7 @@ export const hi = {
   "tool.imageResize.seoTitle": "इमेज का आकार बदलें – मुफ़्त",
   "tool.imageResize.seoDesc": "तस्वीर का आकार प्रतिशत, चौड़ाई या ऊँचाई से बदलें। मुफ़्त, बिना लॉगिन, और आपकी फ़ाइलें आपके डिवाइस से बाहर नहीं जातीं।",
   "tool.imageCompress.seoTitle": "इमेज छोटी करें – मुफ़्त",
-  "tool.imageCompress.seoDesc": "JPG या PNG फ़ाइल छोटी करें। मुफ़्त, बिना लॉगिन, और आपकी फ़ाइलें आपके डिवाइस से बाहर नहीं जातीं।",
+  "tool.imageCompress.seoDesc": "तस्वीर की फ़ाइल छोटी करें और JPG या WebP में सेव करें। मुफ़्त, बिना लॉगिन, और आपकी फ़ाइलें आपके डिवाइस से बाहर नहीं जातीं।",
   "tool.imageConvert.seoTitle": "इमेज PNG JPG WebP में बदलें – मुफ़्त",
   "tool.imageConvert.seoDesc": "तस्वीरों को PNG, JPG और WebP में बदलें। मुफ़्त, बिना लॉगिन, और आपकी फ़ाइलें आपके डिवाइस से बाहर नहीं जातीं।",
   "tool.imageTarget.seoTitle": "इमेज 50 KB या किसी भी आकार में – मुफ़्त",
@@ -1031,7 +1036,7 @@ export const hi = {
   "case.snake": "snake_case",
   "case.kebab": "kebab-case",
   "qrmaker.text": "QR कोड के लिए टेक्स्ट या लिंक",
-  "qrmaker.hint": "जैसे वेब लिंक, फ़ोन नंबर या छोटा संदेश।",
+  "qrmaker.hint": "जैसे वेब लिंक या छोटा संदेश। फ़ोन नंबर पर कॉल का विकल्प चाहिए, तो पहले tel: लिखें, जैसे tel:+919876543210।",
   "qrmaker.level": "खराबी से बचाव",
   "qrmaker.level.L": "कम (सबसे छोटा कोड)",
   "qrmaker.level.M": "मध्यम",
@@ -2089,7 +2094,7 @@ export const hi = {
   "tool.pdfInfo.faq1q": "क्या मेरी फ़ाइल अपलोड होती है?",
   "tool.pdfInfo.faq1a": "नहीं। सारा काम आपके ब्राउज़र में होता है। आपकी फ़ाइल आपके डिवाइस से बाहर नहीं जाती।",
   "tool.pdfInfo.faq2q": "फ़ाइल की जानकारी क्यों हटाएँ?",
-  "tool.pdfInfo.faq2a": "इसमें आपका नाम या इस्तेमाल किया प्रोग्राम दिख सकता है। फ़ाइल शेयर करने से पहले हटाना निजता के लिए अच्छा है।",
+  "tool.pdfInfo.faq2a": "इसमें आपका नाम या इस्तेमाल किया प्रोग्राम दिख सकता है। यह टूल मुख्य बॉक्स खाली करता है, पर कुछ PDF में इसकी दूसरी कॉपी XMP नाम के हिस्से में रहती है, जिसे यह साफ़ नहीं करता। फ़ाइल शेयर करने से पहले निजता के लिए \"PDF की छिपी जानकारी साफ़ करें\" टूल इस्तेमाल करें, जो वह कॉपी भी हटाता है।",
   "tool.headerFooter.name": "PDF में हेडर और फ़ुटर जोड़ें",
   "tool.headerFooter.desc": "हर पेज के ऊपर और नीचे एक लाइन का टेक्स्ट लगाएँ।",
   "tool.headerFooter.step1": "अपनी PDF फ़ाइल जोड़ें।",
@@ -2136,7 +2141,7 @@ export const hi = {
   "tool.compare.faq2q": "क्या यह तस्वीरें भी मिलाता है?",
   "tool.compare.faq2a": "नहीं। यह सिर्फ़ शब्द मिलाता है। बदली हुई तस्वीर या लेआउट नहीं दिखता।",
   "tool.extractImages.name": "PDF से तस्वीरें निकालें",
-  "tool.extractImages.desc": "PDF के अंदर की सारी तस्वीरें PNG फ़ाइलों में सेव करें।",
+  "tool.extractImages.desc": "PDF के अंदर की तस्वीरें PNG फ़ाइलों में सेव करें।",
   "tool.extractImages.step1": "अपनी PDF फ़ाइल जोड़ें।",
   "tool.extractImages.step2": "बटन दबाएँ।",
   "tool.extractImages.step3": "तस्वीरों वाली zip डाउनलोड करें।",
@@ -2151,8 +2156,8 @@ export const hi = {
   "tool.pdfToText.step3": "अपनी टेक्स्ट फ़ाइल डाउनलोड करें।",
   "tool.pdfToText.faq1q": "क्या मेरी फ़ाइल अपलोड होती है?",
   "tool.pdfToText.faq1a": "नहीं। सारा काम आपके ब्राउज़र में होता है। आपकी फ़ाइल आपके डिवाइस से बाहर नहीं जाती।",
-  "tool.pdfToText.faq2q": "मेरा टेक्स्ट खाली क्यों है?",
-  "tool.pdfToText.faq2a": "अगर PDF स्कैन की हुई है, तो उसमें शब्दों की सिर्फ़ तस्वीरें होती हैं। शब्द पढ़ने के लिए OCR चाहिए। इसके लिए इस साइट का ‘स्कैन PDF से टेक्स्ट’ टूल इस्तेमाल करें।",
+  "tool.pdfToText.faq2q": "यह क्यों कहता है कि कोई टेक्स्ट नहीं मिला?",
+  "tool.pdfToText.faq2a": "अगर PDF स्कैन की हुई है, तो उसमें शब्दों की सिर्फ़ तस्वीरें होती हैं, इसलिए निकालने के लिए कोई टेक्स्ट नहीं होता। तब टूल एक संदेश दिखाता है और कोई फ़ाइल नहीं बनाता। उन शब्दों को OCR से पढ़ने के लिए इस साइट का ‘स्कैन PDF से टेक्स्ट’ टूल इस्तेमाल करें।",
   "tool.markdownToPdf.name": "Markdown से PDF",
   "tool.markdownToPdf.desc": "Markdown टेक्स्ट को साफ़ PDF में बदलें।",
   "tool.markdownToPdf.step1": "Markdown फ़ाइल जोड़ें, या अपना टेक्स्ट पेस्ट करें।",
@@ -2215,7 +2220,7 @@ export const hi = {
   "tool.removeBlank.faq1q": "क्या मेरी फ़ाइल अपलोड होती है?",
   "tool.removeBlank.faq1a": "नहीं। सारा काम आपके ब्राउज़र में होता है। आपकी फ़ाइल आपके डिवाइस से बाहर नहीं जाती।",
   "tool.removeBlank.faq2q": "क्या यह छोटे नोट वाला पेज हटा देगा?",
-  "tool.removeBlank.faq2a": "'सावधान' सेटिंग में छोटे निशान वाले पेज भी रहते हैं। 'ढीला' में वे हट सकते हैं। नतीजा जाँच लें।",
+  "tool.removeBlank.faq2a": "'सावधान' सेटिंग में छोटे निशान वाले पेज भी रहते हैं। पहले से चुनी 'सामान्य' सेटिंग में सिर्फ़ बहुत छोटे धब्बों वाला पेज खाली माना जाता है। 'ढीला' में छोटे नोट वाले पेज हट सकते हैं। नतीजा जाँच लें।",
   "tool.pageBorders.name": "PDF में मार्जिन और बॉर्डर",
   "tool.pageBorders.desc": "PDF में सफ़ेद मार्जिन, फ्रेम की लाइन या खाली पेज जोड़ें।",
   "tool.pageBorders.step1": "अपनी PDF फ़ाइल जोड़ें।",
@@ -2298,7 +2303,7 @@ export const hi = {
   "tool.qrPages.faq2q": "क्या QR कोड स्कैन करना सुरक्षित है?",
   "tool.qrPages.faq2a": "उसमें सिर्फ़ वही टेक्स्ट होता है जो आपने लिखा। वह आपके ब्राउज़र में बनता है। छपे कोड को हमेशा फ़ोन से जाँच लें।",
   "tool.attach.name": "PDF में फ़ाइलें जोड़ें",
-  "tool.attach.desc": "दूसरी फ़ाइलों को PDF के अंदर अटैचमेंट की तरह जोड़ें।",
+  "tool.attach.desc": "दूसरी फ़ाइलों को PDF के अंदर अटैचमेंट की तरह जोड़ें, जिन्हें कोई भी खोल सकता है।",
   "tool.attach.step1": "अपनी PDF फ़ाइल जोड़ें।",
   "tool.attach.step2": "जोड़ने वाली फ़ाइलें चुनें।",
   "tool.attach.step3": "बटन दबाएँ और डाउनलोड करें।",
@@ -2314,7 +2319,7 @@ export const hi = {
   "tool.extractAttachments.faq1q": "क्या मेरी फ़ाइल अपलोड होती है?",
   "tool.extractAttachments.faq1a": "नहीं। सारा काम आपके ब्राउज़र में होता है। आपकी फ़ाइल आपके डिवाइस से बाहर नहीं जाती।",
   "tool.extractAttachments.faq2q": "अगर कोई न हो तो?",
-  "tool.extractAttachments.faq2a": "तब आपको बताया जाता है कि कोई फ़ाइल नहीं मिली।",
+  "tool.extractAttachments.faq2a": "तब एक संदेश बताता है कि कोई जुड़ी हुई फ़ाइल नहीं मिली। zip फिर भी दिखती है, पर वह ख़ाली होती है, इसलिए उसे डाउनलोड करने की ज़रूरत नहीं।",
   "tool.splitBy.name": "बुकमार्क या खाली पेज से PDF बाँटें",
   "tool.splitBy.desc": "PDF को उसके बुकमार्क या खाली पेजों पर काटकर हिस्सों में बाँटें।",
   "tool.splitBy.step1": "अपनी PDF फ़ाइल जोड़ें।",
@@ -2658,7 +2663,7 @@ export const hi = {
   "tool.caseConvert.faq2q": "क्या यह हिंदी अक्षर बदलता है?",
   "tool.caseConvert.faq2a": "नहीं। हिंदी में बड़े अक्षर नहीं होते, इसलिए वह वैसी ही रहती है।",
   "tool.qrMaker.name": "QR कोड जनरेटर",
-  "tool.qrMaker.desc": "लिंक, टेक्स्ट या फ़ोन नंबर के लिए QR कोड बनाएँ।",
+  "tool.qrMaker.desc": "किसी लिंक या छोटे टेक्स्ट के लिए QR कोड बनाएँ।",
   "tool.qrMaker.step1": "अपना लिंक या टेक्स्ट लिखें।",
   "tool.qrMaker.step2": "बचाव और रंग चुनें।",
   "tool.qrMaker.step3": "PNG या SVG डाउनलोड करें।",
@@ -3106,10 +3111,15 @@ export const hi = {
   ...aboutMore9Hi,
   ...aboutMore10Hi,
   ...hubAboutHi,
+  ...hubAbout3Hi,
   ...formatPagesHi,
   ...ocrTextHi,
   ...calcTextHi,
   ...calcText2Hi,
   ...colourTextHi,
   ...examTextHi,
+  ...aboutDeepAHi,
+  ...aboutDeepBHi,
+  ...aboutDeepCHi,
+  ...aboutDeepDHi,
 };
