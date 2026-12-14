@@ -1,4 +1,14 @@
 # Changelog
+## Easier to find tools
+- Search: a tool shows when any useful word matches, best match first, in one ranked list. Words in the tool name count more. Everyday words work ("reduce", "shrink", "size", "KB" find Compress; "combine" finds Merge; "photo" finds image tools; a few Hindi words too, in src/shared/lib/searchSynonyms.js). "PDF" alone does not keep a tool when better words were typed. On the Hindi site the English tool words are searched too.
+- Home page: a row of group buttons with counts under Popular tools (plain #group links; they open the group). On phones the row scrolls sideways inside itself.
+- Home page only: Fill & Sign is shown inside "Edit and sign", PDF to Image inside "Convert to and from PDF", Compress inside "Organize and compress" (11 groups instead of 14). Group pages (/tools/...), addresses, sitemap and breadcrumbs keep the 14 real groups.
+- Home page ends with a short "About this site" text and 6 popular guides with a "See all guides" link.
+- Tool pages: a question is not repeated when it is already a heading in the text above (Compress PDF had it twice; the Hindi question was changed to match its heading). Every guide for a tool is listed, not only the first.
+- Guides page: guides sit under headings (Compress, Organize, Edit and sign, Convert and scan, Image tools, Documents, calculators and typing).
+- Home headline wraps evenly on wide screens; the menu's "All tools" goes to the tool list.
+- Not checked in a real browser (no browser was available): checked by tests (searching, grouping, questions, prerender) and the build only. Hindi not checked by a native speaker.
+
 ## About page wording
 - The "Who we are" section of the About page (English and Hindi) now reads as an independent website based in India, with the site email. No personal name, and no claim of a company. Hindi not checked by a native speaker.
 

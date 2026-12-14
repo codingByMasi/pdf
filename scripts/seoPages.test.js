@@ -117,3 +117,23 @@ describe('sitemap and robots', () => {
     expect(buildRobots('https://site.test')).toContain('Sitemap: https://site.test/sitemap.xml');
   });
 });
+
+describe('easier to find tools', () => {
+  it.each(['en', 'hi'])('lists every guide of a tool, groups the guides page, and drops a repeated question (%s)', (lang) => {
+    const list = infos(lang);
+    const target = list.find((i) => i.route.id === 'compressTarget').info.body;
+    for (const g of guides.filter((x) => x.tool === 'compressTarget')) expect(target).toContain(`${g.path}"`);
+    const index = list.find((i) => i.route.kind === 'guides').info.body;
+    expect(index.match(/<h2>/g).length).toBeGreaterThan(3);
+    for (const g of guides) expect(index).toContain(`${g.path}"`);
+    const home = list.find((i) => i.route.kind === 'home').info.body;
+    expect(home).toContain(texts[lang]['home.aboutTitle']);
+  });
+  it('keeps the question list in the structured data the same as the page text', () => {
+    const compress = infos('en').find((i) => i.route.id === 'compress').info;
+    const faq = compress.jsonLd['@graph'].find((x) => x['@type'] === 'FAQPage');
+    const names = faq ? faq.mainEntity.map((q) => q.name) : [];
+    expect(names).not.toContain(en['tool.compress.about4h']);
+    expect(compress.body.split('How much smaller will it get?').length - 1).toBeLessThanOrEqual(1);
+  });
+});

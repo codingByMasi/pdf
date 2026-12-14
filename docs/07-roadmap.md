@@ -161,6 +161,13 @@ Not built unless the owner asks.
 ## Launch (not tools, matters most)
 - [ ] Deploy per docs/05-deploy.md, set siteUrl and contactEmail in src/config.js, have Privacy and Terms reviewed (docs/10-legal.md), test on real phones and in Firefox and Safari.
 
+## Easier to find tools (Dec 2026)
+- [x] Smarter search: any matching word, best first, everyday words and a few Hindi words
+- [x] Group buttons with counts on the home page; the three 2-tool groups shown inside bigger groups (home page only)
+- [x] "About this site" and popular guides on the home page
+- [x] Tool pages: no repeated question, all guides of the tool listed; guides page under headings
+- [ ] Check the home page and group buttons on real phones (320 to 400 px), Safari and Firefox
+
 ## AdSense content (Dec 2026)
 - [x] Every tool page has four text blocks in English and Hindi, About page names the owner, Contact shows the email
 - [ ] Wait for Search Console's "Crawled, currently not indexed" check to finish, then ask AdSense to review again
