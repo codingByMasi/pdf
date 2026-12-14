@@ -1,4 +1,10 @@
 # Changelog
+## Clearer site structure for search engines and ad reviewers
+- Every ready-made page (the copy search engines and Google's advert check read without running scripts) now starts with the main menu: Home, Guides, About us, Contact. Before, only the footer links were there.
+- Tool pages and guides start with a short path back: Home › group, and Home › Guides.
+- Sitemap dates: tool, group and text pages now use a fixed date (PAGES_DATE in scripts/routes.js) instead of the day of each build. Google ignores sitemap dates that change on every build without the words changing. Change PAGES_DATE by hand when those words change.
+- About us: two new sections, "How we check each tool" and "How we write the guides" (English and Hindi). Fixed an old line that said the site does not read text from scans; it does (Scanned PDF to Text).
+- Contact: two new sections, "What to write about" and "Corrections and privacy". The page had only one line before.
 ## Deeper guides (24 shortest guides)
 - The 24 guides that had under 300 words each got three new sections in English and Hindi: a worked example with made-up numbers, common mistakes, and honest limits of the tool, all checked against the tool code. Median guide length went from about 290 to about 650 words.
 - The new text lives in guideDeepAEn.js to guideDeepDHi.js and loads only on guide pages (useGuideDeep.js), so other pages do not get heavier. The search-engine copy of each guide includes it.

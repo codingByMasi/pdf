@@ -8,7 +8,7 @@ import { hi } from '../src/shared/i18n/hi.js';
 import { allRoutes } from './routes.js';
 import { applyToTemplate } from './seoHead.js';
 import { describeNotFound, describeRoute } from './seoPages.js';
-import { footerLinks } from './seoFooter.js';
+import { footerLinks, headerLinks } from './seoFooter.js';
 import { fileFor, languages } from './seoShared.js';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
@@ -27,7 +27,7 @@ for (const lang of languages) {
     const file = fileFor(lang, route.path);
     mkdirSync(dirname(join(dist, file)), { recursive: true });
     const info = describeRoute(route, texts[lang], config, lang);
-    writeFileSync(join(dist, file), preloadWords(applyToTemplate(template, { ...info, body: info.body + footerLinks(texts[lang], lang) }, route, config, lang), lang));
+    writeFileSync(join(dist, file), preloadWords(applyToTemplate(template, { ...info, body: headerLinks(texts[lang], lang) + info.body + footerLinks(texts[lang], lang) }, route, config, lang), lang));
   }
 }
 // Cloudflare Pages sends this file, with a real "not found" status, for unknown addresses.

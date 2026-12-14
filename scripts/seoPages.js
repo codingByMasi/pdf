@@ -45,6 +45,7 @@ export function describeRoute(route, text, config, lang = 'en') {
     const about = aboutNs.map((n) => `<h3>${h(t(`${p}about${n}h`))}</h3><p>${h(t(`${p}about${n}p`))}</p>`).join('');
     const same = tools.filter((x) => x.category === tool.category && x.id !== tool.id).slice(0, 4);
     const body =
+      `<nav aria-label="breadcrumb">${link('/', t('nav.homeShort'))} › ${link(hubForCategory(tool.category).path, t(`category.${tool.category}`))}</nav>` +
       `<h1>${h(t(`${p}name`))}</h1><p>${h(t(`${p}desc`))}</p>` +
       `<h2>${h(t('tool.howTo'))}</h2><ol>${steps.map((s) => `<li>${h(s)}</li>`).join('')}</ol>` +
       about +
@@ -73,6 +74,7 @@ export function describeRoute(route, text, config, lang = 'en') {
     const same = guides.filter((x) => x.tool === route.tool && x.slug !== route.id);
     const parents = [{ name: t('guides.title'), url: urlFor(config, lang, guidesPath) }];
     const body =
+      `<nav aria-label="breadcrumb">${link('/', t('nav.homeShort'))} › ${link(guidesPath, t('guides.title'))}</nav>` +
       `<h1>${h(g.title)}</h1><p>${h(g.intro)}</p><h2>${h(t('guides.stepsHeading'))}</h2><ol>${g.steps.map((s) => `<li>${h(s)}</li>`).join('')}</ol>` +
       `<p>${link(tool.path, t('guides.openTool', { tool: t(`tool.${tool.id}.name`) }))}</p><h2>${h(t('guides.tipsHeading'))}</h2>${list(g.tips.map((s) => `<li>${h(s)}</li>`))}${more ? `<h2>${h(more.h)}</h2>${more.p.map((x) => `<p>${h(x)}</p>`).join('')}` : ''}${[...(more?.extra ?? []), ...((guideDeep[lang] ?? guideDeepEn)[route.id] ?? [])].map((e) => `<h2>${h(e.h)}</h2>${e.p.map((x) => `<p>${h(x)}</p>`).join('')}`).join('')}` +
       (same.length ? `<h2>${h(t('guides.sameToolHeading'))}</h2>${list(same.map((x) => `<li>${link(x.path, guideTexts[lang][x.slug].title)}</li>`))}` : '');

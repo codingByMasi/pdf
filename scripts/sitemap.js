@@ -1,4 +1,4 @@
-// After the build: writes sitemap.xml (every page in both languages, with language links) and robots.txt. Guides carry their own date; other pages use the build date.
+// After the build: writes sitemap.xml (every page in both languages, with language links) and robots.txt. Guides carry their own date; other pages use PAGES_DATE from routes.js (the build date is only a fallback).
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
