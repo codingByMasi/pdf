@@ -1,4 +1,4 @@
-// Remove Background screen: pick the background colour on the picture, then make that colour see-through (PNG).
+// Remove Background screen: tap the background colour on the picture or type it (hex or rgb), then make that colour see-through (PNG).
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { canvasToFile, drawImage } from '../../../shared/lib/imageIO.js';
@@ -6,6 +6,7 @@ import { usePref } from '../../../shared/lib/usePref.js';
 import ImageEditScreen from '../imageKit/ImageEditScreen.jsx';
 import { toHex } from '../imageKit/palette.js';
 import { imageResult } from '../imageKit/imageResult.js';
+import { ColourInput } from '../../../shared/ui/ColourInput.jsx';
 import { TextField } from '../../../shared/ui/TextField.jsx';
 import { removeColour } from './removeColour.js';
 
@@ -56,6 +57,7 @@ export default function ImageBackgroundTool({ tool }) {
         <>
           <p className="field-hint">{t('imgbg.hint')}</p>
           <Picker image={image} colour={colour} onPick={setColour} />
+          <ColourInput noAlpha label={t('imgbg.typeLabel')} value={toHex(colour)} onChange={(text, c) => setColour([c.r, c.g, c.b])} />
           <TextField label={t('imgbg.tolerance')} type="number" inputMode="numeric" min="1" max="120" value={tolerance} onChange={(e) => setTolerance(e.target.value)} />
           <label className="choice"><input type="checkbox" checked={edgeOnly === '1'} onChange={(e) => setEdgeOnly(e.target.checked ? '1' : '0')} /><span>{t('imgbg.edge')}</span></label>
           <p className="field-hint">{t('imgbg.weak')}</p>

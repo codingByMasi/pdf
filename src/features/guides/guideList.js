@@ -38,5 +38,5 @@ export const guides = [
 
 export const guidesPath = '/guides';
 export const findGuideByPath = (path) => guides.find((g) => g.path === path);
-export const guideForTool = (toolId) => guides.find((g) => g.tool === toolId);
+export const guidesForTool = (toolId) => guides.filter((g) => g.tool === toolId);
 export const GUIDE_DATE = '2026-12-03';

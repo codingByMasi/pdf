@@ -3,6 +3,7 @@ import { formatPagesHi } from './formatPagesHi.js';
 import { ocrTextHi } from './ocrTextHi.js';
 import { calcTextHi } from './calcTextHi.js';
 import { calcText2Hi } from './calcText2Hi.js';
+import { colourTextHi } from './colourTextHi.js';
 import { hubAboutHi } from './hubAboutHi.js';
 import { aboutHi } from './aboutHi.js';
 import { aboutHi2 } from './aboutHi2.js';
@@ -2041,7 +2042,7 @@ export const hi = {
   "tool.compress.step3": "छोटी PDF डाउनलोड करें।",
   "tool.compress.faq1q": "क्या मेरी फ़ाइल अपलोड होती है?",
   "tool.compress.faq1a": "नहीं। सारा काम आपके ब्राउज़र में होता है। आपकी फ़ाइल आपके डिवाइस से बाहर नहीं जाती।",
-  "tool.compress.faq2q": "फ़ाइल कितनी छोटी होगी?",
+  "tool.compress.faq2q": "कितनी छोटी होगी?",
   "tool.compress.faq2a": "यह फ़ाइल पर निर्भर है। बड़ी फ़ोटो वाली फ़ाइलें सबसे ज़्यादा छोटी होती हैं। कुछ फ़ाइलें लगभग वैसी ही रहती हैं।",
   "tool.reverse.name": "PDF के पेज उलटें",
   "tool.reverse.desc": "पेजों का क्रम पलटें ताकि आख़िरी पेज सबसे पहले आए।",
@@ -3068,6 +3069,20 @@ export const hi = {
   "fillable.options": "सूची के शब्द (हर पंक्ति में एक)",
   "fillable.optionsHint": "अंग्रेज़ी अक्षर रखें। दूसरे अक्षर प्रश्नचिह्न बन जाते हैं।",
   "fillable.note": "नीले बॉक्स दिखाते हैं कि भरने वाले फ़ील्ड कहाँ होंगे। वे आपका असली पेज नहीं बदलते। घुमाए हुए पेज पर फ़ील्ड जाँच लें।",
+  "home.group.edit": "बदलाव और साइन",
+  "home.group.toPdf": "PDF में और PDF से बदलें",
+  "home.group.organize": "व्यवस्थित करें और छोटा करें",
+  "home.groupsLabel": "टूल के किसी समूह पर जाएँ",
+  "home.groupButton": "{group} ({count})",
+  "home.aboutTitle": "इस साइट के बारे में",
+  "home.aboutText1": "{site} पर PDF, फ़ोटो और रोज़ के दस्तावेज़ों के लिए मुफ़्त टूल हैं, अंग्रेज़ी और हिंदी दोनों में।",
+  "home.aboutText2": "हर टूल आपके वेब ब्राउज़र में, आपके अपने फ़ोन या कंप्यूटर पर चलता है। आपकी फ़ाइलें किसी सर्वर पर अपलोड नहीं होतीं, और खाता बनाने की ज़रूरत नहीं है।",
+  "home.guidesTitle": "लोकप्रिय गाइड",
+  "home.guidesAll": "सारी गाइड देखें",
+  "related.guides": "इस टूल की गाइड",
+  "guides.group.convert": "बदलें और स्कैन करें",
+  "guides.group.more": "दस्तावेज़, कैलकुलेटर और टाइपिंग",
+  "guides.group.other": "और गाइड",
   ...aboutHi,
   ...aboutHi2,
   ...aboutHi3,
@@ -3085,4 +3100,5 @@ export const hi = {
   ...ocrTextHi,
   ...calcTextHi,
   ...calcText2Hi,
+  ...colourTextHi,
 };

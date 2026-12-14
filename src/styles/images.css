@@ -12,3 +12,12 @@
 .region-wrap { position: relative; display: block; width: fit-content; max-width: 100%; margin-inline: auto; touch-action: none; user-select: none; cursor: crosshair; }
 .region-wrap img { display: block; max-width: 100%; max-height: 28rem; height: auto; }
 .region-box { position: absolute; border: 2px solid var(--primary); background: rgba(46, 99, 230, 0.22); pointer-events: none; }
+
+/* Colour chooser: swatch, text box and a preview on a checker pattern (so see-through colours show). */
+.colour-row { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.colour-swatch { flex: 0 0 var(--tap); width: var(--tap); height: var(--tap); padding: 2px; background: var(--surface); border: 1px solid var(--field-border); border-radius: 10px; cursor: pointer; }
+.colour-text { flex: 1 1 auto; min-width: 0; font-family: monospace; }
+.colour-text[aria-invalid='true'] { border-color: var(--danger); }
+.colour-preview { flex: 0 0 var(--tap); width: var(--tap); height: var(--tap); border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: repeating-conic-gradient(#cfd4dc 0 25%, #ffffff 0 50%) 50% / 16px 16px; }
+.colour-preview span { display: block; width: 100%; height: 100%; }
+.field-error { margin: 0; color: var(--error-text); font-size: 0.9rem; font-weight: 700; }

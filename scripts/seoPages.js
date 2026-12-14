@@ -4,6 +4,8 @@ import { pageTitle } from '../src/shared/lib/pageTitle.js';
 import { guides, guidesPath, GUIDE_DATE } from '../src/features/guides/guideList.js';
 import { guideTexts, guideMoreFor } from '../src/features/guides/guideText.js';
 import { hubs, hubForCategory } from '../src/features/hubs/hubList.js';
+import { groupGuides } from '../src/features/guides/guideGroups.js';
+import { aboutNumbers, keepFaq } from '../src/features/tools/keepFaq.js';
 import { escapeHtml as h, fill, urlFor } from './seoShared.js';
 import { guideGraph, homeGraph, listGraph, toolGraph } from './seoSchema.js';
 
@@ -25,23 +27,26 @@ export function describeRoute(route, text, config, lang = 'en') {
       groupByCategory(tools)
         .map(({ category, tools: group }) => `<h2>${link(hubForCategory(category).path, t(`category.${category}`))}</h2>${list(group.map((tool) => `<li>${link(tool.path, t(`tool.${tool.id}.name`))} - ${h(t(`tool.${tool.id}.desc`))}</li>`))}`)
         .join('') +
-      `<h2>${h(t('guides.title'))}</h2>${list(guides.map((g) => `<li>${link(g.path, guideTexts[lang][g.slug].title)}</li>`))}`;
+      `<h2>${h(t('guides.title'))}</h2>${list(guides.map((g) => `<li>${link(g.path, guideTexts[lang][g.slug].title)}</li>`))}` +
+      `<h2>${h(t('home.aboutTitle'))}</h2><p>${h(t('home.aboutText1'))}</p><p>${h(t('home.aboutText2'))}</p>`;
     return out(t('home.seoTitle'), t('home.seoDesc'), body, homeGraph(base));
   }
   if (route.kind === 'tool') {
     const p = `tool.${route.id}.`;
     const tool = tools.find((x) => x.id === route.id);
     const steps = [1, 2, 3].map((n) => t(`${p}step${n}`));
-    const faq = [1, 2].map((n) => ({ q: t(`${p}faq${n}q`), a: t(`${p}faq${n}a`) }));
-    const guide = guides.find((g) => g.tool === route.id);
-    const about = text[`${p}about1h`] ? [1, 2, 3, 4, 5].filter((n) => text[`${p}about${n}h`]).map((n) => `<h3>${h(t(`${p}about${n}h`))}</h3><p>${h(t(`${p}about${n}p`))}</p>`).join('') : '';
+    const aboutNs = text[`${p}about1h`] ? aboutNumbers((n) => Boolean(text[`${p}about${n}h`])) : [];
+    // A question that is already an about heading is left out here and in the structured data, as on the page itself.
+    const faq = keepFaq([1, 2].map((n) => ({ q: t(`${p}faq${n}q`), a: t(`${p}faq${n}a`) })), aboutNs.map((n) => t(`${p}about${n}h`)));
+    const toolGuides = guides.filter((g) => g.tool === route.id);
+    const about = aboutNs.map((n) => `<h3>${h(t(`${p}about${n}h`))}</h3><p>${h(t(`${p}about${n}p`))}</p>`).join('');
     const same = tools.filter((x) => x.category === tool.category && x.id !== tool.id).slice(0, 4);
     const body =
       `<h1>${h(t(`${p}name`))}</h1><p>${h(t(`${p}desc`))}</p>` +
       `<h2>${h(t('tool.howTo'))}</h2><ol>${steps.map((s) => `<li>${h(s)}</li>`).join('')}</ol>` +
       about +
       `<h2>${h(t('tool.faq'))}</h2>${faq.map(({ q, a }) => `<h3>${h(q)}</h3><p>${h(a)}</p>`).join('')}` +
-      (guide ? `<p>${link(guide.path, t('guides.forTool', { title: guideTexts[lang][guide.slug].title }))}</p>` : '') +
+      (toolGuides.length ? list(toolGuides.map((g) => `<li>${link(g.path, t('guides.forTool', { title: guideTexts[lang][g.slug].title }))}</li>`)) : '') +
       `<h2>${h(t('related.heading'))}</h2>${list(same.map((x) => `<li>${link(x.path, t(`tool.${x.id}.name`))}</li>`))}` +
       `<p>${link(hubForCategory(tool.category).path, t('related.hub', { category: t(`category.${tool.category}`) }))}</p>`;
     return out(t(`${p}seoTitle`), t(`${p}seoDesc`), body, toolGraph({ ...base, name: t(`${p}name`), description: t(`${p}seoDesc`), parents: [{ name: t(`category.${tool.category}`), url: urlFor(config, lang, hubForCategory(tool.category).path) }] }, steps, faq), route.id);
@@ -54,7 +59,8 @@ export function describeRoute(route, text, config, lang = 'en') {
     return out(t(`hub.${route.id}.seoTitle`), t(`hub.${route.id}.seoDesc`), body, listGraph({ ...base, url: urlFor(config, lang, hub.path), name, description: t(`hub.${route.id}.seoDesc`), parents: [], items: group.map((x) => ({ name: t(`tool.${x.id}.name`), url: urlFor(config, lang, x.path) })) }));
   }
   if (route.kind === 'guides') {
-    const body = `<h1>${h(t('guides.title'))}</h1><p>${h(t('guides.intro'))}</p>${list(guides.map((g) => `<li>${link(g.path, guideTexts[lang][g.slug].title)} - ${h(guideTexts[lang][g.slug].desc)}</li>`))}`;
+    const groups = groupGuides().map((group) => `<h2>${h(t(group.key))}</h2>${list(group.guides.map((g) => `<li>${link(g.path, guideTexts[lang][g.slug].title)} - ${h(guideTexts[lang][g.slug].desc)}</li>`))}`);
+    const body = `<h1>${h(t('guides.title'))}</h1><p>${h(t('guides.intro'))}</p>${groups.join('')}`;
     return out(t('guides.seoTitle'), t('guides.seoDesc'), body, listGraph({ ...base, name: t('guides.title'), description: t('guides.seoDesc'), parents: [] }));
   }
   if (route.kind === 'guide') {
