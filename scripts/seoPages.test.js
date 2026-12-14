@@ -7,7 +7,7 @@ import { pages } from '../src/features/pages/pageList.js';
 import { tools } from '../src/shared/lib/toolCatalog.js';
 import { guides } from '../src/features/guides/guideList.js';
 import { hubs } from '../src/features/hubs/hubList.js';
-import { allRoutes } from './routes.js';
+import { allRoutes, PAGES_DATE } from './routes.js';
 import { applyToTemplate } from './seoHead.js';
 import { describeNotFound, describeRoute } from './seoPages.js';
 import { buildRobots, buildSitemap } from './sitemap.js';
@@ -112,7 +112,8 @@ describe('sitemap and robots', () => {
     expect(xml).toContain('<loc>https://site.test/hi</loc>');
     expect(xml).toContain('<loc>https://site.test/hi/merge-pdf</loc>');
     expect(xml).toContain('hreflang="hi" href="https://site.test/hi/merge-pdf"');
-    expect(xml).toContain('<lastmod>2026-01-02</lastmod>');
+    expect(xml).toContain(`<lastmod>${PAGES_DATE}</lastmod>`);
+    expect(xml).not.toContain('<lastmod>2026-01-02</lastmod>');
   });
   it('points robots.txt to the sitemap', () => {
     expect(buildRobots('https://site.test')).toContain('Sitemap: https://site.test/sitemap.xml');
