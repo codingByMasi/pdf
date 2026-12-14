@@ -13,7 +13,7 @@ export default function NamePlateTool() {
   const [line, setLine] = useState('');
   const make = async () => ({ ...(await namePlatePdf({ name, line, accent: style.accent })), fileName: 'name-plate.pdf' });
   return (
-    <DocShell toolId="namePlate" make={make} canRun={name.trim() !== ''}>
+    <DocShell toolId="namePlate" make={make} formKey={JSON.stringify([name, line, style.accent])} canRun={name.trim() !== ''}>
       {style.controls}
       <TextField label={t('plate.name')} value={name} onChange={(e) => setName(e.target.value)} />
       <TextField label={t('plate.line')} value={line} onChange={(e) => setLine(e.target.value)} hint={t('plate.hint')} />

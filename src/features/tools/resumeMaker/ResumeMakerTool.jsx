@@ -21,7 +21,7 @@ export default function ResumeMakerTool() {
   const field = (k, label, extra = {}) => <TextField label={label} value={f[k]} onChange={set(k)} {...extra} />;
   const make = async () => ({ ...(await resumePdf({ ...f, experience, education, accent: style.accent }, await tFor(style.docLang))), fileName: 'resume.pdf' });
   return (
-    <DocShell toolId="resumeMaker" make={make} canRun={f.name.trim() !== ''}>
+    <DocShell toolId="resumeMaker" make={make} formKey={JSON.stringify([f, experience, education, style.docLang, style.accent])} canRun={f.name.trim() !== ''}>
       {style.controls}
       <div className="form-fields">{field('name', t('resume.name'))}{field('title', t('resume.jobTitle'))}</div>
       <div className="form-fields">{field('phone', t('resume.phone'), { type: 'tel' })}{field('email', t('resume.email'), { type: 'email' })}</div>

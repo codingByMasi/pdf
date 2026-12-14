@@ -1,7 +1,7 @@
 // Regex Tester screen: type a pattern and a text, and see the matches. A slow pattern is stopped after 2 seconds.
 import { useEffect, useState } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
-import { StatusMessage } from '../../../shared/ui/StatusMessage.jsx';
+import { InputError } from '../../../shared/ui/InputError.jsx';
 import { TextField } from '../../../shared/ui/TextField.jsx';
 import { TextToolShell } from '../textKit/TextToolShell.jsx';
 
@@ -42,7 +42,7 @@ export default function RegexTestTool() {
         {FLAGS.map((f) => <label key={f} className="choice"><input type="checkbox" checked={flags.includes(f)} onChange={() => toggle(f)} /><span>{t(`regex.flag.${f}`)}</span></label>)}
       </fieldset>
       <TextField label={t('regex.text')} multiline rows={6} value={text} onChange={(e) => setText(e.target.value)} spellCheck="false" />
-      {result && !result.ok ? <StatusMessage title={t('error.heading')}>{result.message}</StatusMessage> : null}
+      {result && !result.ok ? <InputError>{result.message}</InputError> : null}
       {result?.ok ? (
         <section aria-live="polite">
           <p>{t('regex.count', { count: result.matches.length })}{result.more ? ` ${t('regex.more')}` : ''}</p>

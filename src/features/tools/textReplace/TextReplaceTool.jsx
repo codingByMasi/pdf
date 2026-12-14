@@ -1,6 +1,7 @@
 // Find and Replace Text screen: change words in pasted text, with options for case, whole words and patterns.
 import { useMemo, useState } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
+import { InputError } from '../../../shared/ui/InputError.jsx';
 import { StatusMessage } from '../../../shared/ui/StatusMessage.jsx';
 import { TextField } from '../../../shared/ui/TextField.jsx';
 import { InputBox } from '../textKit/InputBox.jsx';
@@ -30,7 +31,7 @@ export default function TextReplaceTool() {
       <Check label={t('replace.matchCase')} checked={opts.matchCase} onChange={set('matchCase')} />
       <Check label={t('replace.wholeWord')} checked={opts.wholeWord} onChange={set('wholeWord')} />
       <Check label={t('replace.regex')} checked={opts.regex} onChange={set('regex')} />
-      {result && !result.ok ? <StatusMessage title={t('error.heading')}>{t('replace.badPattern')}</StatusMessage> : null}
+      {result && !result.ok ? <InputError>{t('replace.badPattern')}</InputError> : null}
       {result?.ok ? <StatusMessage kind="info">{t('replace.count', { count: result.count })}</StatusMessage> : null}
       <OutputBox label={t('text.result')} value={result?.ok ? result.text : ''} rows={9} />
     </TextToolShell>

@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { crc32 } from '../../../shared/lib/zipFiles.js';
 import { tinyJpg } from '../../../shared/lib/testImages.js';
 import { readZipImages } from './zipReader.js';
+import { imagesToPdf } from '../jpgToPdf/imagesToPdf.js';
+import { loadPdf } from '../../../shared/lib/pdfLoad.js';
 
 // Builds a zip. entries: [{ name, data, method: 0 | 8, sizeLie? }]
 function buildZip(entries) {
@@ -70,6 +72,20 @@ describe('readZipImages', () => {
     expect(images[0].bytes).toEqual(jpg);
     expect(images[1].bytes).toEqual(jpg);
     expect(skipped).toBe(2);
+  });
+
+  it('gives stored (not packed) pictures their own bytes that a PDF can use', async () => {
+    const zip = buildZip([
+      { name: 'a.jpg', data: jpg, method: 0 },
+      { name: 'b.jpg', data: jpg, method: 0 },
+    ]);
+    const { images } = await readZipImages(zip);
+    for (const image of images) {
+      expect(image.bytes.byteOffset).toBe(0);
+      expect(image.bytes.buffer.byteLength).toBe(image.bytes.length);
+    }
+    const doc = await loadPdf(await imagesToPdf(images.map((i) => ({ bytes: i.bytes, type: 'jpg' }))));
+    expect(doc.getPageCount()).toBe(2);
   });
 
   it('says so when there are no pictures or the file is not a zip', async () => {

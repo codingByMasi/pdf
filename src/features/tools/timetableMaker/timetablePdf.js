@@ -7,7 +7,12 @@ export async function timetablePdf(d, t, { loadBytes } = {}) {
   const all = d.cells.flat().concat(d.times, [d.title, t('cal.dFull.1'), t('timetable.period'), t('timetable.defaultTitle')]);
   return buildDoc(all, (c) => {
     c.write(d.title || t('timetable.defaultTitle'), { size: 22, face: 'bold', color: accent, after: 10 });
-    const labelW = 70;
+    // The day column is as wide as the longest day name (in this language) needs, up to 130 pt.
+    // A name still too long gets a smaller font, so no letter is ever cut off.
+    const dayNames = Array.from({ length: d.days }, (_, r) => t(`cal.dFull.${(r + 1) % 7}`));
+    const widest = Math.max(1, ...dayNames.map((name) => c.measure(name, { size: 11, face: 'bold', width: 10000 }).lines[0]?.width ?? 0));
+    const labelW = Math.min(130, Math.max(70, Math.ceil(widest) + 12));
+    const labelSize = Math.min(11, (11 * (labelW - 12)) / widest);
     const colW = (c.contentWidth - labelW) / d.periods;
     const headH = 34;
     const rowH = Math.min(70, (c.height - c.margin * 2 - 70 - headH) / d.days);
@@ -21,7 +26,7 @@ export async function timetablePdf(d, t, { loadBytes } = {}) {
     for (let r = 0; r < d.days; r += 1) {
       const y = y0 - headH - r * rowH;
       c.box(x0, y - rowH, c.contentWidth, rowH, { stroke: [0.78, 0.8, 0.85], thickness: 0.7, fill: r % 2 ? [0.97, 0.97, 0.98] : [1, 1, 1] });
-      c.textAt(t(`cal.dFull.${(r + 1) % 7}`), { x: x0 + 4, y: y - rowH / 2 + 6, size: 11, face: 'bold', color: SOFT, width: labelW - 8, maxLines: 1 });
+      c.textAt(dayNames[r], { x: x0 + 4, y: y - rowH / 2 + labelSize / 2 + 0.5, size: labelSize, face: 'bold', color: SOFT, width: labelW - 6, maxLines: 2 });
       for (let p = 0; p < d.periods; p += 1) {
         const x = x0 + labelW + p * colW;
         c.line(x, y, x, y - rowH, { color: [0.78, 0.8, 0.85], thickness: 0.7 });

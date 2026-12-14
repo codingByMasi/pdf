@@ -1,7 +1,7 @@
 // Age Calculator screen: shows exact age and the next birthday from a birth date.
 import { useMemo, useState } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
-import { StatusMessage } from '../../../shared/ui/StatusMessage.jsx';
+import { InputError } from '../../../shared/ui/InputError.jsx';
 import { TextField } from '../../../shared/ui/TextField.jsx';
 import { ResultGrid } from '../calcKit/ResultGrid.jsx';
 import { formatDate, todayText } from '../calcKit/dates.js';
@@ -19,7 +19,7 @@ export default function AgeCalcTool() {
         <TextField label={t('age.birth')} type="date" value={birth} onChange={(e) => setBirth(e.target.value)} hint={t('calc.dateHint')} />
         <TextField label={t('age.asOf')} type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} />
       </div>
-      {r && !r.ok ? <StatusMessage title={t('error.heading')}>{t(r.errorKey)}</StatusMessage> : null}
+      {r && !r.ok ? <InputError>{t(r.errorKey)}</InputError> : null}
       {r?.ok ? (
         <>
           <ResultGrid items={[

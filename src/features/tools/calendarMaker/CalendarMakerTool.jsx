@@ -20,7 +20,7 @@ export default function CalendarMakerTool() {
   const ok = Number.isInteger(y) && y >= 1900 && y <= 2200;
   const make = async () => ({ ...(await calendarPdf({ mode, year: y, month, startDay: Number(startDay), accent: style.accent }, await tFor(style.docLang))), fileName: mode === 'year' ? `calendar-${y}.pdf` : `calendar-${y}-${month}.pdf` });
   return (
-    <DocShell toolId="calendarMaker" make={make} canRun={ok}>
+    <DocShell toolId="calendarMaker" make={make} formKey={JSON.stringify([mode, year, month, startDay, style.docLang, style.accent])} canRun={ok}>
       {style.controls}
       <ChoiceGroup chips legend={t('cal.mode')} value={mode} onChange={setMode} options={[{ value: 'year', label: t('cal.year') }, { value: 'month', label: t('cal.monthOne') }]} />
       <TextField label={t('cal.yearLabel')} type="number" inputMode="numeric" min="1900" max="2200" value={year} onChange={(e) => setYear(e.target.value)} />

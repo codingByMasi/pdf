@@ -6,7 +6,7 @@ import { code128, ean13 } from '../../../shared/lib/barcode/code128.js';
 import { usePref } from '../../../shared/lib/usePref.js';
 import { Button } from '../../../shared/ui/Button.jsx';
 import { ChoiceGroup } from '../../../shared/ui/ChoiceGroup.jsx';
-import { StatusMessage } from '../../../shared/ui/StatusMessage.jsx';
+import { InputError } from '../../../shared/ui/InputError.jsx';
 import { TextField } from '../../../shared/ui/TextField.jsx';
 import { TextToolShell } from '../textKit/TextToolShell.jsx';
 import { saveBlob } from '../textKit/saveBlob.js';
@@ -32,7 +32,7 @@ export default function BarcodeMakerTool() {
     <TextToolShell>
       <ChoiceGroup legend={t('barcode.kind')} value={kind} onChange={(v) => { setKind(v); setText(''); }} options={[{ value: 'code128', label: 'Code 128' }, { value: 'ean13', label: 'EAN-13' }]} />
       <TextField label={t(kind === 'ean13' ? 'barcode.digits' : 'barcode.text')} value={text} onChange={(e) => setText(e.target.value)} inputMode={kind === 'ean13' ? 'numeric' : 'text'} maxLength={kind === 'ean13' ? 13 : 60} />
-      {made?.errorKey ? <StatusMessage title={t('error.heading')}>{t(made.errorKey)}</StatusMessage> : null}
+      {made?.errorKey ? <InputError>{t(made.errorKey)}</InputError> : null}
       <canvas ref={canvas} className="barcode-canvas" role="img" aria-label={t('barcode.alt')} hidden={!made?.runs} />
       {made?.runs ? (
         <div className="editor-actions">

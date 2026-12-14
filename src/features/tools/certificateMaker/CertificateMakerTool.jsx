@@ -19,7 +19,7 @@ export default function CertificateMakerTool() {
   const field = (k, label, extra = {}) => <TextField label={label} value={f[k]} onChange={set(k)} {...extra} />;
   const make = async () => ({ ...(await certificatePdf({ ...f, kind, accent: style.accent }, await tFor(style.docLang))), fileName: 'certificate.pdf' });
   return (
-    <DocShell toolId="certificateMaker" make={make} canRun={f.name.trim() !== ''}>
+    <DocShell toolId="certificateMaker" make={make} formKey={JSON.stringify([kind, f, style.docLang, style.accent])} canRun={f.name.trim() !== ''}>
       {style.controls}
       <ChoiceGroup chips legend={t('cert.kindLabel')} value={kind} onChange={setKind} options={KINDS.map((v) => ({ value: v, label: t(`cert.kind.${v}`) }))} />
       {field('title', t('cert.title'), { hint: t('cert.titleHint') })}

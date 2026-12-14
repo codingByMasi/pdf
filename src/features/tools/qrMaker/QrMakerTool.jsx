@@ -5,7 +5,7 @@ import { makeQr } from '../../../shared/lib/qr/qrMatrix.js';
 import { usePref } from '../../../shared/lib/usePref.js';
 import { Button } from '../../../shared/ui/Button.jsx';
 import { ChoiceGroup } from '../../../shared/ui/ChoiceGroup.jsx';
-import { StatusMessage } from '../../../shared/ui/StatusMessage.jsx';
+import { InputError } from '../../../shared/ui/InputError.jsx';
 import { TextField } from '../../../shared/ui/TextField.jsx';
 import { TextToolShell } from '../textKit/TextToolShell.jsx';
 import { saveBlob } from '../textKit/saveBlob.js';
@@ -39,7 +39,7 @@ export default function QrMakerTool() {
       <TextField label={t('qrmaker.text')} multiline rows={4} value={text} onChange={(e) => setText(e.target.value)} hint={t('qrmaker.hint')} />
       <ChoiceGroup chips legend={t('qrmaker.level')} value={level} onChange={setLevel} options={['L', 'M', 'Q', 'H'].map((v) => ({ value: v, label: t(`qrmaker.level.${v}`) }))} />
       <ChoiceGroup chips legend={t('qrmaker.colour')} value={colour} onChange={setColour} options={Object.keys(COLOURS).map((v) => ({ value: v, label: t(`qrmaker.c.${v}`) }))} />
-      {made?.errorKey ? <StatusMessage title={t('error.heading')}>{t(made.errorKey)}</StatusMessage> : null}
+      {made?.errorKey ? <InputError>{t(made.errorKey)}</InputError> : null}
       {made?.grid ? (
         <>
           <canvas ref={canvas} className="picker-canvas qr-canvas" role="img" aria-label={t('qrmaker.alt')} />

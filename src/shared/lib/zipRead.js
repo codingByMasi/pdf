@@ -98,7 +98,8 @@ export async function unpackEntries(bytes, entries, { one = 60 * 1024 * 1024, to
     sum += entry.size;
     if (sum > total) throw fail('error.tooBig');
     let data;
-    if (entry.method === 0) data = packed;
+    // A stored entry is copied (slice), so it does not point into the whole zip: pdf-lib and other readers start at byte 0 of the buffer.
+    if (entry.method === 0) data = packed.slice();
     else if (entry.method === 8) data = await inflate(packed, entry.size + 1024);
     else throw fail('error.zipBad');
     out.push({ name: entry.name, bytes: data });
