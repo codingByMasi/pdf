@@ -17,6 +17,7 @@ import { aboutMore7En } from './aboutMore7En.js';
 import { aboutMore8En } from './aboutMore8En.js';
 import { aboutMore9En } from './aboutMore9En.js';
 import { aboutMore10En } from './aboutMore10En.js';
+import { examTextEn } from './examTextEn.js';
 export const en = {
   "nav.skip": "Skip to main content",
   "nav.home": "Go to the home page",
@@ -3110,4 +3111,5 @@ export const en = {
   ...calcTextEn,
   ...calcText2En,
   ...colourTextEn,
+  ...examTextEn,
 };

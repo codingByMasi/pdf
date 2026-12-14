@@ -1,4 +1,12 @@
 # Changelog
+## Exam Photo and Signature Resizer (new tool)
+- New tool at /exam-photo-signature-resizer (English and Hindi). Pick an exam and a file, add a picture, and get a JPG at the exact pixel size and inside the KB range. It cuts the picture to the right shape without stretching (photos keep more of the top, where the head is).
+- Ready sizes (src/features/tools/examPhoto/examPresets.js), checked Dec 2026: bank exams in the common IBPS notice format (photo 200 × 230, 20–50 KB; signature 140 × 60, 10–20 KB; left thumb 240 × 240, 20–50 KB; declaration 800 × 400, 50–100 KB), NEET UG (photos 10–200 KB, signature 4–30 KB), JEE Main (photo 3.5 × 4.5 cm, 10–200 KB; signature 3.5 × 1.5 cm, 10–100 KB), UPSC (photo 20–200 KB), SSC (signature about 4 × 2 cm, 10–20 KB) and RRB (signature at least 140 × 60, 30–49 KB). Other size lets people type any numbers from their notice.
+- Where the notice calls its pixel size preferred or a minimum, or gives none, a file that stays under the smallest KB even at best quality gets a little more pixels (up to 3 times) and the message says so. UPSC and typed sizes keep their pixels and say the file is too small instead.
+- Optional name and date strip under a photo, for forms that ask for it. Off unless ticked.
+- The bank, NEET and SSC photo guides now open this tool.
+- Share picture for the new tool is the site's default card for now (scripts/makeShareImages.js needs a browser to draw a new one).
+- Honest limits: the sizes come from notices and exam bulletins as reported in Dec 2026 (bank: the scanning guidelines in a Nov 2025 bank notice in the IBPS format; RRB and JEE from coaching sites quoting the 2026 notices; UPSC from the UPSC upload instructions). Each exam's own notice wins. Hindi not checked by a native speaker.
 ## Clearer site structure for search engines and ad reviewers
 - Every ready-made page (the copy search engines and Google's advert check read without running scripts) now starts with the main menu: Home, Guides, About us, Contact. Before, only the footer links were there.
 - Tool pages and guides start with a short path back: Home › group, and Home › Guides.

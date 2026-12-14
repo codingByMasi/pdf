@@ -75,6 +75,7 @@ export const tools = [
   { id: 'imageCompress', path: '/compress-image', category: 'image', icon: 'compress', kind: 'image', multiple: false },
   { id: 'imageConvert', path: '/convert-image', category: 'image', icon: 'swap', kind: 'image', multiple: false },
   { id: 'imageTarget', path: '/compress-image-to-size', category: 'image', icon: 'target', kind: 'image', multiple: false },
+  { id: 'examPhoto', path: '/exam-photo-signature-resizer', category: 'image', icon: 'person', kind: 'image', multiple: false },
   { id: 'imageRotate', path: '/rotate-flip-image', category: 'image', icon: 'rotate', kind: 'image', multiple: false },
   { id: 'imageExif', path: '/remove-photo-exif', category: 'image', icon: 'shield', kind: 'image', multiple: false },
   { id: 'imageEffects', path: '/image-black-white-border', category: 'image', icon: 'palette', kind: 'image', multiple: false },

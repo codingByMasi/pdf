@@ -17,6 +17,7 @@ import { aboutMore7Hi } from './aboutMore7Hi.js';
 import { aboutMore8Hi } from './aboutMore8Hi.js';
 import { aboutMore9Hi } from './aboutMore9Hi.js';
 import { aboutMore10Hi } from './aboutMore10Hi.js';
+import { examTextHi } from './examTextHi.js';
 export const hi = {
   "nav.skip": "मुख्य भाग पर जाएँ",
   "nav.home": "होम पेज पर जाएँ",
@@ -3110,4 +3111,5 @@ export const hi = {
   ...calcTextHi,
   ...calcText2Hi,
   ...colourTextHi,
+  ...examTextHi,
 };

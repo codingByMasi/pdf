@@ -12,6 +12,7 @@ export const notices = {
   stamp: 'stamp',
   qrPages: 'rights',
   photoSheet: 'id',
+  examPhoto: 'exam',
   voiceRecorder: 'record',
   screenRecorder: 'record',
   invoiceMaker: 'docs',
