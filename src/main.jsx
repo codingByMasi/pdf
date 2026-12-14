@@ -15,11 +15,14 @@ import './styles/editor.css';
 import './styles/theme.css';
 import './styles/compact.css';
 import { applyStoredTheme } from './shared/lib/theme.js';
+import { moveToMainSite } from './shared/lib/hostRedirect.js';
 
+// A visit on the www address moves to the main address first, so search engines see one copy of each page.
+const moving = moveToMainSite();
 applyStoredTheme();
 
 // The words of the page language load first, so the page never flashes in the wrong language.
-prepareLanguage().finally(() => {
+if (!moving) prepareLanguage().finally(() => {
   createRoot(document.getElementById('root')).render(
     <StrictMode>
       <App />

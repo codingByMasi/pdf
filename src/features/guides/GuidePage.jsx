@@ -5,7 +5,7 @@ import { Link } from '../../shared/ui/Link.jsx';
 import { Icon } from '../../shared/ui/Icon.jsx';
 import { findToolById } from '../../shared/lib/toolCatalog.js';
 import { ShareLine } from '../../shared/ui/ShareLine.jsx';
-import { guides, guidesPath, GUIDE_DATE } from './guideList.js';
+import { guides, guidesPath, guideDate } from './guideList.js';
 import { guideTextFor, guideMoreFor } from './guideText.js';
 
 export function GuidePage({ guide }) {
@@ -57,7 +57,7 @@ export function GuidePage({ guide }) {
             <ul className="guide-tips">{same.map((x) => <li key={x.slug}><Link to={x.path}>{guideTextFor(lang, x.slug).title}</Link></li>)}</ul>
           </section>
         ) : null}
-        <p className="guide-date">{t('guides.updated', { date: GUIDE_DATE })}</p>
+        <p className="guide-date">{t('guides.updated', { date: guideDate(guide) })}</p>
         <ShareLine title={text.title} />
       </div>
     </article>

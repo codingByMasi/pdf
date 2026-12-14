@@ -186,3 +186,11 @@ Not built unless the owner asks.
 - [x] GST rate chips 5/18/40 (from 22 Sept 2025), commas in all number boxes, figures not split on phones, calmer error heading that names the box
 - [ ] Check the fixes by hand in Chrome, Firefox and Safari on a phone (320px and 500px), especially result figures and the Markdown preview
 - [ ] Markdown to PDF: draw inline code in a monospace font (needs a monospace font file that covers ₹ and Hindi)
+
+## Reach (Dec 2026)
+- [x] Guides for searches people make: US passport photo 2 x 2, bank exam, NEET and SSC photo and signature sizes, PDF to 300 KB and 2 MB (English and Hindi)
+- [x] www address moves to the main address; guides carry their own date in the sitemap; Hindi home page no longer downloads English until someone searches
+- [ ] Add a www to main address Redirect Rule in Cloudflare (stronger than the in-page move)
+- [ ] Load guide words per language, like the tool words, so the main file gets smaller again
+- [ ] Exam photo presets in Image to Exact Size (pick "Bank exam photo" and get 200 x 230, under 50 KB in one step)
+- [ ] Next languages: Portuguese (Brazil), then Bengali or Marathi, then Spanish and Indonesian

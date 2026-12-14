@@ -1,5 +1,6 @@
 // The how-to guides: address and which tool each one is about. The words are in guideTextEn.js and guideTextHi.js.
 import { sizeGuides } from './guideSizeList.js';
+import { formGuides } from './guideFormsList.js';
 export const guides = [
   { slug: 'merge-pdf-on-iphone', tool: 'merge' },
   { slug: 'compress-pdf-to-200kb', tool: 'compressTarget' },
@@ -34,9 +35,12 @@ export const guides = [
   { slug: 'send-large-pdf-on-whatsapp-or-email', tool: 'compress' },
   { slug: 'how-loan-emi-is-calculated', tool: 'emiCalc' },
   ...sizeGuides,
+  ...formGuides,
 ].map((g) => ({ ...g, path: `/guides/${g.slug}` }));
 
 export const guidesPath = '/guides';
 export const findGuideByPath = (path) => guides.find((g) => g.path === path);
 export const guidesForTool = (toolId) => guides.filter((g) => g.tool === toolId);
 export const GUIDE_DATE = '2026-12-03';
+// The date a guide was last written or checked: its own date when it has one, otherwise the shared date.
+export const guideDate = (guide) => guide?.updated ?? GUIDE_DATE;

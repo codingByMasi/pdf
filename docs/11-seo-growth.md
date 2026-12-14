@@ -57,3 +57,10 @@ Nobody can promise a Google ranking. This list does the honest things that help:
 - Google Search Console: choose "HTML tag", copy the long code from content="..." and paste it as `seo.googleVerification` in src/config.js.
 - Bing Webmaster Tools: choose "HTML Meta Tag", copy the code from content="..." and paste it as `seo.bingVerification`. (Or use Bing's "Import from Google Search Console", which needs no code.)
 - Push, wait for the deploy, then press Verify. Submit https://pdfshortener.com/sitemap.xml in both.
+
+## One address per page (built)
+- A visit on www.pdfshortener.com moves to pdfshortener.com with the same page (src/shared/lib/hostRedirect.js). Preview and local addresses are left alone.
+- Better still: in Cloudflare, add a Redirect Rule from www to the main address (301). Then the in-page move never runs.
+
+## Guide dates (built)
+- A guide can carry `updated: 'YYYY-MM-DD'` in its list. That date shows on the page, goes into the page data, and is the sitemap date. Guides without one use `GUIDE_DATE`. Change the date only when the words really change.

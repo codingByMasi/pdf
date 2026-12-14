@@ -1,7 +1,7 @@
 // Home page: hero with privacy promise and search, then group buttons, the tools in groups, and a short about text with guides.
 import { useEffect, useState } from 'react';
 import { useI18n } from '../../shared/i18n/useI18n.js';
-import { en } from '../../shared/i18n/en.js';
+import { languages, loadLanguage } from '../../shared/i18n/languages.js';
 import { usePageMeta } from '../../shared/lib/usePageMeta.js';
 import { searchTools } from '../../shared/lib/searchTools.js';
 import { tools } from '../../shared/lib/toolCatalog.js';
@@ -42,7 +42,12 @@ export function HomePage() {
 
   const searching = Boolean(query.trim());
   // The name, description and group are searched. The Hindi site also searches the English words, as people often type English.
-  const both = (key) => (lang === 'en' ? t(key) : `${t(key)} ${en[key] ?? ''}`);
+  // English loads only once someone starts typing on a Hindi page, so the Hindi home page stays light.
+  const [english, setEnglish] = useState(languages.en);
+  useEffect(() => {
+    if (lang !== 'en' && searching && !english) loadLanguage('en').then(setEnglish);
+  }, [lang, searching, english]);
+  const both = (key) => (lang === 'en' ? t(key) : `${t(key)} ${english?.[key] ?? ''}`);
   const nameOf = (tool) => both(`tool.${tool.id}.name`);
   const restOf = (tool) => `${both(`tool.${tool.id}.desc`)} ${both(`category.${tool.category}`)}`;
   const found = searching ? searchTools(tools, query, nameOf, restOf) : tools;

@@ -1,4 +1,4 @@
-// After the build: writes sitemap.xml (every page in both languages, with language links) and robots.txt.
+// After the build: writes sitemap.xml (every page in both languages, with language links) and robots.txt. Guides carry their own date; other pages use the build date.
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -13,7 +13,7 @@ export function buildSitemap(routes, siteUrl, date) {
       const alternates = [...languages.map((l) => [l, urlFor(site, l, route.path)]), ['x-default', urlFor(site, 'en', route.path)]]
         .map(([l, href]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${href}" />`)
         .join('\n');
-      return `  <url>\n    <loc>${urlFor(site, lang, route.path)}</loc>\n    <lastmod>${date}</lastmod>\n${alternates}\n  </url>`;
+      return `  <url>\n    <loc>${urlFor(site, lang, route.path)}</loc>\n    <lastmod>${route.lastmod ?? date}</lastmod>\n${alternates}\n  </url>`;
     }),
   );
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
