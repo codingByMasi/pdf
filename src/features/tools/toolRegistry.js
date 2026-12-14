@@ -59,6 +59,7 @@ export const toolScreens = {
   imageCompress: lazy(() => import('./imageCompress/ImageCompressTool.jsx')),
   imageConvert: lazy(() => import('./imageConvert/ImageConvertTool.jsx')),
   imageTarget: lazy(() => import('./imageTarget/ImageTargetTool.jsx')),
+  examPhoto: lazy(() => import('./examPhoto/ExamPhotoTool.jsx')),
   imageRotate: lazy(() => import('./imageRotate/ImageRotateTool.jsx')),
   imageExif: lazy(() => import('./imageExif/ImageExifTool.jsx')),
   imageEffects: lazy(() => import('./imageEffects/ImageEffectsTool.jsx')),
