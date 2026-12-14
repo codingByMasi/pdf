@@ -7,10 +7,12 @@ import { guideLongTextEn, guideLongMoreEn } from './guideLongEn.js';
 import { guideLongTextHi, guideLongMoreHi } from './guideLongHi.js';
 import { guideLong2TextEn, guideLong2MoreEn } from './guideLong2En.js';
 import { guideLong2TextHi, guideLong2MoreHi } from './guideLong2Hi.js';
+import { guideFormsTextEn, guideFormsMoreEn } from './guideFormsEn.js';
+import { guideFormsTextHi, guideFormsMoreHi } from './guideFormsHi.js';
 
-export const guideTexts = { en: { ...guideTextEn, ...guideLongTextEn, ...guideLong2TextEn }, hi: { ...guideTextHi, ...guideLongTextHi, ...guideLong2TextHi } };
+export const guideTexts = { en: { ...guideTextEn, ...guideLongTextEn, ...guideLong2TextEn, ...guideFormsTextEn }, hi: { ...guideTextHi, ...guideLongTextHi, ...guideLong2TextHi, ...guideFormsTextHi } };
 export const guideTextFor = (lang, slug) => (guideTexts[lang] ?? guideTextEn)[slug];
 
-export const guideMores = { en: { ...guideMoreEn, ...guideLongMoreEn, ...guideLong2MoreEn }, hi: { ...guideMoreHi, ...guideLongMoreHi, ...guideLong2MoreHi } };
+export const guideMores = { en: { ...guideMoreEn, ...guideLongMoreEn, ...guideLong2MoreEn, ...guideFormsMoreEn }, hi: { ...guideMoreHi, ...guideLongMoreHi, ...guideLong2MoreHi, ...guideFormsMoreHi } };
 // Extra heading and paragraphs for a guide, or undefined when it has none.
 export const guideMoreFor = (lang, slug) => (guideMores[lang] ?? guideMoreEn)[slug];
