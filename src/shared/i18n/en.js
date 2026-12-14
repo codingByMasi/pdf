@@ -48,6 +48,7 @@ export const en = {
   "error.heading": "Something went wrong",
   "error.checkInput": "Please check what you typed",
   "calc.empty": "Please fill in “{box}”.",
+  "calc.fillIn": "Fill in “{box}” to see the result.",
   "calc.notNumber": "“{box}” must be a number, like 5,00,000 or 50000.50.",
   "calc.positive": "“{box}” must be more than 0.",
   "calc.notNegative": "“{box}” cannot be less than 0.",

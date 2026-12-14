@@ -2,12 +2,12 @@
 import { useMemo } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { usePref } from '../../../shared/lib/usePref.js';
-import { InputError } from '../../../shared/ui/InputError.jsx';
 import { ChoiceGroup } from '../../../shared/ui/ChoiceGroup.jsx';
 import { ResultGrid } from '../calcKit/ResultGrid.jsx';
 import { rupees } from '../calcKit/formatMoney.js';
 import { AmountField } from '../calcKit/AmountField.jsx';
 import { checkInputs } from '../calcKit/checkInputs.js';
+import { CalcProblem } from '../calcKit/CalcProblem.jsx';
 import { TextToolShell } from '../textKit/TextToolShell.jsx';
 import { GST_RATES, calcGst } from './calcGst.js';
 
@@ -32,7 +32,7 @@ export default function GstCalcTool() {
       <ChoiceGroup chips legend={t('gst.quick')} value={RATES.includes(rate) ? rate : ''} onChange={setRate} options={RATES.map((v) => ({ value: v, label: `${v}%` }))} />
       {r.ok ? (
         <ResultGrid items={[{ label: t('gst.base'), value: rupees(r.base) }, { label: t('gst.gst'), value: rupees(r.gst) }, { label: t('gst.half'), value: rupees(r.half) }, { label: t('gst.total'), value: rupees(r.total) }]} />
-      ) : <InputError>{t(r.errorKey, r.vars)}</InputError>}
+      ) : <CalcProblem problem={r} />}
       <p>{t('gst.note')}</p>
     </TextToolShell>
   );
