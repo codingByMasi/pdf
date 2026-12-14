@@ -2,10 +2,11 @@
 import { useMemo } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { usePref } from '../../../shared/lib/usePref.js';
-import { StatusMessage } from '../../../shared/ui/StatusMessage.jsx';
-import { TextField } from '../../../shared/ui/TextField.jsx';
 import { ResultGrid } from '../calcKit/ResultGrid.jsx';
 import { rupees } from '../calcKit/formatMoney.js';
+import { InputError } from '../../../shared/ui/InputError.jsx';
+import { AmountField } from '../calcKit/AmountField.jsx';
+import { checkInputs } from '../calcKit/checkInputs.js';
 import { TextToolShell } from '../textKit/TextToolShell.jsx';
 import { calcSimple } from './calcSimple.js';
 
@@ -14,17 +15,20 @@ export default function SimpleInterestCalcTool() {
   const [amount, setAmount] = usePref('simple.amount', '100000');
   const [rate, setRate] = usePref('simple.rate', '8');
   const [years, setYears] = usePref('simple.years', '5');
-  const r = useMemo(() => calcSimple(Number(amount), Number(rate), Number(years)), [amount, rate, years]);
+  const r = useMemo(() => {
+    const check = checkInputs([{ label: t('simple.amount'), text: amount }, { label: t('simple.rate'), text: rate, rule: 'zeroUp' }, { label: t('simple.years'), text: years }]);
+    return check.ok ? calcSimple(...check.values) : check;
+  }, [amount, rate, years, t]);
   return (
     <TextToolShell>
       <div className="form-fields">
-        <TextField label={t('simple.amount')} type="number" inputMode="decimal" min="0" value={amount} onChange={(e) => setAmount(e.target.value)} />
-        <TextField label={t('simple.rate')} type="number" inputMode="decimal" min="0" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)} />
-        <TextField label={t('simple.years')} type="number" inputMode="decimal" min="0" value={years} onChange={(e) => setYears(e.target.value)} />
+        <AmountField label={t('simple.amount')} value={amount} onChange={(e) => setAmount(e.target.value)} />
+        <AmountField label={t('simple.rate')} value={rate} onChange={(e) => setRate(e.target.value)} />
+        <AmountField label={t('simple.years')} value={years} onChange={(e) => setYears(e.target.value)} />
       </div>
       {r.ok ? (
         <ResultGrid items={[{ label: t('simple.interest'), value: rupees(r.interest) }, { label: t('simple.total'), value: rupees(r.total) }]} />
-      ) : <StatusMessage title={t('error.heading')}>{t(r.errorKey)}</StatusMessage>}
+      ) : <InputError>{t(r.errorKey, r.vars)}</InputError>}
       <p>{t('simple.note')}</p>
     </TextToolShell>
   );

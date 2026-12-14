@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { usePref } from '../../../shared/lib/usePref.js';
 import { ChoiceGroup } from '../../../shared/ui/ChoiceGroup.jsx';
-import { StatusMessage } from '../../../shared/ui/StatusMessage.jsx';
+import { InputError } from '../../../shared/ui/InputError.jsx';
 import { TextField } from '../../../shared/ui/TextField.jsx';
 import { ResultGrid } from '../calcKit/ResultGrid.jsx';
 import { parseDate, todayText, weekday } from '../calcKit/dates.js';
@@ -33,7 +33,7 @@ export default function DateDiffTool() {
           {['years', 'months', 'days'].map((k) => <TextField key={k} label={t(`datediff.${k}`)} type="number" inputMode="numeric" min="0" value={amount[k]} onChange={set(k)} />)}
         </div>
       )}
-      {result && !result.ok ? <StatusMessage title={t('error.heading')}>{t(result.errorKey)}</StatusMessage> : null}
+      {result && !result.ok ? <InputError>{t(result.errorKey)}</InputError> : null}
       {diff?.ok ? (
         <ResultGrid items={[
           { label: t('datediff.gap'), value: t('age.ymd', { years: diff.years, months: diff.months, days: diff.days }) },

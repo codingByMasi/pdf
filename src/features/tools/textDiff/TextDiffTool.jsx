@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { Button } from '../../../shared/ui/Button.jsx';
+import { InputError } from '../../../shared/ui/InputError.jsx';
 import { StatusMessage } from '../../../shared/ui/StatusMessage.jsx';
 import { InputBox } from '../textKit/InputBox.jsx';
 import { TextToolShell } from '../textKit/TextToolShell.jsx';
@@ -19,7 +20,7 @@ export default function TextDiffTool() {
       <InputBox label={t('diff.a')} value={a} onChange={setA} rows={7} />
       <InputBox label={t('diff.b')} value={b} onChange={setB} rows={7} />
       <Button disabled={!a && !b} onClick={() => setResult(diffLines(a, b))}>{t('run.textDiff')}</Button>
-      {result?.errorKey ? <StatusMessage title={t('error.heading')}>{t(result.errorKey)}</StatusMessage> : null}
+      {result?.errorKey ? <InputError>{t(result.errorKey)}</InputError> : null}
       {lines ? (
         <>
           <StatusMessage kind="info">{changes === 0 ? t('diff.same') : t('diff.count', { count: changes })}</StatusMessage>

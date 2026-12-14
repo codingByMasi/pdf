@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { usePref } from '../../../shared/lib/usePref.js';
 import { ChoiceGroup } from '../../../shared/ui/ChoiceGroup.jsx';
+import { InputError } from '../../../shared/ui/InputError.jsx';
 import { StatusMessage } from '../../../shared/ui/StatusMessage.jsx';
 import { InputBox } from '../textKit/InputBox.jsx';
 import { OutputBox } from '../textKit/OutputBox.jsx';
@@ -18,7 +19,7 @@ export default function CsvJsonTool() {
     <TextToolShell>
       <ChoiceGroup chips legend={t('csvjson.way')} value={way} onChange={setWay} options={[{ value: 'toJson', label: t('csvjson.toJson') }, { value: 'toCsv', label: t('csvjson.toCsv') }]} />
       <InputBox label={way === 'toJson' ? t('csvjson.inCsv') : t('csvjson.inJson')} value={text} onChange={setText} rows={10} />
-      {result && !result.ok ? <StatusMessage title={t('error.heading')}>{t(result.errorKey)}</StatusMessage> : null}
+      {result && !result.ok ? <InputError>{t(result.errorKey)}</InputError> : null}
       {result?.ok ? <StatusMessage kind="info">{t('csvjson.done', { count: result.count })}</StatusMessage> : null}
       <OutputBox label={t('text.result')} value={result?.ok ? result.text : ''} fileName={way === 'toJson' ? 'data.json' : 'data.csv'} rows={12} />
     </TextToolShell>

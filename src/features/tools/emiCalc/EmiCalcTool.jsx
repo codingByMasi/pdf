@@ -2,11 +2,12 @@
 import { useMemo } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { usePref } from '../../../shared/lib/usePref.js';
+import { InputError } from '../../../shared/ui/InputError.jsx';
 import { ChoiceGroup } from '../../../shared/ui/ChoiceGroup.jsx';
-import { StatusMessage } from '../../../shared/ui/StatusMessage.jsx';
-import { TextField } from '../../../shared/ui/TextField.jsx';
 import { ResultGrid } from '../calcKit/ResultGrid.jsx';
 import { rupees } from '../calcKit/formatMoney.js';
+import { AmountField } from '../calcKit/AmountField.jsx';
+import { checkInputs } from '../calcKit/checkInputs.js';
 import { TextToolShell } from '../textKit/TextToolShell.jsx';
 import { calcEmi } from './calcEmi.js';
 
@@ -16,13 +17,16 @@ export default function EmiCalcTool() {
   const [rate, setRate] = usePref('emi.rate', '9');
   const [tenure, setTenure] = usePref('emi.tenure', '10');
   const [unit, setUnit] = usePref('emi.unit', 'years');
-  const r = useMemo(() => calcEmi(Number(amount), Number(rate), Number(tenure) * (unit === 'years' ? 12 : 1)), [amount, rate, tenure, unit]);
+  const r = useMemo(() => {
+    const check = checkInputs([{ label: t('emi.amount'), text: amount }, { label: t('emi.rate'), text: rate, rule: 'zeroUp' }, { label: t('emi.tenure'), text: tenure }]);
+    return check.ok ? calcEmi(check.values[0], check.values[1], check.values[2] * (unit === 'years' ? 12 : 1)) : check;
+  }, [amount, rate, tenure, unit, t]);
   return (
     <TextToolShell>
       <div className="form-fields">
-        <TextField label={t('emi.amount')} type="number" inputMode="decimal" min="0" value={amount} onChange={(e) => setAmount(e.target.value)} />
-        <TextField label={t('emi.rate')} type="number" inputMode="decimal" min="0" step="0.05" value={rate} onChange={(e) => setRate(e.target.value)} />
-        <TextField label={t('emi.tenure')} type="number" inputMode="numeric" min="1" value={tenure} onChange={(e) => setTenure(e.target.value)} />
+        <AmountField label={t('emi.amount')} value={amount} onChange={(e) => setAmount(e.target.value)} />
+        <AmountField label={t('emi.rate')} value={rate} onChange={(e) => setRate(e.target.value)} />
+        <AmountField label={t('emi.tenure')} value={tenure} onChange={(e) => setTenure(e.target.value)} />
       </div>
       <ChoiceGroup chips legend={t('emi.unit')} value={unit} onChange={setUnit} options={[{ value: 'years', label: t('emi.years') }, { value: 'months', label: t('emi.months') }]} />
       {r.ok ? (
@@ -35,7 +39,7 @@ export default function EmiCalcTool() {
             </table>
           </div>
         </>
-      ) : <StatusMessage title={t('error.heading')}>{t(r.errorKey)}</StatusMessage>}
+      ) : <InputError>{t(r.errorKey, r.vars)}</InputError>}
     </TextToolShell>
   );
 }

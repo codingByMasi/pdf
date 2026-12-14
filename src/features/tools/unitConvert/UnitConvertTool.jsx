@@ -4,8 +4,10 @@ import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { usePref } from '../../../shared/lib/usePref.js';
 import { Button } from '../../../shared/ui/Button.jsx';
 import { ChoiceGroup } from '../../../shared/ui/ChoiceGroup.jsx';
-import { TextField } from '../../../shared/ui/TextField.jsx';
 import { ResultGrid } from '../calcKit/ResultGrid.jsx';
+import { InputError } from '../../../shared/ui/InputError.jsx';
+import { AmountField } from '../calcKit/AmountField.jsx';
+import { readAmount } from '../../../shared/lib/parseAmount.js';
 import { TextToolShell } from '../textKit/TextToolShell.jsx';
 import { GROUPS, convertUnit, niceNumber } from './units.js';
 
@@ -30,18 +32,21 @@ export default function UnitConvertTool() {
   const units = Object.keys(GROUPS[group]);
   const [from, to] = (pair.split('|').length === 3 && pair.startsWith(`${group}|`) ? pair.split('|').slice(1) : [units[0], units[1]]);
   const choose = (f, tt) => setPair(`${group}|${f}|${tt}`);
-  const out = useMemo(() => convertUnit(group, from, to, value), [group, from, to, value]);
-  const all = useMemo(() => units.map((u) => ({ label: t(`unit.${u}`), value: niceNumber(convertUnit(group, from, u, value)) })), [group, from, value, units, t]);
+  const read = readAmount(value);
+  const num = read.value ?? '';
+  const out = useMemo(() => convertUnit(group, from, to, num), [group, from, to, num]);
+  const all = useMemo(() => units.map((u) => ({ label: t(`unit.${u}`), value: niceNumber(convertUnit(group, from, u, num)) })), [group, from, num, units, t]);
   return (
     <TextToolShell>
       <ChoiceGroup chips legend={t('unit.group')} value={group} onChange={setGroup} options={Object.keys(GROUPS).map((v) => ({ value: v, label: t(`unit.g.${v}`) }))} />
-      <TextField label={t('unit.value')} type="number" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} />
+      <AmountField label={t('unit.value')} value={value} onChange={(e) => setValue(e.target.value)} />
+      {read.bad ? <InputError>{t('calc.notNumber', { box: t('unit.value') })}</InputError> : null}
       <div className="form-fields">
         <UnitSelect label={t('unit.from')} value={from} group={group} onChange={(u) => choose(u, to)} />
         <UnitSelect label={t('unit.to')} value={to} group={group} onChange={(u) => choose(from, u)} />
       </div>
       <Button variant="secondary" onClick={() => choose(to, from)}>{t('unit.swap')}</Button>
-      {out !== null ? <ResultGrid items={[{ label: `${niceNumber(Number(value))} ${t(`unit.${from}`)} =`, value: `${niceNumber(out)} ${t(`unit.${to}`)}` }]} /> : null}
+      {out !== null ? <ResultGrid items={[{ label: `${niceNumber(Number(num))} ${t(`unit.${from}`)} =`, value: `${niceNumber(out)} ${t(`unit.${to}`)}` }]} /> : null}
       {out !== null ? <><h3>{t('unit.all')}</h3><ResultGrid items={all} /></> : null}
     </TextToolShell>
   );

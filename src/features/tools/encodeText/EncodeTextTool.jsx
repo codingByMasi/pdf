@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { usePref } from '../../../shared/lib/usePref.js';
 import { ChoiceGroup } from '../../../shared/ui/ChoiceGroup.jsx';
-import { StatusMessage } from '../../../shared/ui/StatusMessage.jsx';
+import { InputError } from '../../../shared/ui/InputError.jsx';
 import { InputBox } from '../textKit/InputBox.jsx';
 import { OutputBox } from '../textKit/OutputBox.jsx';
 import { TextToolShell } from '../textKit/TextToolShell.jsx';
@@ -18,7 +18,7 @@ export default function EncodeTextTool() {
     <TextToolShell>
       <ChoiceGroup chips legend={t('encode.mode')} value={mode} onChange={setMode} options={MODES.map((v) => ({ value: v, label: t(`encode.${v}`) }))} />
       <InputBox label={t('encode.input')} value={text} onChange={setText} rows={8} />
-      {result && !result.ok ? <StatusMessage title={t('error.heading')}>{t('encode.bad')}</StatusMessage> : null}
+      {result && !result.ok ? <InputError>{t('encode.bad')}</InputError> : null}
       <OutputBox label={t('text.result')} value={result?.ok ? result.text : ''} rows={8} />
     </TextToolShell>
   );

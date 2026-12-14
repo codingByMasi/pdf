@@ -2,11 +2,12 @@
 import { useMemo } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { usePref } from '../../../shared/lib/usePref.js';
+import { InputError } from '../../../shared/ui/InputError.jsx';
 import { ChoiceGroup } from '../../../shared/ui/ChoiceGroup.jsx';
-import { StatusMessage } from '../../../shared/ui/StatusMessage.jsx';
-import { TextField } from '../../../shared/ui/TextField.jsx';
 import { ResultGrid } from '../calcKit/ResultGrid.jsx';
 import { rupees } from '../calcKit/formatMoney.js';
+import { AmountField } from '../calcKit/AmountField.jsx';
+import { checkInputs } from '../calcKit/checkInputs.js';
 import { TextToolShell } from '../textKit/TextToolShell.jsx';
 import { calcCompound } from './calcCompound.js';
 
@@ -16,18 +17,21 @@ export default function CompoundCalcTool() {
   const [rate, setRate] = usePref('compound.rate', '8');
   const [years, setYears] = usePref('compound.years', '5');
   const [times, setTimes] = usePref('compound.times', '1');
-  const r = useMemo(() => calcCompound(Number(amount), Number(rate), Number(years), Number(times)), [amount, rate, years, times]);
+  const r = useMemo(() => {
+    const check = checkInputs([{ label: t('compound.amount'), text: amount }, { label: t('compound.rate'), text: rate, rule: 'zeroUp' }, { label: t('compound.years'), text: years }]);
+    return check.ok ? calcCompound(...check.values, Number(times)) : check;
+  }, [amount, rate, years, times, t]);
   return (
     <TextToolShell>
       <div className="form-fields">
-        <TextField label={t('compound.amount')} type="number" inputMode="decimal" min="0" value={amount} onChange={(e) => setAmount(e.target.value)} />
-        <TextField label={t('compound.rate')} type="number" inputMode="decimal" min="0" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)} />
-        <TextField label={t('compound.years')} type="number" inputMode="decimal" min="0" value={years} onChange={(e) => setYears(e.target.value)} />
+        <AmountField label={t('compound.amount')} value={amount} onChange={(e) => setAmount(e.target.value)} />
+        <AmountField label={t('compound.rate')} value={rate} onChange={(e) => setRate(e.target.value)} />
+        <AmountField label={t('compound.years')} value={years} onChange={(e) => setYears(e.target.value)} />
       </div>
       <ChoiceGroup chips legend={t('compound.timesLabel')} value={times} onChange={setTimes} options={[{ value: '1', label: t('compound.yearly') }, { value: '2', label: t('compound.half') }, { value: '4', label: t('compound.quarter') }, { value: '12', label: t('compound.monthly') }]} />
       {r.ok ? (
         <ResultGrid items={[{ label: t('compound.interest'), value: rupees(r.interest) }, { label: t('compound.total'), value: rupees(r.amount) }]} />
-      ) : <StatusMessage title={t('error.heading')}>{t(r.errorKey)}</StatusMessage>}
+      ) : <InputError>{t(r.errorKey, r.vars)}</InputError>}
       <p>{t('compound.note')}</p>
     </TextToolShell>
   );

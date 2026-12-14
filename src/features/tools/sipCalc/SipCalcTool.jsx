@@ -2,10 +2,11 @@
 import { useMemo } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { usePref } from '../../../shared/lib/usePref.js';
-import { StatusMessage } from '../../../shared/ui/StatusMessage.jsx';
-import { TextField } from '../../../shared/ui/TextField.jsx';
 import { ResultGrid } from '../calcKit/ResultGrid.jsx';
 import { rupees } from '../calcKit/formatMoney.js';
+import { InputError } from '../../../shared/ui/InputError.jsx';
+import { AmountField } from '../calcKit/AmountField.jsx';
+import { checkInputs } from '../calcKit/checkInputs.js';
 import { TextToolShell } from '../textKit/TextToolShell.jsx';
 import { calcSip } from './calcSip.js';
 
@@ -14,17 +15,20 @@ export default function SipCalcTool() {
   const [monthly, setMonthly] = usePref('sip.monthly', '5000');
   const [rate, setRate] = usePref('sip.rate', '12');
   const [years, setYears] = usePref('sip.years', '10');
-  const r = useMemo(() => calcSip(Number(monthly), Number(rate), Number(years)), [monthly, rate, years]);
+  const r = useMemo(() => {
+    const check = checkInputs([{ label: t('sip.monthly'), text: monthly }, { label: t('sip.rate'), text: rate, rule: 'zeroUp' }, { label: t('sip.years'), text: years }]);
+    return check.ok ? calcSip(...check.values) : check;
+  }, [monthly, rate, years, t]);
   return (
     <TextToolShell>
       <div className="form-fields">
-        <TextField label={t('sip.monthly')} type="number" inputMode="decimal" min="0" value={monthly} onChange={(e) => setMonthly(e.target.value)} />
-        <TextField label={t('sip.rate')} type="number" inputMode="decimal" min="0" step="0.1" value={rate} onChange={(e) => setRate(e.target.value)} />
-        <TextField label={t('sip.years')} type="number" inputMode="decimal" min="1" value={years} onChange={(e) => setYears(e.target.value)} />
+        <AmountField label={t('sip.monthly')} value={monthly} onChange={(e) => setMonthly(e.target.value)} />
+        <AmountField label={t('sip.rate')} value={rate} onChange={(e) => setRate(e.target.value)} />
+        <AmountField label={t('sip.years')} value={years} onChange={(e) => setYears(e.target.value)} />
       </div>
       {r.ok ? (
         <ResultGrid items={[{ label: t('sip.invested'), value: rupees(r.invested) }, { label: t('sip.gain'), value: rupees(r.gain) }, { label: t('sip.total'), value: rupees(r.total) }]} />
-      ) : <StatusMessage title={t('error.heading')}>{t(r.errorKey)}</StatusMessage>}
+      ) : <InputError>{t(r.errorKey, r.vars)}</InputError>}
       <p>{t('sip.note')}</p>
     </TextToolShell>
   );
