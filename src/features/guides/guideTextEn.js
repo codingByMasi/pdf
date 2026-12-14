@@ -62,7 +62,7 @@ export const guideTextEn = {
     title: 'How to print passport-size photos at home',
     desc: 'Put several passport photos of the same person on one printable sheet and print it at a shop or at home.',
     intro: 'Instead of paying for each print, you can make a sheet with many copies of one photo and print it on photo paper.',
-    steps: ['Open the Passport Photo Sheet tool and add one clear photo of the face.', 'Move and zoom the photo so the face is in the middle, as the office asks.', 'Choose the photo size and how many copies.', 'Press the button, download the PDF and print it at 100% size, with no "fit to page".'],
+    steps: ['Open the Passport Photo Sheet tool and add one clear photo of the face.', 'Use a photo with the face in the middle and some space above the head. The tool crops it to the photo shape from the centre, keeping a little more of the top.', 'Choose the photo size and the paper size. The tool fills the whole sheet with as many copies as fit.', 'Press the button, download the PDF and print it at 100% size, with no "fit to page".'],
     tips: ['Use a plain, light background and an even light on the face.', 'Check the exact size and rules of the office that asked for the photo, because they differ.', 'Use this only for your own photo, or the photo of someone who agrees.'],
   },
   'compress-image-to-50kb': {
@@ -90,14 +90,14 @@ export const guideTextEn = {
     title: 'How to add page numbers to a PDF',
     desc: 'Put page numbers at the bottom or top of every page of a PDF.',
     intro: 'A long PDF is easier to use with page numbers. You choose where they go and what they look like.',
-    steps: ['Open the Number Pages tool and add your file.', 'Choose the place (bottom centre is common) and the style, such as "Page 1 of 10".', 'Choose which page to start from if the first page is a cover.', 'Press the button and download.'],
+    steps: ['Open the Number Pages tool and add your file.', 'Choose the place (bottom centre is common) and the style: just the number, or the number with the total, such as "1 / 10".', 'Choose which page to start from if the first page is a cover.', 'Press the button and download.'],
     tips: ['Check the first pages in the result to see that the numbers do not cover your text.'],
   },
   'add-watermark-to-pdf': {
     title: 'How to add a watermark to a PDF',
     desc: 'Put words like DRAFT or CONFIDENTIAL across every page of a PDF.',
     intro: 'A watermark is faint text across the page. It shows that a document is a draft, a copy or private.',
-    steps: ['Open the Watermark PDF tool and add your file.', 'Type the words, and choose size, colour and how faint.', 'Choose the angle and which pages.', 'Press the button and download.'],
+    steps: ['Open the Watermark PDF tool and add your file.', 'Type the words, up to 40 letters, such as DRAFT or For bank use only.', 'The tool places them in light grey, slanted across the middle of every page, sized to fit the page.', 'Press the button and download.'],
     tips: ['A watermark is not a lock. Someone could still copy the text.', 'Use a faint colour so the page can still be read.'],
   },
   'make-an-invoice-pdf-free': {

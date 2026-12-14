@@ -1,4 +1,9 @@
 # Changelog
+## Deeper guides (24 shortest guides)
+- The 24 guides that had under 300 words each got three new sections in English and Hindi: a worked example with made-up numbers, common mistakes, and honest limits of the tool, all checked against the tool code. Median guide length went from about 290 to about 650 words.
+- The new text lives in guideDeepAEn.js to guideDeepDHi.js and loads only on guide pages (useGuideDeep.js), so other pages do not get heavier. The search-engine copy of each guide includes it.
+- Fixed steps that described settings the tools do not have: Watermark PDF (only the words can be chosen), Number Pages (the total style is "1 / 10", not "Page 1 of 10"), Passport Photo Sheet (no move or zoom; it crops from the centre and fills the sheet).
+- These guides now show 15 Dec 2026 as their update date.
 ## Calmer calculator messages
 - GST, EMI, SIP, compound interest, simple interest, FD/RD and CGPA calculators, and the Date Calculator: an empty box no longer shows the red "Please check what you typed" message. It shows a quiet grey line instead, such as "Fill in “Amount” to see the result." The red message now shows only when something typed is wrong (letters, a negative rate, 0 years). Shared piece: src/features/tools/calcKit/CalcProblem.jsx.
 - Already fine and left as they are: Percentage, BMI, Age, Number to Words, Unit Converter and the text tools wait for something to be typed before they check it.
