@@ -5,6 +5,7 @@ import { calcTextEn } from './calcTextEn.js';
 import { calcText2En } from './calcText2En.js';
 import { colourTextEn } from './colourTextEn.js';
 import { hubAboutEn } from './hubAboutEn.js';
+import { hubAbout3En } from './hubAbout3En.js';
 import { aboutEn } from './aboutEn.js';
 import { aboutEn2 } from './aboutEn2.js';
 import { aboutEn3 } from './aboutEn3.js';
@@ -18,6 +19,10 @@ import { aboutMore8En } from './aboutMore8En.js';
 import { aboutMore9En } from './aboutMore9En.js';
 import { aboutMore10En } from './aboutMore10En.js';
 import { examTextEn } from './examTextEn.js';
+import { aboutDeepAEn } from './aboutDeepAEn.js';
+import { aboutDeepBEn } from './aboutDeepBEn.js';
+import { aboutDeepCEn } from './aboutDeepCEn.js';
+import { aboutDeepDEn } from './aboutDeepDEn.js';
 export const en = {
   "nav.skip": "Skip to main content",
   "nav.home": "Go to the home page",
@@ -826,7 +831,7 @@ export const en = {
   "tool.imageResize.seoTitle": "Resize Image Online – Free",
   "tool.imageResize.seoDesc": "Resize a picture by percent, width or height. Free, no login, and your files never leave your device.",
   "tool.imageCompress.seoTitle": "Compress Image Online – Free",
-  "tool.imageCompress.seoDesc": "Make a JPG or PNG file smaller. Free, no login, and your files never leave your device.",
+  "tool.imageCompress.seoDesc": "Make a picture file smaller and save it as JPG or WebP. Free, no login, and your files never leave your device.",
   "tool.imageConvert.seoTitle": "Convert Image PNG JPG WebP – Free",
   "tool.imageConvert.seoDesc": "Convert pictures between PNG, JPG and WebP. Free, no login, and your files never leave your device.",
   "tool.imageTarget.seoTitle": "Compress Image to 50 KB or Any Size – Free",
@@ -1031,7 +1036,7 @@ export const en = {
   "case.snake": "snake_case",
   "case.kebab": "kebab-case",
   "qrmaker.text": "Text or link for the QR code",
-  "qrmaker.hint": "For example a web link, a phone number or a short message.",
+  "qrmaker.hint": "For example a web link or a short message. For a phone number that offers a call, type tel: first, like tel:+919876543210.",
   "qrmaker.level": "Damage protection",
   "qrmaker.level.L": "Low (smallest code)",
   "qrmaker.level.M": "Medium",
@@ -2089,7 +2094,7 @@ export const en = {
   "tool.pdfInfo.faq1q": "Is my file uploaded?",
   "tool.pdfInfo.faq1a": "No. Everything happens inside your browser. Your file never leaves your device.",
   "tool.pdfInfo.faq2q": "Why remove the file info?",
-  "tool.pdfInfo.faq2a": "The info can show your name or the program you used. Removing it helps privacy before you share a file.",
+  "tool.pdfInfo.faq2a": "The info can show your name or the program you used. This tool empties the main boxes, but some PDFs keep a second copy in an XMP block that it does not clear. For privacy before you share a file, use PDF Metadata Cleaner, which removes that copy too.",
   "tool.headerFooter.name": "Add Header and Footer to PDF",
   "tool.headerFooter.desc": "Put a line of text at the top and bottom of every page.",
   "tool.headerFooter.step1": "Add your PDF file.",
@@ -2136,7 +2141,7 @@ export const en = {
   "tool.compare.faq2q": "Does it compare pictures too?",
   "tool.compare.faq2a": "No. It compares only the words. A changed picture or layout is not shown.",
   "tool.extractImages.name": "Extract Images from PDF",
-  "tool.extractImages.desc": "Save all pictures inside a PDF as PNG files.",
+  "tool.extractImages.desc": "Save the pictures inside a PDF as PNG files.",
   "tool.extractImages.step1": "Add your PDF file.",
   "tool.extractImages.step2": "Press the button.",
   "tool.extractImages.step3": "Download the zip with your pictures.",
@@ -2151,8 +2156,8 @@ export const en = {
   "tool.pdfToText.step3": "Download your text file.",
   "tool.pdfToText.faq1q": "Is my file uploaded?",
   "tool.pdfToText.faq1a": "No. Everything happens inside your browser. Your file never leaves your device.",
-  "tool.pdfToText.faq2q": "Why is my text empty?",
-  "tool.pdfToText.faq2a": "If the PDF is a scan, it only holds pictures of words, and the words need OCR. Use the Scanned PDF to Text tool on this site for that.",
+  "tool.pdfToText.faq2q": "Why does it say no text was found?",
+  "tool.pdfToText.faq2a": "If the PDF is a scan, it only holds pictures of words, so there is no text to copy. The tool then shows a message and does not make a file. Use the Scanned PDF to Text tool on this site to read those words with OCR.",
   "tool.markdownToPdf.name": "Markdown to PDF",
   "tool.markdownToPdf.desc": "Turn Markdown text into a clean PDF.",
   "tool.markdownToPdf.step1": "Add a Markdown file, or paste your text.",
@@ -2215,7 +2220,7 @@ export const en = {
   "tool.removeBlank.faq1q": "Is my file uploaded?",
   "tool.removeBlank.faq1a": "No. Everything happens inside your browser. Your file never leaves your device.",
   "tool.removeBlank.faq2q": "Will it remove a page with a tiny note?",
-  "tool.removeBlank.faq2a": "On the Careful setting it keeps pages with even tiny marks. On Loose it may remove them. Check the result.",
+  "tool.removeBlank.faq2a": "On the Careful setting it keeps pages with even tiny marks. Normal, the default, lets only very small specks count as blank. On Loose it may remove pages with a tiny note. Check the result.",
   "tool.pageBorders.name": "Margins and Borders for PDF",
   "tool.pageBorders.desc": "Add white margins, a frame line, or blank pages to a PDF.",
   "tool.pageBorders.step1": "Add your PDF file.",
@@ -2298,7 +2303,7 @@ export const en = {
   "tool.qrPages.faq2q": "Is the QR code safe to scan?",
   "tool.qrPages.faq2a": "It only holds the text you typed. It is made in your browser. Always test the printed code with a phone.",
   "tool.attach.name": "Attach Files to PDF",
-  "tool.attach.desc": "Hide other files inside a PDF as attachments.",
+  "tool.attach.desc": "Put other files inside a PDF as attachments anyone can open.",
   "tool.attach.step1": "Add your PDF file.",
   "tool.attach.step2": "Choose the files to attach.",
   "tool.attach.step3": "Press the button and download.",
@@ -2314,7 +2319,7 @@ export const en = {
   "tool.extractAttachments.faq1q": "Is my file uploaded?",
   "tool.extractAttachments.faq1a": "No. Everything happens inside your browser. Your file never leaves your device.",
   "tool.extractAttachments.faq2q": "What if there are none?",
-  "tool.extractAttachments.faq2a": "Then you are told that no files were found.",
+  "tool.extractAttachments.faq2a": "Then a message says that no attached files were found. A zip is still offered, but it is empty, so you do not need to download it.",
   "tool.splitBy.name": "Split PDF by Bookmarks or Blank Pages",
   "tool.splitBy.desc": "Cut a PDF into parts at its bookmarks or at blank pages.",
   "tool.splitBy.step1": "Add your PDF file.",
@@ -2658,7 +2663,7 @@ export const en = {
   "tool.caseConvert.faq2q": "Does it change Hindi letters?",
   "tool.caseConvert.faq2a": "No. Hindi has no capital letters, so it stays as it is.",
   "tool.qrMaker.name": "QR Code Generator",
-  "tool.qrMaker.desc": "Make a QR code for a link, text or phone number.",
+  "tool.qrMaker.desc": "Make a QR code for a link or any short text.",
   "tool.qrMaker.step1": "Type your link or text.",
   "tool.qrMaker.step2": "Choose protection and colour.",
   "tool.qrMaker.step3": "Download the PNG or SVG.",
@@ -3106,10 +3111,15 @@ export const en = {
   ...aboutMore9En,
   ...aboutMore10En,
   ...hubAboutEn,
+  ...hubAbout3En,
   ...formatPagesEn,
   ...ocrTextEn,
   ...calcTextEn,
   ...calcText2En,
   ...colourTextEn,
   ...examTextEn,
+  ...aboutDeepAEn,
+  ...aboutDeepBEn,
+  ...aboutDeepCEn,
+  ...aboutDeepDEn,
 };

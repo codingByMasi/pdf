@@ -16,3 +16,16 @@ describe('hub about text', () => {
     }
   });
 });
+
+describe('third hub text block', () => {
+  it('is in both languages for the same groups, and long', () => {
+    const withThird = hubs.filter(({ category }) => en[`hub.${category}.about3h`]).map((x) => x.category);
+    expect(withThird.length).toBeGreaterThanOrEqual(8);
+    for (const category of withThird) {
+      for (const [name, text] of [['en', en], ['hi', hi]]) {
+        expect(text[`hub.${category}.about3h`], `${name} ${category}`).toBeTruthy();
+        expect(text[`hub.${category}.about3p`].length, `${name} ${category}`).toBeGreaterThan(300);
+      }
+    }
+  });
+});

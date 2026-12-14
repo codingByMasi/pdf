@@ -1,4 +1,10 @@
 # Changelog
+## Fuller and corrected text on short tool and group pages
+- 59 tool pages that had the least text get one or two new blocks each (worked examples, common mistakes, limits), in English and Hindi (src/shared/i18n/aboutDeepA–D). Every tool page now has more than 300 words in its ready-made copy.
+- 8 group pages with the least text (sound and video, compress, sign, PDF to image, protect, scan, ready documents, inspect) get a third block (hubAbout3En/Hi). The group page and its ready-made copy show it when it exists.
+- Fixed text that said things the tools do not do, checked against each tool's code: watermark, organize, image compress, PDF to text, poster, remove blank pages, page numbers, page borders, flatten, CSV to PDF, compress to size, image to exact size, form filler, PDF to PNG, PDF info, crop, zip to PDF, extract attachments, scanner, metadata cleaner, extract images, attach, text to PDF, repair, redact and QR maker.
+- The scan and inspect group pages said there is no text reading from scans. There is (Image to Text and Scanned PDF to Text), and they now point to it.
+- Honest limits: Hindi not checked by a native speaker.
 ## Exam Photo and Signature Resizer (new tool)
 - New tool at /exam-photo-signature-resizer (English and Hindi). Pick an exam and a file, add a picture, and get a JPG at the exact pixel size and inside the KB range. It cuts the picture to the right shape without stretching (photos keep more of the top, where the head is).
 - Ready sizes (src/features/tools/examPhoto/examPresets.js), checked Dec 2026: bank exams in the common IBPS notice format (photo 200 × 230, 20–50 KB; signature 140 × 60, 10–20 KB; left thumb 240 × 240, 20–50 KB; declaration 800 × 400, 50–100 KB), NEET UG (photos 10–200 KB, signature 4–30 KB), JEE Main (photo 3.5 × 4.5 cm, 10–200 KB; signature 3.5 × 1.5 cm, 10–100 KB), UPSC (photo 20–200 KB), SSC (signature about 4 × 2 cm, 10–20 KB) and RRB (signature at least 140 × 60, 30–49 KB). Other size lets people type any numbers from their notice.
