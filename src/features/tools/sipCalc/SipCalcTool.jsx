@@ -4,9 +4,9 @@ import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { usePref } from '../../../shared/lib/usePref.js';
 import { ResultGrid } from '../calcKit/ResultGrid.jsx';
 import { rupees } from '../calcKit/formatMoney.js';
-import { InputError } from '../../../shared/ui/InputError.jsx';
 import { AmountField } from '../calcKit/AmountField.jsx';
 import { checkInputs } from '../calcKit/checkInputs.js';
+import { CalcProblem } from '../calcKit/CalcProblem.jsx';
 import { TextToolShell } from '../textKit/TextToolShell.jsx';
 import { calcSip } from './calcSip.js';
 
@@ -28,7 +28,7 @@ export default function SipCalcTool() {
       </div>
       {r.ok ? (
         <ResultGrid items={[{ label: t('sip.invested'), value: rupees(r.invested) }, { label: t('sip.gain'), value: rupees(r.gain) }, { label: t('sip.total'), value: rupees(r.total) }]} />
-      ) : <InputError>{t(r.errorKey, r.vars)}</InputError>}
+      ) : <CalcProblem problem={r} />}
       <p>{t('sip.note')}</p>
     </TextToolShell>
   );

@@ -1,4 +1,7 @@
 # Changelog
+## Calmer calculator messages
+- GST, EMI, SIP, compound interest, simple interest, FD/RD and CGPA calculators, and the Date Calculator: an empty box no longer shows the red "Please check what you typed" message. It shows a quiet grey line instead, such as "Fill in “Amount” to see the result." The red message now shows only when something typed is wrong (letters, a negative rate, 0 years). Shared piece: src/features/tools/calcKit/CalcProblem.jsx.
+- Already fine and left as they are: Percentage, BMI, Age, Number to Words, Unit Converter and the text tools wait for something to be typed before they check it.
 ## Tool fixes (found by the Dec 2026 tool test)
 - ZIP to PDF: zips whose pictures are stored, not packed (made with "store", some phone and backup apps) now work. Before, they gave "picture could not be read".
 - Rotate, Reverse, Delete, Extract, Organize, Duplicate, Split by size, Halve, Redact and Repair: the new file is about the same size as the old one. Before, pictures and fonts used by many pages were copied once per page, so files came out about 4 times bigger (sample: 36 KB in, 160 KB out; now 35 KB).

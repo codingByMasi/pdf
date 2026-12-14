@@ -2,12 +2,12 @@
 import { useMemo } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { usePref } from '../../../shared/lib/usePref.js';
-import { InputError } from '../../../shared/ui/InputError.jsx';
 import { ChoiceGroup } from '../../../shared/ui/ChoiceGroup.jsx';
 import { ResultGrid } from '../calcKit/ResultGrid.jsx';
 import { rupees } from '../calcKit/formatMoney.js';
 import { AmountField } from '../calcKit/AmountField.jsx';
 import { checkInputs } from '../calcKit/checkInputs.js';
+import { CalcProblem } from '../calcKit/CalcProblem.jsx';
 import { TextToolShell } from '../textKit/TextToolShell.jsx';
 import { calcCompound } from './calcCompound.js';
 
@@ -31,7 +31,7 @@ export default function CompoundCalcTool() {
       <ChoiceGroup chips legend={t('compound.timesLabel')} value={times} onChange={setTimes} options={[{ value: '1', label: t('compound.yearly') }, { value: '2', label: t('compound.half') }, { value: '4', label: t('compound.quarter') }, { value: '12', label: t('compound.monthly') }]} />
       {r.ok ? (
         <ResultGrid items={[{ label: t('compound.interest'), value: rupees(r.interest) }, { label: t('compound.total'), value: rupees(r.amount) }]} />
-      ) : <InputError>{t(r.errorKey, r.vars)}</InputError>}
+      ) : <CalcProblem problem={r} />}
       <p>{t('compound.note')}</p>
     </TextToolShell>
   );

@@ -17,15 +17,18 @@ export default function DateDiffTool() {
   const [b, setB] = useState(todayText);
   const [amount, setAmount] = useState({ years: '0', months: '0', days: '30' });
   const set = (key) => (e) => setAmount((now) => ({ ...now, [key]: e.target.value }));
-  const diff = useMemo(() => (mode === 'between' ? diffDates(a, b) : null), [mode, a, b]);
-  const shifted = useMemo(() => (mode === 'between' ? null : shiftDate(a, amount, mode === 'add' ? 1 : -1)), [mode, a, amount]);
+  const fromLabel = mode === 'between' ? t('datediff.from') : t('datediff.start');
+  // A date box left empty gets a quiet hint, not an error.
+  const emptyBox = !a.trim() ? fromLabel : mode === 'between' && !b.trim() ? t('datediff.to') : null;
+  const diff = useMemo(() => (mode === 'between' && !emptyBox ? diffDates(a, b) : null), [mode, a, b, emptyBox]);
+  const shifted = useMemo(() => (mode === 'between' || emptyBox ? null : shiftDate(a, amount, mode === 'add' ? 1 : -1)), [mode, a, amount, emptyBox]);
   const result = diff ?? shifted;
   const day = shifted?.ok ? weekday(parseDate(shifted.text)) : null;
   return (
     <TextToolShell>
       <ChoiceGroup chips legend={t('datediff.mode')} value={mode} onChange={setMode} options={['between', 'add', 'subtract'].map((v) => ({ value: v, label: t(`datediff.${v}`) }))} />
       <div className="form-fields">
-        <TextField label={mode === 'between' ? t('datediff.from') : t('datediff.start')} type="date" value={a} onChange={(e) => setA(e.target.value)} />
+        <TextField label={fromLabel} type="date" value={a} onChange={(e) => setA(e.target.value)} />
         {mode === 'between' ? <TextField label={t('datediff.to')} type="date" value={b} onChange={(e) => setB(e.target.value)} /> : null}
       </div>
       {mode === 'between' ? null : (
@@ -33,6 +36,7 @@ export default function DateDiffTool() {
           {['years', 'months', 'days'].map((k) => <TextField key={k} label={t(`datediff.${k}`)} type="number" inputMode="numeric" min="0" value={amount[k]} onChange={set(k)} />)}
         </div>
       )}
+      {emptyBox ? <p className="field-hint" role="status">{t('calc.fillIn', { box: emptyBox })}</p> : null}
       {result && !result.ok ? <InputError>{t(result.errorKey)}</InputError> : null}
       {diff?.ok ? (
         <ResultGrid items={[

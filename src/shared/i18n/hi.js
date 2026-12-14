@@ -48,6 +48,7 @@ export const hi = {
   "error.heading": "कुछ गड़बड़ हो गई",
   "error.checkInput": "कृपया जो लिखा है उसे जाँच लें",
   "calc.empty": "कृपया “{box}” भरें।",
+  "calc.fillIn": "नतीजा देखने के लिए “{box}” भरें।",
   "calc.notNumber": "“{box}” में सिर्फ़ संख्या लिखें, जैसे 5,00,000 या 50000.50।",
   "calc.positive": "“{box}” 0 से ज़्यादा होना चाहिए।",
   "calc.notNegative": "“{box}” 0 से कम नहीं हो सकता।",

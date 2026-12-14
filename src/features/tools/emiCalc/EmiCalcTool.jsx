@@ -2,12 +2,12 @@
 import { useMemo } from 'react';
 import { useI18n } from '../../../shared/i18n/useI18n.js';
 import { usePref } from '../../../shared/lib/usePref.js';
-import { InputError } from '../../../shared/ui/InputError.jsx';
 import { ChoiceGroup } from '../../../shared/ui/ChoiceGroup.jsx';
 import { ResultGrid } from '../calcKit/ResultGrid.jsx';
 import { rupees } from '../calcKit/formatMoney.js';
 import { AmountField } from '../calcKit/AmountField.jsx';
 import { checkInputs } from '../calcKit/checkInputs.js';
+import { CalcProblem } from '../calcKit/CalcProblem.jsx';
 import { TextToolShell } from '../textKit/TextToolShell.jsx';
 import { calcEmi } from './calcEmi.js';
 
@@ -39,7 +39,7 @@ export default function EmiCalcTool() {
             </table>
           </div>
         </>
-      ) : <InputError>{t(r.errorKey, r.vars)}</InputError>}
+      ) : <CalcProblem problem={r} />}
     </TextToolShell>
   );
 }
