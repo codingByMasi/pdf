@@ -10,6 +10,12 @@ import { aboutEn3 } from './aboutEn3.js';
 import { aboutMoreEn } from './aboutMoreEn.js';
 import { aboutMore3En } from './aboutMore3En.js';
 import { aboutMore4En } from './aboutMore4En.js';
+import { aboutMore5En } from './aboutMore5En.js';
+import { aboutMore6En } from './aboutMore6En.js';
+import { aboutMore7En } from './aboutMore7En.js';
+import { aboutMore8En } from './aboutMore8En.js';
+import { aboutMore9En } from './aboutMore9En.js';
+import { aboutMore10En } from './aboutMore10En.js';
 export const en = {
   "nav.skip": "Skip to main content",
   "nav.home": "Go to the home page",
@@ -1796,7 +1802,7 @@ export const en = {
   "about.s4.h": "What we are honest about",
   "about.s4.p": "A browser has limits. Some tools are basic, for example compressing a PDF that is mostly text, or turning a PDF into Word. Each tool page says what it can and cannot do. We do not offer password locking, text recognition from scans or any AI features, because they cannot be done well and privately on your device.",
   "about.s5.h": "Who runs it and how to reach us",
-  "about.s5.p": "{site} is an independent project. It is free to use, and we may pay for it with adverts, which never touch your files. We read every message sent through the Contact page, and we welcome bug reports and ideas for new tools.",
+  "about.s5.p": "{site} is an independent project made by one software developer in India, who builds and looks after every tool on the site. It is free to use, and it may be paid for with adverts, which never touch your files. You can write to {email} or use the Contact page. Every message is read, and bug reports and ideas for new tools are welcome.",
   "privacy.s11.h": "Data in other countries",
   "privacy.s11.p": "The website host and the advert companies run computers in many countries, so the technical records they keep about your visit, like your internet address, may be handled outside the country where you live, for example in the United States or Europe. Your files never travel, because they never leave your device. Where the law requires it, these companies use approved safeguards for such transfers.",
   "privacy.s12.h": "Your rights and our privacy contact",
@@ -3048,7 +3054,7 @@ export const en = {
   "tool.makeFillable.faq1q": "Is my file uploaded?",
   "tool.makeFillable.faq1a": "No. Everything happens inside your browser. Your file never leaves your device.",
   "tool.makeFillable.faq2q": "Where can I fill the new form?",
-  "tool.makeFillable.faq2a": "In most PDF viewers, or with our Fill PDF Form tool. Field names and list words use plain English letters only.",
+  "tool.makeFillable.faq2a": "In most PDF viewers, or with our PDF Form Filler tool. Field names and list words use plain English letters only.",
   "fillable.add.text": "Add text box",
   "fillable.add.check": "Add tick box",
   "fillable.add.dropdown": "Add drop-down list",
@@ -3063,6 +3069,12 @@ export const en = {
   ...aboutMoreEn,
   ...aboutMore3En,
   ...aboutMore4En,
+  ...aboutMore5En,
+  ...aboutMore6En,
+  ...aboutMore7En,
+  ...aboutMore8En,
+  ...aboutMore9En,
+  ...aboutMore10En,
   ...hubAboutEn,
   ...formatPagesEn,
   ...ocrTextEn,

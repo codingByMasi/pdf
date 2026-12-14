@@ -1,4 +1,14 @@
 # Changelog
+## Content pass 6: every tool page now has four text blocks
+- Third and fourth text block (English and Hindi) for the last 69 tool pages, so no tool page is left with the short two-block text. Each block was written from the tool's own code, with real uses, what to check and honest limits.
+- The first question on 40 tools that take no file no longer asks "Is my file uploaded?". It now asks something a user of that tool would ask.
+- Fixed six old lines that did not match the tools: Long Image to PDF page size, Markdown to PDF preview, Text Line Tools sorting, the form filler's name, the EMI table (by year, not month) and the resume maker's save option.
+- Honest limits: Hindi not checked by a native speaker. Checked by tests and build only.
+
+## About page says who runs the site
+- The "Who runs it" section of the About page (English and Hindi) now says the site is made by one software developer in India (no name, by the owner's choice), and gives the site email. AdSense reviewers look for a real person or business behind a site.
+- Checked: sitemap already lists guides, the guides index and the About, Privacy, Terms, Contact, Help and Licences pages (414 addresses). Hindi not checked by a native speaker.
+
 ## Content pass 5: longer text on 12 more page tools
 - Third and fourth text block (English and Hindi) added to Background Colour, Booklet, Highlight Words, Find and Replace, Add QR Code, Attach Files, Extract Attachments, Split by Bookmarks, Check PDF, Invert, Halve and Poster. About 68 tools still have the short two-block text. Hindi not checked by a native speaker.
 
