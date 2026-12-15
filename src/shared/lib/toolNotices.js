@@ -16,6 +16,7 @@ export const notices = {
   voiceRecorder: 'record',
   screenRecorder: 'record',
   invoiceMaker: 'docs',
+  rentReceipt: 'rent',
   letterMaker: 'docs',
   visitingCard: 'docs',
   certificateMaker: 'docs',
