@@ -1,4 +1,7 @@
 # Changelog
+
+## Official sources on exam and portal guides
+- The 11 exam photo and portal upload guides now end with links to the official pages their sizes come from, in English and Hindi.
 ## Tools no longer stuck on Opening the tool
 - The offline copy no longer downloads the whole site (about 13 MB, 700 files) after every release. It keeps only the files a visitor actually uses.
 - A tool file that fails to load is tried again, then the page reloads once, instead of waiting forever.

@@ -3100,6 +3100,7 @@ export const hi = {
   "guides.group.other": "और गाइड",
   "guides.group.portals": "भारतीय पोर्टल पर अपलोड की सीमाएँ",
   "guides.relatedHeading": "आगे पढ़ें",
+  "guides.sourcesHeading": "आधिकारिक स्रोत",
   ...aboutHi,
   ...aboutHi2,
   ...aboutHi3,
