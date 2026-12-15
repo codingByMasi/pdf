@@ -1,6 +1,8 @@
-// Page for one tool: breadcrumb, title with icon, working area, trust row, 3 steps and questions.
+// Page for one tool: breadcrumb, title with icon, working area, trust row, 3 steps and questions. Counts that the tool was opened.
 import { Suspense, useEffect } from 'react';
 import { addRecent } from '../../shared/lib/toolMemory.js';
+import { ToolContext } from '../../shared/lib/toolContext.js';
+import { trackToolOpen } from '../../shared/lib/toolEvents.js';
 import { useI18n } from '../../shared/i18n/useI18n.js';
 import { usePageMeta } from '../../shared/lib/usePageMeta.js';
 import { Icon } from '../../shared/ui/Icon.jsx';
@@ -18,11 +20,12 @@ import { RelatedTools } from './RelatedTools.jsx';
 import { FavouriteButton } from './FavouriteButton.jsx';
 
 export function ToolPage({ tool }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const name = t(`tool.${tool.id}.name`);
   const Screen = toolScreens[tool.id];
   usePageMeta({ title: t(`tool.${tool.id}.seoTitle`), description: t(`tool.${tool.id}.seoDesc`), path: tool.path, image: tool.id });
   useEffect(() => { addRecent(tool.id); }, [tool.id]);
+  useEffect(() => { trackToolOpen(tool.id, lang); }, [tool.id, lang]);
   return (
     <div className="tool-page">
       <nav className="breadcrumb" aria-label={t('tool.backHome')}>
@@ -40,9 +43,11 @@ export function ToolPage({ tool }) {
         </div>
         <FavouriteButton toolId={tool.id} />
       </section>
-      <Suspense fallback={<div className="screen-loading"><StatusMessage kind="info">{t('tool.loading')}</StatusMessage></div>}>
-        <Screen tool={tool} />
-      </Suspense>
+      <ToolContext.Provider value={tool.id}>
+        <Suspense fallback={<div className="screen-loading"><StatusMessage kind="info">{t('tool.loading')}</StatusMessage></div>}>
+          <Screen tool={tool} />
+        </Suspense>
+      </ToolContext.Provider>
       {noticeFor(tool.id) ? <p className="legal-note">{t(noticeFor(tool.id))}</p> : null}
       <TrustRow />
       <HowToSteps toolId={tool.id} />
