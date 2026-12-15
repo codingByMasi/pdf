@@ -1,4 +1,8 @@
 # Changelog
+## Count which tools are used, never file contents
+- Google Analytics now gets two events: tool_open when a tool page is shown, and tool_result when a tool finishes a job (ok or error). Only the tool id, the language and the outcome are sent; never file names, file contents, sizes or typed text (src/shared/lib/toolEvents.js).
+- Events follow the same cookie choice as page visits. Privacy page updated in English and Hindi.
+- Not covered yet: calculators and live text tools (no finish step), and the Save buttons of text, QR and barcode tools.
 ## Guides for UPSC, JEE Main and RRB, and upload limits on named portals
 - Three photo and signature guides: UPSC, JEE Main and RRB, in English and Hindi (guideFormsList.js), with sizes from the official notices read in Dec 2026 (UPSC upload instructions and CSE 2026 notice, NTA JEE Main 2026 bulletin, RRB CEN 09/2025). Where a notice is unclear (UPSC's "350 to 500 pixels" does not say which side), the guide says so.
 - Five guides for named portals with limits from their own pages (guidePortalList.js lists each source and the day it was read): UPSC online application, National Scholarship Portal, myAadhaar document update, Income Tax e-Proceedings, and Passport Seva at Indian missions abroad. New group on the guides page: "Upload limits on Indian portals". Guide pages get a "Read next" list.
