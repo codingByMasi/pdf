@@ -5,7 +5,7 @@ import { Link } from '../../shared/ui/Link.jsx';
 import { Icon } from '../../shared/ui/Icon.jsx';
 import { findToolById } from '../../shared/lib/toolCatalog.js';
 import { ShareLine } from '../../shared/ui/ShareLine.jsx';
-import { guides, guidesPath, guideDate } from './guideList.js';
+import { guides, guidesPath, guideDate, relatedGuides } from './guideList.js';
 import { guideTextFor, guideMoreFor } from './guideText.js';
 import { useGuideDeep } from './useGuideDeep.js';
 
@@ -15,7 +15,8 @@ export function GuidePage({ guide }) {
   const more = guideMoreFor(lang, guide.slug);
   const deep = useGuideDeep(lang, guide.slug);
   const tool = findToolById(guide.tool);
-  const same = guides.filter((x) => x.tool === guide.tool && x.slug !== guide.slug);
+  const related = relatedGuides(guide);
+  const same = guides.filter((x) => x.tool === guide.tool && x.slug !== guide.slug && !related.includes(x));
   usePageMeta({ title: text.title, description: text.desc, path: guide.path, image: guide.tool });
   return (
     <article className="info-page guide-page">
@@ -53,6 +54,12 @@ export function GuidePage({ guide }) {
             {sec.p.map((para, i) => <p key={i}>{para}</p>)}
           </section>
         ))}
+        {related.length ? (
+          <section>
+            <h2>{t('guides.relatedHeading')}</h2>
+            <ul className="guide-tips">{related.map((x) => <li key={x.slug}><Link to={x.path}>{guideTextFor(lang, x.slug).title}</Link></li>)}</ul>
+          </section>
+        ) : null}
         {same.length ? (
           <section>
             <h2>{t('guides.sameToolHeading')}</h2>

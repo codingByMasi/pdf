@@ -31,7 +31,7 @@ export const examTextEn = {
   "exam.item.custom": "File",
   "exam.note.bank": "These are the sizes in the common bank notice format: photo 200 × 230, signature 140 × 60, thumb 240 × 240 and declaration 800 × 400 pixels. The notice calls these preferred sizes, so if a file is too small in KB the tool makes it a little bigger in pixels.",
   "exam.note.neet": "NEET asks for the photos between 10 and 200 KB and the signature between 4 and 30 KB. It gives no pixel size, so the tool uses the usual 3.5 × 4.5 cm photo shape and a 4 × 6 inch postcard shape.",
-  "exam.note.jee": "JEE Main asks for a 3.5 × 4.5 cm photo of 10 to 200 KB and a 3.5 × 1.5 cm signature of 10 to 100 KB. Check the bulletin of your session.",
+  "exam.note.jee": "JEE Main asks for a photo of 10 to 200 KB and a signature of 10 to 100 KB. The pixel size here is our choice, because the bulletin gives none. Check the bulletin of your session.",
   "exam.note.upsc": "UPSC asks for a recent JPG photo of 20 to 200 KB on a plain white background. The signature rules have changed between notices, so use Other size with the numbers from your notice.",
   "exam.note.ssc": "SSC now takes the photo live with a camera while you apply, so only the signature is uploaded: about 4 × 2 cm, 10 to 20 KB.",
   "exam.note.rrb": "RRB now takes the photo live with a camera while you apply. The signature must be at least 140 × 60 pixels and, in recent notices, 30 to 49 KB.",
