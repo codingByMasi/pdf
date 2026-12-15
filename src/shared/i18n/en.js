@@ -3101,6 +3101,7 @@ export const en = {
   "guides.group.other": "More guides",
   "guides.group.portals": "Upload limits on Indian portals",
   "guides.relatedHeading": "Read next",
+  "guides.sourcesHeading": "Official sources",
   ...aboutEn,
   ...aboutEn2,
   ...aboutEn3,

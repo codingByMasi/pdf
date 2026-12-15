@@ -8,6 +8,7 @@ import { ShareLine } from '../../shared/ui/ShareLine.jsx';
 import { guides, guidesPath, guideDate, relatedGuides } from './guideList.js';
 import { guideTextFor, guideMoreFor } from './guideText.js';
 import { useGuideDeep } from './useGuideDeep.js';
+import { sourcesFor } from './guideSources.js';
 
 export function GuidePage({ guide }) {
   const { t, lang } = useI18n();
@@ -16,6 +17,7 @@ export function GuidePage({ guide }) {
   const deep = useGuideDeep(lang, guide.slug);
   const tool = findToolById(guide.tool);
   const related = relatedGuides(guide);
+  const sources = sourcesFor(guide.slug);
   const same = guides.filter((x) => x.tool === guide.tool && x.slug !== guide.slug && !related.includes(x));
   usePageMeta({ title: text.title, description: text.desc, path: guide.path, image: guide.tool });
   return (
@@ -54,6 +56,12 @@ export function GuidePage({ guide }) {
             {sec.p.map((para, i) => <p key={i}>{para}</p>)}
           </section>
         ))}
+        {sources.length ? (
+          <section>
+            <h2>{t('guides.sourcesHeading')}</h2>
+            <ul className="guide-tips">{sources.map((x) => <li key={x.url}><a href={x.url} target="_blank" rel="noopener">{x.name}</a></li>)}</ul>
+          </section>
+        ) : null}
         {related.length ? (
           <section>
             <h2>{t('guides.relatedHeading')}</h2>

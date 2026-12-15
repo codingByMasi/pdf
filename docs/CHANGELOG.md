@@ -1,5 +1,7 @@
 # Changelog
 
+## Official sources on exam and portal guides
+- The 11 exam photo and portal upload guides now end with links to the official pages their sizes come from, in English and Hindi.
 ## Tool page text matches what the tools really do
 - Fixed 81 sentences in English and Hindi where a tool page, FAQ or guide promised something the tool does not do, or gave a wrong limit.
 ## New tool: Rent Receipt Generator
