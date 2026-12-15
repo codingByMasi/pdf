@@ -3098,6 +3098,8 @@ export const en = {
   "guides.group.convert": "Convert and scan",
   "guides.group.more": "Documents, calculators and typing",
   "guides.group.other": "More guides",
+  "guides.group.portals": "Upload limits on Indian portals",
+  "guides.relatedHeading": "Read next",
   ...aboutEn,
   ...aboutEn2,
   ...aboutEn3,

@@ -3098,6 +3098,8 @@ export const hi = {
   "guides.group.convert": "बदलें और स्कैन करें",
   "guides.group.more": "दस्तावेज़, कैलकुलेटर और टाइपिंग",
   "guides.group.other": "और गाइड",
+  "guides.group.portals": "भारतीय पोर्टल पर अपलोड की सीमाएँ",
+  "guides.relatedHeading": "आगे पढ़ें",
   ...aboutHi,
   ...aboutHi2,
   ...aboutHi3,
