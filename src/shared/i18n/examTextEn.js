@@ -4,7 +4,7 @@ export const examTextEn = {
   "tool.examPhoto.desc": "Make your photo, signature, thumb or declaration the exact pixels and KB an exam form asks for.",
   "tool.examPhoto.step1": "Choose the exam and the file you need, such as the photo or the signature.",
   "tool.examPhoto.step2": "Add a clear picture of it. The tool cuts it to the right shape without stretching.",
-  "tool.examPhoto.step3": "Press the button and download the JPG. It is the right pixel size and inside the KB range.",
+  "tool.examPhoto.step3": "Press the button and download the JPG. Read the note under it to check the pixel size and the KB.",
   "tool.examPhoto.faq1q": "Is my photo uploaded?",
   "tool.examPhoto.faq1a": "No. Everything happens inside your browser. Your photo, signature and thumb impression never leave your device.",
   "tool.examPhoto.faq2q": "What if my exam is not in the list?",
