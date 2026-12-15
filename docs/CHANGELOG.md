@@ -1,4 +1,7 @@
 # Changelog
+
+## Tool page text matches what the tools really do
+- Fixed 81 sentences in English and Hindi where a tool page, FAQ or guide promised something the tool does not do, or gave a wrong limit.
 ## New tool: Rent Receipt Generator
 - New page /rent-receipt-generator (English and Hindi) in Ready documents: one PDF with a receipt for each month (1 to 12), three to an A4 page, numbered and dated on the day rent was paid, amount in figures and words, payment mode, landlord PAN (checked as 5 letters, 4 digits, 1 letter) and a signature line. A rent change partway (new rent from a chosen month) is supported.
 - Cash rent above ₹5,000 adds a revenue stamp box; rent above ₹1,00,000 a year with no PAN shows a calm note. Facts checked in Dec 2026: ₹1 stamp duty on receipts above ₹5,000 (Indian Stamp Act, Schedule I, Article 53); landlord PAN above ₹1,00,000 rent a year and Form No. 124 replacing Form 12BB (Income-tax Rules, 2026); 50% HRA cities now eight (KPMG note on the 2026 Rules).

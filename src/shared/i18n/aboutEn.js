@@ -10,7 +10,7 @@ export const aboutEn = {
   "tool.merge.about3p": "The joining happens inside your own browser. Your files are not sent to any server, so private papers such as bank statements or ID copies stay on your phone or computer. Very big files can be slow on an old phone. If that happens, merge a few files at a time. There is no limit on how many times you can use it and no account is needed.",
 
   "tool.split.about1h": "What Split PDF does",
-  "tool.split.about1p": "Split PDF cuts one PDF into smaller files. You can type page ranges such as 1-3, 4-6, or you can save every page as its own file. It helps when a large scan holds several different papers, when a form needs only the first two pages, or when an email service has a size limit.",
+  "tool.split.about1p": "Split PDF cuts one PDF into smaller files. You can type the pages to keep, such as 1-3, 5, and get them as one new file, or you can save every page as its own file. It helps when a large scan holds several different papers, when a form needs only the first two pages, or when an email service has a size limit.",
   "tool.split.about2h": "Tips for page ranges",
   "tool.split.about2p": "Count pages the way the PDF counts them, starting at 1, even if the printed number on the page is different. Separate ranges with a comma. A single number such as 7 means only page 7. If you save every page separately, you get many files, so they come in one zip file to keep your downloads folder tidy. Open the first result to confirm it is the part you wanted.",
   "tool.split.about3h": "Works on your device",
@@ -24,7 +24,7 @@ export const aboutEn = {
   "tool.compress.about3p": "Use it for scanned documents, photo heavy files and forms that were exported with large pictures. If you must reach a certain size such as 200 KB, try compressing, check the size, and if it is still too big, split the file or use the guide about reducing PDF size. Your file is never uploaded, so it is safe for private papers.",
 
   "tool.jpgToPdf.about1h": "What JPG to PDF does",
-  "tool.jpgToPdf.about1p": "JPG to PDF turns one or many pictures into a single PDF. It accepts JPG and PNG. This is useful when a form asks for one PDF but you only have photos taken with your phone, such as an ID card, a marksheet, an address proof or a signed letter.",
+  "tool.jpgToPdf.about1p": "JPG to PDF turns one or many pictures into a single PDF. It accepts JPG, PNG and WebP, and HEIC in browsers that can open it, such as Safari. This is useful when a form asks for one PDF but you only have photos taken with your phone, such as an ID card, a marksheet, an address proof or a signed letter.",
   "tool.jpgToPdf.about2h": "Getting neat pages",
   "tool.jpgToPdf.about2p": "Add the pictures in the order you want them to appear. Each picture becomes one page. Take photos in good light, with the paper flat and the whole page in view, because the PDF can only be as clear as the picture. If a photo is sideways, turn it first. For a quick scan of paper with cropping, the PDF Scanner tool may suit you better.",
   "tool.jpgToPdf.about3h": "Private by design",
@@ -56,7 +56,7 @@ export const aboutEn = {
   "tool.rotate.about2h": "How the turn is saved",
   "tool.rotate.about2p": "The new rotation is saved inside the PDF, so it stays correct when you open the file in a reader, on another phone or after you send it by email. The page itself is not redrawn, so the quality stays the same. You can turn a page by 90 degrees to the left, to the right, or twice for upside down pages.",
   "tool.rotate.about3h": "Good to know",
-  "tool.rotate.about3p": "Work is done in your browser and the file is not uploaded. If several pages are turned the same way, select them together to save time. If you only wanted to view the file turned, your reader may already have a rotate button, but that does not change the saved file. Use this tool when you want a permanent change.",
+  "tool.rotate.about3p": "Work is done in your browser and the file is not uploaded. If every page needs the same turn, use the buttons that turn all pages at once to save time. If you only wanted to view the file turned, your reader may already have a rotate button, but that does not change the saved file. Use this tool when you want a permanent change.",
 
   "tool.delete.about1h": "What Delete PDF Pages does",
   "tool.delete.about1p": "Delete PDF Pages removes the pages you do not want and gives you a new PDF with the rest. Typical jobs are removing a blank page from a scan, taking out a cover sheet, deleting a page with private details, or cutting an advert page out of a downloaded file.",
