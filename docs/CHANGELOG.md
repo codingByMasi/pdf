@@ -1,4 +1,7 @@
 # Changelog
+
+## Tool page text matches what the tools really do
+- Fixed 81 sentences in English and Hindi where a tool page, FAQ or guide promised something the tool does not do, or gave a wrong limit.
 ## Tools no longer stuck on Opening the tool
 - The offline copy no longer downloads the whole site (about 13 MB, 700 files) after every release. It keeps only the files a visitor actually uses.
 - A tool file that fails to load is tried again, then the page reloads once, instead of waiting forever.
