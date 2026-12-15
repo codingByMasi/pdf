@@ -15,6 +15,8 @@ export function ToolWorkspace({ tool, selection, job, reorderable, hasFiles = tr
   const { reset } = job;
 
   useEffect(() => reset(), [items, reset]);
+  // A changed setting makes the old result wrong, so clear it before anyone downloads it.
+  const clearOld = () => { if (job.result || job.errorKey) reset(); };
 
   const shownError = error?.key || selection.errorKey || job.errorKey;
   return (
@@ -31,7 +33,7 @@ export function ToolWorkspace({ tool, selection, job, reorderable, hasFiles = tr
         onMove={reorderable ? selection.moveItem : undefined}
         onMoveTo={reorderable ? selection.moveItemTo : undefined}
       />
-      {hasFiles ? children : null}
+      {hasFiles ? <div className="workspace-options" onChange={clearOld}>{children}</div> : null}
       {action && hasFiles ? (
         <Button disabled={job.busy || !action.enabled} onClick={action.onRun}>{t(action.labelKey)}</Button>
       ) : null}

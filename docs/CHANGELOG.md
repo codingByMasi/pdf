@@ -1,4 +1,8 @@
 # Changelog
+
+## 2026-12-15: Old result cleared when a setting changes
+
+- On every tool that uses the shared work area, changing a setting after a result is made now clears that result. Before, the old file stayed on screen with its Download button, so someone who switched from Photo to Signature on the exam photo tool could download the photo by mistake.
 ## Fuller and corrected text on short tool and group pages
 - 59 tool pages that had the least text get one or two new blocks each (worked examples, common mistakes, limits), in English and Hindi (src/shared/i18n/aboutDeepA–D). Every tool page now has more than 300 words in its ready-made copy.
 - 8 group pages with the least text (sound and video, compress, sign, PDF to image, protect, scan, ready documents, inspect) get a third block (hubAbout3En/Hi). The group page and its ready-made copy show it when it exists.

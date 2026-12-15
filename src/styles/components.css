@@ -39,6 +39,9 @@
 .icon-button:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .workspace { display: grid; gap: 1rem; }
+/* Wraps a tool's settings without changing the layout. */
+.workspace-options { display: contents; }
+
 .workspace-card {
   padding: 1rem;
   background: var(--surface);
