@@ -1,4 +1,8 @@
 # Changelog
+## Tools no longer stuck on Opening the tool
+- The offline copy no longer downloads the whole site (about 13 MB, 700 files) after every release. It keeps only the files a visitor actually uses.
+- A tool file that fails to load is tried again, then the page reloads once, instead of waiting forever.
+- The plain search engine copy of each page stays fully hidden while the page loads, so no unstyled links or headings show.
 ## Old result cleared when a setting changes
 - On every tool that uses the shared work area, changing a setting after a result is made now clears that result. Before, the old file stayed on screen with its Download button, so someone who switched from Photo to Signature on the exam photo tool could download the photo by mistake.
 ## Count which tools are used, never file contents

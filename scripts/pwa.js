@@ -1,4 +1,4 @@
-// After the build: writes the install manifest and the offline service worker (which keeps a copy of every site file).
+// After the build: writes the install manifest and the offline service worker (which keeps the files a visitor uses).
 import { readdirSync, statSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, relative } from 'node:path';
@@ -28,19 +28,23 @@ export function buildManifest(name) {
   };
 }
 
-// files: site paths like "/assets/app.js". version: any text that changes when the files change.
+// files: the few site paths kept at install (the page shell). version: any text that changes when the site changes.
+// Everything else is kept only after a visitor uses it, so a new release never makes returning visitors download the whole site again.
 export function buildServiceWorker(files, version) {
   return `// Offline copy of the site. Files are kept on this device only.
-const CACHE = 'site-${version}';
+const PAGES = 'pages-${version}';
+const ASSETS = 'assets-v1';
 const FILES = ${JSON.stringify(files)};
+const MAX_ASSETS = 400;
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(PAGES).then((cache) => cache.addAll(FILES)).catch(() => {}).then(() => self.skipWaiting()));
 });
 
+// Old page copies and the old full-site copy are removed. Kept tool files stay, so a tab opened before a release still works.
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim()),
+    caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== PAGES && key !== ASSETS).map((key) => caches.delete(key)))).then(() => self.clients.claim()),
   );
 });
 
@@ -49,18 +53,54 @@ function pageFor(path) {
   return /\\.[a-z0-9]+$/i.test(path) ? path : path.replace(/\\/$/, '') + '.html';
 }
 
+async function trim(cache) {
+  const keys = await cache.keys();
+  for (const key of keys.slice(0, Math.max(0, keys.length - MAX_ASSETS))) await cache.delete(key);
+}
+
+// Built files never change their name's content, so a kept copy is used first. A new one is kept after it loads.
+async function fromAssets(request) {
+  const cache = await caches.open(ASSETS);
+  const hit = await cache.match(request);
+  if (hit) return hit;
+  const response = await fetch(request);
+  if (response.ok) cache.put(request, response.clone()).then(() => trim(cache)).catch(() => {});
+  return response;
+}
+
+// Pages and other files: the network first, the kept copy only when offline.
+async function fromNetwork(request, fallback) {
+  const cache = await caches.open(PAGES);
+  try {
+    const response = await fetch(request);
+    if (response.ok) cache.put(request, response.clone()).catch(() => {});
+    return response;
+  } catch (error) {
+    const hit = (await cache.match(request)) || (fallback && (await cache.match(fallback))) || (await caches.match(request));
+    if (hit) return hit;
+    if (request.mode === 'navigate') {
+      const missing = await cache.match('/404.html');
+      if (missing) return missing;
+    }
+    throw error;
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/ocr/') || url.pathname.startsWith('/og/')) return;
   if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request).catch(() => caches.match(pageFor(url.pathname)).then((hit) => hit || caches.match('/404.html'))),
-    );
+    event.respondWith(fromNetwork(request, pageFor(url.pathname)));
     return;
   }
-  event.respondWith(caches.match(request).then((hit) => hit || fetch(request)));
+  if (url.pathname.startsWith('/assets/')) {
+    event.respondWith(fromAssets(request));
+    return;
+  }
+  event.respondWith(fromNetwork(request));
 });
 `;
 }
@@ -77,7 +117,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const files = listFiles(dist).map((f) => `/${relative(dist, f).split('\\').join('/')}`).filter((f) => !SKIP.has(f.slice(1)) && !isShare(f) && !isOcr(f)).sort();
   const hash = createHash('sha256');
   for (const f of files) hash.update(f).update(String(statSync(join(dist, f)).size));
+  // Only the page shell is kept at install: the home page and the not-found page.
+  const shell = ['/index.html', '/404.html', '/manifest.webmanifest'];
   writeFileSync(join(dist, 'manifest.webmanifest'), JSON.stringify(buildManifest(config.siteName), null, 2));
-  writeFileSync(join(dist, 'sw.js'), buildServiceWorker([...files, '/manifest.webmanifest'].filter((f, i, a) => a.indexOf(f) === i), hash.digest('hex').slice(0, 12)));
-  console.log(`Wrote the offline service worker with ${files.length} files and the install manifest`);
+  writeFileSync(join(dist, 'sw.js'), buildServiceWorker(shell, hash.digest('hex').slice(0, 12)));
+  console.log(`Wrote the offline service worker (keeps ${shell.length} shell files, the rest only when used) and the install manifest`);
 }
