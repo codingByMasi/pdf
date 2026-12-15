@@ -4,4 +4,7 @@ export const formGuides = [
   { slug: 'bank-exam-photo-signature-size', tool: 'examPhoto', updated: '2026-12-14' },
   { slug: 'neet-photo-signature-size', tool: 'examPhoto', updated: '2026-12-14' },
   { slug: 'ssc-photo-signature-size', tool: 'examPhoto', updated: '2026-12-14' },
+  { slug: 'upsc-photo-signature-size', tool: 'examPhoto', updated: '2026-12-15' },
+  { slug: 'jee-main-photo-signature-size', tool: 'examPhoto', updated: '2026-12-15' },
+  { slug: 'rrb-photo-signature-size', tool: 'examPhoto', updated: '2026-12-15' },
 ];
