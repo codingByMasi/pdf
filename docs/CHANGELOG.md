@@ -1,4 +1,6 @@
 # Changelog
+## Old result cleared when a setting changes
+- On every tool that uses the shared work area, changing a setting after a result is made now clears that result. Before, the old file stayed on screen with its Download button, so someone who switched from Photo to Signature on the exam photo tool could download the photo by mistake.
 ## Count which tools are used, never file contents
 - Google Analytics now gets two events: tool_open when a tool page is shown, and tool_result when a tool finishes a job (ok or error). Only the tool id, the language and the outcome are sent; never file names, file contents, sizes or typed text (src/shared/lib/toolEvents.js).
 - Events follow the same cookie choice as page visits. Privacy page updated in English and Hindi.
