@@ -1,4 +1,9 @@
 # Changelog
+## Guides for UPSC, JEE Main and RRB, and upload limits on named portals
+- Three photo and signature guides: UPSC, JEE Main and RRB, in English and Hindi (guideFormsList.js), with sizes from the official notices read in Dec 2026 (UPSC upload instructions and CSE 2026 notice, NTA JEE Main 2026 bulletin, RRB CEN 09/2025). Where a notice is unclear (UPSC's "350 to 500 pixels" does not say which side), the guide says so.
+- Five guides for named portals with limits from their own pages (guidePortalList.js lists each source and the day it was read): UPSC online application, National Scholarship Portal, myAadhaar document update, Income Tax e-Proceedings, and Passport Seva at Indian missions abroad. New group on the guides page: "Upload limits on Indian portals". Guide pages get a "Read next" list.
+- Fixed the JEE note in the exam photo tool: the bulletin gives KB ranges, not centimetre sizes.
+- Honest limits: DigiLocker, EPFO and Passport Seva in India were left out because their own pages give no limits. Hindi not checked by a native speaker.
 ## Fuller and corrected text on short tool and group pages
 - 59 tool pages that had the least text get one or two new blocks each (worked examples, common mistakes, limits), in English and Hindi (src/shared/i18n/aboutDeepA–D). Every tool page now has more than 300 words in its ready-made copy.
 - 8 group pages with the least text (sound and video, compress, sign, PDF to image, protect, scan, ready documents, inspect) get a third block (hubAbout3En/Hi). The group page and its ready-made copy show it when it exists.

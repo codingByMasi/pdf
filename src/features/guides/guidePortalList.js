@@ -11,7 +11,7 @@ const CHECKED = '2026-12-15';
 const GOV = 'upload-documents-to-government-portal';
 
 export const portalGuides = [
-  { slug: 'upsc-online-application-file-sizes', tool: 'examPhoto', related: [GOV, 'compress-pdf-to-300kb'] },
+  { slug: 'upsc-online-application-file-sizes', tool: 'examPhoto', related: ['upsc-photo-signature-size', GOV, 'compress-pdf-to-300kb'] },
   { slug: 'nsp-scholarship-documents-under-200kb', tool: 'compressTarget', related: [GOV, 'compress-image-to-200kb'] },
   { slug: 'myaadhaar-document-upload-under-2mb', tool: 'imageTarget', related: [GOV, 'convert-photos-to-pdf-on-phone'] },
   { slug: 'income-tax-e-proceedings-attachments-under-5mb', tool: 'compressTarget', related: [GOV, 'split-pdf-into-pages'] },
