@@ -1,4 +1,8 @@
 # Changelog
+## Count which tools are used, never file contents
+- Google Analytics now gets two events: tool_open when a tool page is shown, and tool_result when a tool finishes a job (ok or error). Only the tool id, the language and the outcome are sent; never file names, file contents, sizes or typed text (src/shared/lib/toolEvents.js).
+- Events follow the same cookie choice as page visits. Privacy page updated in English and Hindi.
+- Not covered yet: calculators and live text tools (no finish step), and the Save buttons of text, QR and barcode tools.
 ## Fuller and corrected text on short tool and group pages
 - 59 tool pages that had the least text get one or two new blocks each (worked examples, common mistakes, limits), in English and Hindi (src/shared/i18n/aboutDeepA–D). Every tool page now has more than 300 words in its ready-made copy.
 - 8 group pages with the least text (sound and video, compress, sign, PDF to image, protect, scan, ready documents, inspect) get a third block (hubAbout3En/Hi). The group page and its ready-made copy show it when it exists.
