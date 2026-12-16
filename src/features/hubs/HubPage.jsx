@@ -1,4 +1,4 @@
-// A tool group page: short intro, every tool of the group, and the guides about them.
+// A tool group page: short intro, every tool of the group, the guides about them, and up to four about blocks.
 import { useI18n } from '../../shared/i18n/useI18n.js';
 import { usePageMeta } from '../../shared/lib/usePageMeta.js';
 import { Link } from '../../shared/ui/Link.jsx';
@@ -41,7 +41,7 @@ export function HubPage({ hub }) {
         </>
       ) : null}
       <section className="about-section">
-        {[1, 2, 3].filter((n) => n < 3 || t(`hub.${hub.category}.about3h`) !== `hub.${hub.category}.about3h`).map((n) => (
+        {[1, 2, 3, 4].filter((n) => n < 3 || t(`hub.${hub.category}.about${n}h`) !== `hub.${hub.category}.about${n}h`).map((n) => (
           <div key={n} className="about-block">
             <h2>{t(`hub.${hub.category}.about${n}h`)}</h2>
             <p>{t(`hub.${hub.category}.about${n}p`)}</p>

@@ -6,6 +6,7 @@ import { calcText2Hi } from './calcText2Hi.js';
 import { colourTextHi } from './colourTextHi.js';
 import { hubAboutHi } from './hubAboutHi.js';
 import { hubAbout3Hi } from './hubAbout3Hi.js';
+import { hubAbout4Hi } from './hubAbout4Hi.js';
 import { aboutHi } from './aboutHi.js';
 import { aboutHi2 } from './aboutHi2.js';
 import { aboutHi3 } from './aboutHi3.js';
@@ -3121,6 +3122,7 @@ export const hi = {
   ...aboutMore10Hi,
   ...hubAboutHi,
   ...hubAbout3Hi,
+  ...hubAbout4Hi,
   ...formatPagesHi,
   ...ocrTextHi,
   ...calcTextHi,

@@ -6,6 +6,7 @@ import { calcText2En } from './calcText2En.js';
 import { colourTextEn } from './colourTextEn.js';
 import { hubAboutEn } from './hubAboutEn.js';
 import { hubAbout3En } from './hubAbout3En.js';
+import { hubAbout4En } from './hubAbout4En.js';
 import { aboutEn } from './aboutEn.js';
 import { aboutEn2 } from './aboutEn2.js';
 import { aboutEn3 } from './aboutEn3.js';
@@ -3121,6 +3122,7 @@ export const en = {
   ...aboutMore10En,
   ...hubAboutEn,
   ...hubAbout3En,
+  ...hubAbout4En,
   ...formatPagesEn,
   ...ocrTextEn,
   ...calcTextEn,
