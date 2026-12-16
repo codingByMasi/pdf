@@ -20,6 +20,7 @@ import { aboutMore9Hi } from './aboutMore9Hi.js';
 import { aboutMore10Hi } from './aboutMore10Hi.js';
 import { examTextHi } from './examTextHi.js';
 import { rentTextHi } from './rentTextHi.js';
+import { biodataTextHi } from './biodataTextHi.js';
 import { aboutDeepAHi } from './aboutDeepAHi.js';
 import { aboutDeepBHi } from './aboutDeepBHi.js';
 import { aboutDeepCHi } from './aboutDeepCHi.js';
@@ -3124,6 +3125,7 @@ export const hi = {
   ...colourTextHi,
   ...examTextHi,
   ...rentTextHi,
+  ...biodataTextHi,
   ...aboutDeepAHi,
   ...aboutDeepBHi,
   ...aboutDeepCHi,

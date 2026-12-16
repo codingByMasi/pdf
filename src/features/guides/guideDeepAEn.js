@@ -1,6 +1,10 @@
 // Deeper English sections for some guides (worked examples, mistakes, limits).
 export const guideDeepAEn = {
   'compress-pdf-to-200kb': [
+    { h: 'Photos to a PDF under 50 or 100 KB', links: ['jpgToPdf', 'compressTarget'], p: [
+      'Many forms want a certificate, an ID card or a mark sheet as a PDF under 50 or 100 KB, and often all you have is a photo of it on your phone. Do it in two steps. First open JPG to PDF, add the photo (or two photos, for the front and back of a card), choose A4 and make the PDF. A phone photo keeps far more detail than a form needs, so this first PDF is often well over the limit. That is fine; the next step fixes it.',
+      'Then open Compress PDF to Size, add the new PDF, keep the unit on KB and type 100, or 50 if the form is strict. One clear page usually gets there while staying easy to read. At 50 KB small print can turn soft, so zoom in on the result before you upload it. If the photo shows a lot of table or floor around the paper, crop it with the PDF Scanner first, because less picture means a smaller file. Both tools run in your browser, so the photo is never uploaded.',
+    ] },
     { h: 'A worked example: a 3-page scan to 200 KB', p: [
       'Say you have a 3-page scan of about 2.4 MB and a form that wants 200 KB. You add the file, leave the unit on KB and type 200. The tool first shrinks only the photos inside the PDF, so the longest side of each one is at most 2000 pixels, and checks the size. If that is not enough, it tries again at 1400 pixels and a lower quality. In this made-up case, the second try might land near 400 KB, which is still too big.',
       'So the tool moves on to its last three steps, which redraw each whole page as a picture, each step a little less sharp than the one before. It stops at the first result under 200 KB, so you get the sharpest file that fits, not the smallest one possible. If even the last step stays above 200 KB, you still get the smallest file it made, and a message tells you its size so you know how far off you are.',

@@ -116,6 +116,7 @@ export const toolScreens = {
   numberWords: lazyRetry(() => import('./numberWords/NumberWordsTool.jsx')),
   invoiceMaker: lazyRetry(() => import('./invoiceMaker/InvoiceMakerTool.jsx')),
   rentReceipt: lazyRetry(() => import('./rentReceipt/RentReceiptTool.jsx')),
+  biodataMaker: lazyRetry(() => import('./biodataMaker/BiodataMakerTool.jsx')),
   resumeMaker: lazyRetry(() => import('./resumeMaker/ResumeMakerTool.jsx')),
   letterMaker: lazyRetry(() => import('./letterMaker/LetterMakerTool.jsx')),
   visitingCard: lazyRetry(() => import('./visitingCard/VisitingCardTool.jsx')),

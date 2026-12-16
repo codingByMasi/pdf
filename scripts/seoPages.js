@@ -41,7 +41,8 @@ export function describeRoute(route, text, config, lang = 'en') {
     const steps = [1, 2, 3].map((n) => t(`${p}step${n}`));
     const aboutNs = text[`${p}about1h`] ? aboutNumbers((n) => Boolean(text[`${p}about${n}h`])) : [];
     // A question that is already an about heading is left out here and in the structured data, as on the page itself.
-    const faq = keepFaq([1, 2].map((n) => ({ q: t(`${p}faq${n}q`), a: t(`${p}faq${n}a`) })), aboutNs.map((n) => t(`${p}about${n}h`)));
+    const faqNs = [1, 2, 3, 4, 5].filter((n) => n <= 2 || text[`${p}faq${n}q`]);
+    const faq = keepFaq(faqNs.map((n) => ({ q: t(`${p}faq${n}q`), a: t(`${p}faq${n}a`) })), aboutNs.map((n) => t(`${p}about${n}h`)));
     const toolGuides = guides.filter((g) => g.tool === route.id);
     const about = aboutNs.map((n) => `<h3>${h(t(`${p}about${n}h`))}</h3><p>${h(t(`${p}about${n}p`))}</p>`).join('');
     const same = tools.filter((x) => x.category === tool.category && x.id !== tool.id).slice(0, 4);
@@ -78,7 +79,7 @@ export function describeRoute(route, text, config, lang = 'en') {
     const body =
       `<nav aria-label="breadcrumb">${link('/', t('nav.homeShort'))} › ${link(guidesPath, t('guides.title'))}</nav>` +
       `<h1>${h(g.title)}</h1><p>${h(g.intro)}</p><h2>${h(t('guides.stepsHeading'))}</h2><ol>${g.steps.map((s) => `<li>${h(s)}</li>`).join('')}</ol>` +
-      `<p>${link(tool.path, t('guides.openTool', { tool: t(`tool.${tool.id}.name`) }))}</p><h2>${h(t('guides.tipsHeading'))}</h2>${list(g.tips.map((s) => `<li>${h(s)}</li>`))}${more ? `<h2>${h(more.h)}</h2>${more.p.map((x) => `<p>${h(x)}</p>`).join('')}` : ''}${[...(more?.extra ?? []), ...((guideDeep[lang] ?? guideDeepEn)[route.id] ?? [])].map((e) => `<h2>${h(e.h)}</h2>${e.p.map((x) => `<p>${h(x)}</p>`).join('')}`).join('')}` +
+      `<p>${link(tool.path, t('guides.openTool', { tool: t(`tool.${tool.id}.name`) }))}</p><h2>${h(t('guides.tipsHeading'))}</h2>${list(g.tips.map((s) => `<li>${h(s)}</li>`))}${more ? `<h2>${h(more.h)}</h2>${more.p.map((x) => `<p>${h(x)}</p>`).join('')}` : ''}${[...(more?.extra ?? []), ...((guideDeep[lang] ?? guideDeepEn)[route.id] ?? [])].map((e) => `<h2>${h(e.h)}</h2>${e.p.map((x) => `<p>${h(x)}</p>`).join('')}${(e.links ?? []).map((id) => tools.find((x) => x.id === id)).filter(Boolean).map((x) => `<p>${link(x.path, t('guides.openTool', { tool: t(`tool.${x.id}.name`) }))}</p>`).join('')}`).join('')}` +
       (sourcesFor(route.id).length ? `<h2>${h(t('guides.sourcesHeading'))}</h2>${list(sourcesFor(route.id).map((x) => `<li><a href="${h(x.url)}" rel="noopener">${h(x.name)}</a></li>`))}` : '') +
       (related.length ? `<h2>${h(t('guides.relatedHeading'))}</h2>${list(related.map((x) => `<li>${link(x.path, guideTexts[lang][x.slug].title)}</li>`))}` : '') +
       (same.length ? `<h2>${h(t('guides.sameToolHeading'))}</h2>${list(same.map((x) => `<li>${link(x.path, guideTexts[lang][x.slug].title)}</li>`))}` : '');
