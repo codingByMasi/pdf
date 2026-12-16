@@ -8,7 +8,7 @@ export function InfoPage({ page }) {
   const { t } = useI18n();
   const vars = { site: config.siteName, email: config.contactEmail };
   const isContact = page.id === 'contact';
-  usePageMeta({ title: t(`${page.id}.seoTitle`), description: t(`${page.id}.seoDesc`, vars), path: page.path });
+  usePageMeta({ title: t(`${page.id}.seoTitle`), description: t(`${page.id}.seoDesc`, vars), path: page.path, noindex: Boolean(page.noindex) });
   return (
     <article className="info-page">
       <header className="info-hero">

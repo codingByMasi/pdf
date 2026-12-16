@@ -1,7 +1,7 @@
 // After a live deploy build: tells Bing and other IndexNow search engines about every page, so new and changed pages are crawled sooner.
 import { pathToFileURL } from 'node:url';
 import { config } from '../src/config.js';
-import { allRoutes } from './routes.js';
+import { indexedRoutes } from './routes.js';
 import { languages, urlFor } from './seoShared.js';
 
 export function indexNowBody(routes, siteUrl, key) {
@@ -21,7 +21,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (!shouldSend(process.env, config.indexNowKey)) {
     console.log('IndexNow: skipped (not the live build)');
   } else {
-    const body = indexNowBody(allRoutes(), config.siteUrl, config.indexNowKey);
+    const body = indexNowBody(indexedRoutes(), config.siteUrl, config.indexNowKey);
     try {
       const res = await fetch('https://api.indexnow.org/indexnow', {
         method: 'POST',

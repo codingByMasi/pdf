@@ -1,5 +1,11 @@
 # Changelog
 
+## Fuller text on the most searched pages, thin group pages and Contact; Licences hidden from search
+- 25 tool pages that get the most search visits (from Search Console's crawled but not indexed list and the top impressions) get two new sections, a worked example and common mistakes, plus two more questions, in English and Hindi (topDepthA/B/C). Every figure was checked against the tool's own code, for example the number to words output and the age calculator dates. Tool pages can now show up to seven about sections.
+- Eight group pages with the least text get one more block: a fourth for audio and video, compress, PDF to image, sign, protect and scan, and a third for calculators and convert to PDF (hubAbout4En/Hi).
+- Contact page: when to expect a reply and what we cannot help with, in English and Hindi. It does not name anyone.
+- The Licences page now has noindex, no canonical, and is left out of the sitemap and IndexNow, since it is a list of code licences and not useful in search. Sitemap checked after the build: 446 addresses, each an indexable page whose canonical is its own address, no www addresses and no redirects.
+- PAGES_DATE moved to 2026-12-16 so the sitemap shows the new words.
 ## New tool: Marriage Biodata Maker, and a sharper 200 KB guide
 - New page /marriage-biodata-maker (English and Hindi) in Ready documents: personal, family and contact details, all optional except the name, with an optional photo (JPG, PNG, WebP or HEIC, turned upright and made small in the browser) and an optional heading. One A4 page with a double border; empty boxes are left out, and the text gets smaller step by step so long answers still fit on one page. Labels in English or Hindi. Religion, community, gotra and manglik are optional like everything else.
 - Tool pages can now show up to five questions (only this tool has more than two so far), on the page and in the search engine copy.
