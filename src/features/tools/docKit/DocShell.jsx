@@ -24,7 +24,7 @@ export function DocShell({ toolId, make, canRun = true, formKey = '', children }
   const shownError = madeFor === formKey ? job.errorKey : '';
   return (
     <section className="workspace workspace-card" aria-labelledby="workspace-heading">
-      <h2 id="workspace-heading" className="visually-hidden">{t('tool.workspace')}</h2>
+      <h2 id="workspace-heading" className="visually-hidden">{t('tool.workspaceInput')}</h2>
       {children}
       {shownError ? <StatusMessage title={t('error.heading')}>{t(shownError)}</StatusMessage> : null}
       <Button disabled={job.busy || !canRun} onClick={run}>{t(`run.${toolId}`)}</Button>

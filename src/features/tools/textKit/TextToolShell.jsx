@@ -5,7 +5,7 @@ export function TextToolShell({ children }) {
   const { t } = useI18n();
   return (
     <section className="workspace workspace-card" aria-labelledby="workspace-heading">
-      <h2 id="workspace-heading" className="visually-hidden">{t('tool.workspace')}</h2>
+      <h2 id="workspace-heading" className="visually-hidden">{t('tool.workspaceInput')}</h2>
       {children}
     </section>
   );
