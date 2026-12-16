@@ -1,5 +1,9 @@
 # Changelog
 
+## New tool: Marriage Biodata Maker, and a sharper 200 KB guide
+- New page /marriage-biodata-maker (English and Hindi) in Ready documents: personal, family and contact details, all optional except the name, with an optional photo (JPG, PNG, WebP or HEIC, turned upright and made small in the browser) and an optional heading. One A4 page with a double border; empty boxes are left out, and the text gets smaller step by step so long answers still fit on one page. Labels in English or Hindi. Religion, community, gotra and manglik are optional like everything else.
+- Tool pages can now show up to five questions (only this tool has more than two so far), on the page and in the search engine copy.
+- The "compress PDF to 200 KB" guide has a new title and description that match what people search for, a new section on turning a photo into a PDF under 50 or 100 KB (JPG to PDF, then Compress PDF to Size, with links to both) and a newer date in the sitemap.
 ## Official sources on exam and portal guides
 - The 11 exam photo and portal upload guides now end with links to the official pages their sizes come from, in English and Hindi.
 ## Tool page text matches what the tools really do

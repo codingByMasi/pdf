@@ -1,4 +1,4 @@
-// Questions and answers for a tool, as open-and-close rows with a plus or minus. A question that is already an about heading is not repeated.
+// Questions and answers for a tool (two, or up to five when the text has them), as open-and-close rows. A question that is already an about heading is not repeated.
 import { useI18n } from '../../shared/i18n/useI18n.js';
 import { aboutNumbers, keepFaq } from './keepFaq.js';
 
@@ -6,7 +6,8 @@ export function FaqList({ toolId }) {
   const { t } = useI18n();
   const key = (part) => `tool.${toolId}.${part}`;
   const headings = aboutNumbers((n) => t(key(`about${n}h`)) !== key(`about${n}h`)).map((n) => t(key(`about${n}h`)));
-  const faq = keepFaq([1, 2].map((n) => ({ n, q: t(key(`faq${n}q`)), a: t(key(`faq${n}a`)) })), headings);
+  const numbers = [1, 2, 3, 4, 5].filter((n) => n <= 2 || t(key(`faq${n}q`)) !== key(`faq${n}q`));
+  const faq = keepFaq(numbers.map((n) => ({ n, q: t(key(`faq${n}q`)), a: t(key(`faq${n}a`)) })), headings);
   if (!faq.length) return null;
   return (
     <section className="faq-section" aria-labelledby="faq-heading">

@@ -112,6 +112,7 @@ Every item must work fully in the browser, with no server and no upload.
 - [x] Timetable / calendar maker
 - [x] Hindi typing (English letters to Devanagari)
 - [x] Rent receipt generator (monthly receipts for HRA, rent change, landlord PAN, revenue stamp box for cash above ₹5,000)
+- [x] Marriage biodata maker (personal, family and contact details, optional photo, English or Hindi labels, one A4 page)
 
 ## J. Audio and video (small files only, limits stated)
 - [x] Audio trimmer and converter (small files)
@@ -195,4 +196,6 @@ Not built unless the owner asks.
 - [ ] Load guide words per language, like the tool words, so the main file gets smaller again
 - [ ] Exam photo presets in Image to Exact Size (pick "Bank exam photo" and get 200 x 230, under 50 KB in one step)
 - [x] Rent receipt generator, item 1 of the Dec 15 reach list (rent receipts, marriage biodata, income tax old vs new, more exam photo pages, Aadhaar PDF password)
+- [x] Marriage biodata maker, item 2 of the Dec 15 reach list
+- [x] 200 KB guide: new title and description for the searches it already shows up for, and a section on photos to a PDF under 50 or 100 KB
 - [ ] Next languages: Portuguese (Brazil), then Bengali or Marathi, then Spanish and Indonesian

@@ -1,8 +1,9 @@
-// Checks the deeper guide sections: real guides only, same sections in both languages, real length, no links.
+// Checks the deeper guide sections: real guides only, same sections in both languages, real length, no web addresses, tool links that exist.
 import { describe, it, expect } from 'vitest';
 import { guides } from './guideList.js';
 import { guideDeep as deepEn } from './guideDeepEn.js';
 import { guideDeep as deepHi } from './guideDeepHi.js';
+import { tools } from '../../shared/lib/toolCatalog.js';
 
 describe('deeper guide sections', () => {
   it('belong to real guides and exist in both languages', () => {
@@ -20,6 +21,14 @@ describe('deeper guide sections', () => {
           expect(para, slug).not.toMatch(/https?:|www\./);
         }
       }
+    }
+  });
+  it('links only to real tools, the same ones in both languages', () => {
+    for (const slug of Object.keys(deepEn)) {
+      deepEn[slug].forEach((sec, i) => {
+        expect(deepHi[slug][i].links ?? [], slug).toEqual(sec.links ?? []);
+        for (const id of sec.links ?? []) expect(tools.some((x) => x.id === id), id).toBe(true);
+      });
     }
   });
   it('gives each deepened guide a newer date', () => {

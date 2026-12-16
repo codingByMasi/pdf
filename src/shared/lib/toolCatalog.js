@@ -117,6 +117,7 @@ export const tools = [
   { id: 'numberWords', path: '/number-to-words-rupees', category: 'calc', icon: 'rupee', kind: 'none', multiple: false },
   { id: 'invoiceMaker', path: '/invoice-generator', category: 'docs', icon: 'doc', kind: 'none', multiple: false },
   { id: 'rentReceipt', path: '/rent-receipt-generator', category: 'docs', icon: 'rupee', kind: 'none', multiple: false },
+  { id: 'biodataMaker', path: '/marriage-biodata-maker', category: 'docs', icon: 'person', kind: 'none', multiple: false },
   { id: 'resumeMaker', path: '/resume-maker', category: 'docs', icon: 'person', kind: 'none', multiple: false },
   { id: 'letterMaker', path: '/letter-maker', category: 'docs', icon: 'file', kind: 'none', multiple: false },
   { id: 'visitingCard', path: '/visiting-card-maker', category: 'docs', icon: 'frame', kind: 'none', multiple: false },

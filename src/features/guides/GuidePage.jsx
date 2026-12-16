@@ -54,6 +54,9 @@ export function GuidePage({ guide }) {
           <section key={sec.h}>
             <h2>{sec.h}</h2>
             {sec.p.map((para, i) => <p key={i}>{para}</p>)}
+            {(sec.links ?? []).map(findToolById).filter(Boolean).map((x) => (
+              <p key={x.id}><Link to={x.path}>{t('guides.openTool', { tool: t(`tool.${x.id}.name`) })}</Link></p>
+            ))}
           </section>
         ))}
         {sources.length ? (

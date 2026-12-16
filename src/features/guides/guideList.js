@@ -4,6 +4,8 @@ import { formGuides } from './guideFormsList.js';
 import { portalGuides } from './guidePortalList.js';
 // Guides that got deeper sections (guideDeepEn.js / guideDeepHi.js), and the day their words changed.
 const DEEPENED_DATE = '2026-12-15';
+// Guides changed again after that, with their own newer date.
+const UPDATED = { 'compress-pdf-to-200kb': '2026-12-16' };
 const DEEPENED = new Set(['compress-pdf-to-200kb', 'compress-pdf-to-100kb', 'compress-pdf-to-500kb', 'reduce-pdf-size-for-email', 'compress-image-to-50kb', 'compress-image-to-100kb', 'compress-image-to-200kb', 'resize-photo-for-online-forms', 'passport-photo-sheet-at-home', 'remove-location-from-photos', 'pdf-to-jpg-high-quality', 'convert-photos-to-pdf-on-phone', 'split-pdf-into-pages', 'extract-pages-from-pdf', 'delete-pages-from-pdf', 'rotate-pdf-pages', 'add-page-numbers-to-pdf', 'add-watermark-to-pdf', 'sign-pdf-without-printing', 'fill-pdf-form-online', 'scan-documents-to-pdf-with-phone', 'make-an-invoice-pdf-free', 'type-hindi-with-english-letters', 'calculate-loan-emi']);
 export const guides = [
   { slug: 'merge-pdf-on-iphone', tool: 'merge' },
@@ -41,7 +43,7 @@ export const guides = [
   ...sizeGuides,
   ...formGuides,
   ...portalGuides,
-].map((g) => ({ ...g, ...(DEEPENED.has(g.slug) ? { updated: DEEPENED_DATE } : {}), path: `/guides/${g.slug}` }));
+].map((g) => ({ ...g, ...(DEEPENED.has(g.slug) ? { updated: DEEPENED_DATE } : {}), ...(UPDATED[g.slug] ? { updated: UPDATED[g.slug] } : {}), path: `/guides/${g.slug}` }));
 
 export const guidesPath = '/guides';
 export const findGuideByPath = (path) => guides.find((g) => g.path === path);
