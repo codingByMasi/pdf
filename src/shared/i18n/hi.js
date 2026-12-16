@@ -37,6 +37,7 @@ export const hi = {
   "tool.howTo": "कैसे इस्तेमाल करें",
   "tool.faq": "सवाल और जवाब",
   "tool.workspace": "आपकी फ़ाइलें",
+  "tool.workspaceInput": "आपकी जानकारी",
   "tool.backHome": "सभी टूल पर वापस जाएँ",
   "drop.title": "अपनी फ़ाइलें यहाँ छोड़ें",
   "drop.choose": "फ़ाइलें चुनें",

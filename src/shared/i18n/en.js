@@ -37,6 +37,7 @@ export const en = {
   "tool.howTo": "How to use",
   "tool.faq": "Questions and answers",
   "tool.workspace": "Your files",
+  "tool.workspaceInput": "Your details",
   "tool.backHome": "Back to all tools",
   "drop.title": "Drop your files here",
   "drop.choose": "Choose files",
