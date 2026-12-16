@@ -1,9 +1,9 @@
-// After the build: writes sitemap.xml (every page in both languages, with language links) and robots.txt. Guides carry their own date; other pages use PAGES_DATE from routes.js (the build date is only a fallback).
+// After the build: writes sitemap.xml (every page that may be indexed, in both languages, with language links) and robots.txt. Guides carry their own date; other pages use PAGES_DATE from routes.js (the build date is only a fallback).
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { config } from '../src/config.js';
-import { allRoutes } from './routes.js';
+import { indexedRoutes } from './routes.js';
 import { languages, urlFor } from './seoShared.js';
 
 export function buildSitemap(routes, siteUrl, date) {
@@ -26,7 +26,7 @@ export function buildRobots(siteUrl) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
   const today = new Date().toISOString().slice(0, 10);
-  writeFileSync(join(dist, 'sitemap.xml'), buildSitemap(allRoutes(), config.siteUrl, today));
+  writeFileSync(join(dist, 'sitemap.xml'), buildSitemap(indexedRoutes(), config.siteUrl, today));
   writeFileSync(join(dist, 'robots.txt'), buildRobots(config.siteUrl));
-  console.log(`Wrote sitemap.xml with ${allRoutes().length * languages.length} addresses and robots.txt`);
+  console.log(`Wrote sitemap.xml with ${indexedRoutes().length * languages.length} addresses and robots.txt`);
 }

@@ -44,7 +44,11 @@ export function usePageMeta({ title, description, path, image = 'default', noind
     setTag('meta[name="twitter:title"]', meta('name', 'twitter:title'), 'content', full);
     setTag('meta[name="twitter:description"]', meta('name', 'twitter:description'), 'content', desc);
     setTag('meta[name="robots"]', meta('name', 'robots'), 'content', noindex ? 'noindex' : 'index, follow, max-image-preview:large');
-    if (path === undefined) return;
+    // A hidden page gets no canonical or language links, as in the built HTML.
+    if (path === undefined || noindex) {
+      document.head.querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang]').forEach((node) => node.remove());
+      return;
+    }
     const picture = `${config.siteUrl}/og/${lang}/${image}.jpg`;
     setTag('meta[property="og:image"]', meta('property', 'og:image'), 'content', picture);
     setTag('meta[name="twitter:image"]', meta('name', 'twitter:image'), 'content', picture);

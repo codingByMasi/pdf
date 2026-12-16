@@ -96,6 +96,15 @@ describe('applyToTemplate', () => {
   });
 });
 
+describe('licences page', () => {
+  it.each([['en', en], ['hi', hi]])('is hidden from search engines and has no canonical (%s)', (lang, text) => {
+    const route = allRoutes().find((r) => r.path === '/licences');
+    const html = applyToTemplate(template, describeRoute(route, text, config, lang), route, config, lang);
+    expect(html).toContain('content="noindex"');
+    expect(html).not.toContain('rel="canonical"');
+  });
+});
+
 describe('contact page', () => {
   it.each(['en', 'hi'])('shows the email address in plain HTML (%s)', (lang) => {
     const { info } = infos(lang).find((x) => x.route.id === 'contact');
