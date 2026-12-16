@@ -25,6 +25,9 @@ import { aboutDeepAEn } from './aboutDeepAEn.js';
 import { aboutDeepBEn } from './aboutDeepBEn.js';
 import { aboutDeepCEn } from './aboutDeepCEn.js';
 import { aboutDeepDEn } from './aboutDeepDEn.js';
+import { topDepthAEn } from './topDepthAEn.js';
+import { topDepthBEn } from './topDepthBEn.js';
+import { topDepthCEn } from './topDepthCEn.js';
 export const en = {
   "nav.skip": "Skip to main content",
   "nav.home": "Go to the home page",
@@ -3130,4 +3133,7 @@ export const en = {
   ...aboutDeepBEn,
   ...aboutDeepCEn,
   ...aboutDeepDEn,
+  ...topDepthAEn,
+  ...topDepthBEn,
+  ...topDepthCEn,
 };

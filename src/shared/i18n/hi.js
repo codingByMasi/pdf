@@ -25,6 +25,9 @@ import { aboutDeepAHi } from './aboutDeepAHi.js';
 import { aboutDeepBHi } from './aboutDeepBHi.js';
 import { aboutDeepCHi } from './aboutDeepCHi.js';
 import { aboutDeepDHi } from './aboutDeepDHi.js';
+import { topDepthAHi } from './topDepthAHi.js';
+import { topDepthBHi } from './topDepthBHi.js';
+import { topDepthCHi } from './topDepthCHi.js';
 export const hi = {
   "nav.skip": "मुख्य भाग पर जाएँ",
   "nav.home": "होम पेज पर जाएँ",
@@ -3130,4 +3133,7 @@ export const hi = {
   ...aboutDeepBHi,
   ...aboutDeepCHi,
   ...aboutDeepDHi,
+  ...topDepthAHi,
+  ...topDepthBHi,
+  ...topDepthCHi,
 };

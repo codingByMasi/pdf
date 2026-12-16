@@ -7,5 +7,5 @@ export function keepFaq(faq, headings) {
   return faq.filter((item) => !seen.has(plain(item.q)));
 }
 
-// The about-section numbers a tool has (1 to 5). has(n) says whether heading n exists.
-export const aboutNumbers = (has) => [1, 2, 3, 4, 5].filter(has);
+// The about-section numbers a tool has (1 to 7). has(n) says whether heading n exists.
+export const aboutNumbers = (has) => [1, 2, 3, 4, 5, 6, 7].filter(has);
