@@ -1,4 +1,9 @@
 # Changelog
+## New tool: Income Tax Calculator, old vs new regime (2026-27)
+- New page /income-tax-calculator (English and Hindi) in Calculators: yearly income, salary tick (standard deduction ₹75,000 new, ₹50,000 old), age group for the old regime slabs, and old regime deductions (80C capped at ₹1,50,000, health insurance, HRA exemption, home loan interest capped at ₹2,00,000, own NPS capped at ₹50,000, others). Shows tax in both regimes, which saves more and by how much, monthly pay after tax for a salary, a step-by-step table and the tax in each slab. Links to the Rent Receipt Generator beside the HRA box.
+- Rebate up to ₹60,000 for taxable income up to ₹12 lakh with marginal relief above it (new regime) and up to ₹12,500 up to ₹5 lakh (old regime); surcharge 10/15/25% (and 37% old regime above ₹5 crore) with marginal relief; 4% cess. Every figure is in one file, taxRules.js, with the official text it comes from (Income-tax Act, 2025 sections 19, 22, 123, 124, 156, 202; Finance Act, 2026; incometaxindia.gov.in tax rates), checked 17 Dec 2026.
+- Income and deduction boxes are not saved on the device; only the salary tick and the age choice are.
+- Sitemap: the new page, the home page and the Calculators group page carry 2026-12-17; other pages keep 2026-12-16.
 
 ## Fuller text on the most searched pages, thin group pages and Contact; Licences hidden from search
 - 25 tool pages that get the most search visits (from Search Console's crawled but not indexed list and the top impressions) get two new sections, a worked example and common mistakes, plus two more questions, in English and Hindi (topDepthA/B/C). Every figure was checked against the tool's own code, for example the number to words output and the age calculator dates. Tool pages can now show up to seven about sections.

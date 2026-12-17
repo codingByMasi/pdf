@@ -26,6 +26,7 @@ export const notices = {
   sipCalc: 'calc',
   compoundCalc: 'calc',
   gstCalc: 'calc',
+  incomeTaxCalc: 'taxEstimate',
   fdCalc: 'calc',
   simpleInterestCalc: 'calc',
   numberWords: 'words',

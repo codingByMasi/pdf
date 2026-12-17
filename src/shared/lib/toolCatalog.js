@@ -111,6 +111,7 @@ export const tools = [
   { id: 'compoundCalc', path: '/compound-interest-calculator', category: 'calc', icon: 'calculator', kind: 'none', multiple: false },
   { id: 'simpleInterestCalc', path: '/simple-interest-calculator', category: 'calc', icon: 'calculator', kind: 'none', multiple: false },
   { id: 'gstCalc', path: '/gst-calculator', category: 'calc', icon: 'percent', kind: 'none', multiple: false },
+  { id: 'incomeTaxCalc', path: '/income-tax-calculator', category: 'calc', icon: 'calculator', kind: 'none', multiple: false },
   { id: 'fdCalc', path: '/fd-rd-calculator', category: 'calc', icon: 'calculator', kind: 'none', multiple: false },
   { id: 'percentCalc', path: '/percentage-calculator', category: 'calc', icon: 'percent', kind: 'none', multiple: false },
   { id: 'unitConvert', path: '/unit-converter', category: 'calc', icon: 'swap', kind: 'none', multiple: false },
