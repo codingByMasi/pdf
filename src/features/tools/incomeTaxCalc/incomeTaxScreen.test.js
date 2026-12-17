@@ -40,6 +40,7 @@ describe('IncomeTaxCalcTool', () => {
     expect(host.textContent).toContain('Tax year 2026-27');
     expect(host.textContent).toContain('The new regime saves you ₹1,63,800 a year.');
     expect(host.querySelector('a[href="/rent-receipt-generator"]')).not.toBeNull();
+    expect(host.textContent).not.toContain('₹-0');
   });
 
   it('deductions can make the old regime cheaper, and caps are named', async () => {

@@ -1,6 +1,6 @@
 // The two tables under the income tax answer: each regime step by step, and the tax in each slab.
 import { useI18n } from '../../../shared/i18n/useI18n.js';
-import { money } from './taxMoney.js';
+import { money, signed } from './taxMoney.js';
 
 const pct = (rate) => `${Math.round(rate * 100)}%`;
 
@@ -16,14 +16,13 @@ export function TaxSteps({ r }) {
     ['itax.row.cess', r.newR.cess, r.oldR.cess],
     ['itax.row.total', r.newR.total, r.oldR.total],
   ];
-  const show = (n) => (n < 0 ? `− ${money(-n)}` : money(n));
   return (
     <div className="data-table" tabIndex={0} role="region" aria-label={t('itax.stepsTable')}>
       <table>
         <thead><tr><th>{t('itax.step')}</th><th>{t('itax.newRegime')}</th><th>{t('itax.oldRegime')}</th></tr></thead>
         <tbody>
           {lines.map(([key, a, b]) => (
-            <tr key={key}><td>{t(key)}</td><td>{show(a)}</td><td>{show(b)}</td></tr>
+            <tr key={key}><td>{t(key)}</td><td>{signed(a)}</td><td>{signed(b)}</td></tr>
           ))}
         </tbody>
       </table>
