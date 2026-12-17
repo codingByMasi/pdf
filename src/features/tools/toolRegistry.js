@@ -110,6 +110,7 @@ export const toolScreens = {
   compoundCalc: lazyRetry(() => import('./compoundCalc/CompoundCalcTool.jsx')),
   simpleInterestCalc: lazyRetry(() => import('./simpleInterestCalc/SimpleInterestCalcTool.jsx')),
   gstCalc: lazyRetry(() => import('./gstCalc/GstCalcTool.jsx')),
+  incomeTaxCalc: lazyRetry(() => import('./incomeTaxCalc/IncomeTaxCalcTool.jsx')),
   fdCalc: lazyRetry(() => import('./fdCalc/FdCalcTool.jsx')),
   percentCalc: lazyRetry(() => import('./percentCalc/PercentCalcTool.jsx')),
   unitConvert: lazyRetry(() => import('./unitConvert/UnitConvertTool.jsx')),

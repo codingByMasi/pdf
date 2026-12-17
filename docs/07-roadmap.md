@@ -99,6 +99,7 @@ Every item must work fully in the browser, with no server and no upload.
 - [x] Date difference
 - [x] EMI / loan
 - [-] GST calculator: removed by the owner's choice.
+- [x] Income tax calculator, old vs new regime (slabs, rebate with marginal relief, surcharge, cess, old regime deductions, senior slabs)
 - [x] Percentage
 - [x] Unit converter
 - [x] Number to words (rupees)
@@ -197,5 +198,6 @@ Not built unless the owner asks.
 - [ ] Exam photo presets in Image to Exact Size (pick "Bank exam photo" and get 200 x 230, under 50 KB in one step)
 - [x] Rent receipt generator, item 1 of the Dec 15 reach list (rent receipts, marriage biodata, income tax old vs new, more exam photo pages, Aadhaar PDF password)
 - [x] Marriage biodata maker, item 2 of the Dec 15 reach list
+- [x] Income tax calculator old vs new regime (tax year 2026-27), item 3 of the Dec 15 reach list
 - [x] 200 KB guide: new title and description for the searches it already shows up for, and a section on photos to a PDF under 50 or 100 KB
 - [ ] Next languages: Portuguese (Brazil), then Bengali or Marathi, then Spanish and Indonesian
