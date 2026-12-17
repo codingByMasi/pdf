@@ -1,6 +1,7 @@
 # Changelog
 ## Fix: zero amounts no longer show as "₹-0"
 - The shared rupee formatter (calcKit/formatMoney.js) now shows an amount that rounds to zero from below as ₹0.00, not ₹-0.00. On the Income Tax Calculator the old regime "Other deductions" and "Rebate" rows showed "₹-0" when they were zero. The same fix covers the GST, EMI, SIP, FD, compound and simple interest calculators, the invoice maker and rent receipts. Tests added.
+- The Income Tax Calculator's step table now rounds an amount before it adds a minus sign, so a tiny negative shows as ₹0 and not "− ₹0" (taxMoney.js signed). Tests added.
 
 ## New tool: Income Tax Calculator, old vs new regime (2026-27)
 - New page /income-tax-calculator (English and Hindi) in Calculators: yearly income, salary tick (standard deduction ₹75,000 new, ₹50,000 old), age group for the old regime slabs, and old regime deductions (80C capped at ₹1,50,000, health insurance, HRA exemption, home loan interest capped at ₹2,00,000, own NPS capped at ₹50,000, others). Shows tax in both regimes, which saves more and by how much, monthly pay after tax for a salary, a step-by-step table and the tax in each slab. Links to the Rent Receipt Generator beside the HRA box.
