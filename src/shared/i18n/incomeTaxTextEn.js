@@ -15,7 +15,7 @@ export const incomeTaxTextEn = {
   "tool.incomeTaxCalc.faq4a": "Often closely, but not always. The calculator covers ordinary income at normal slab rates. It does not cover capital gains, lottery or other special-rate income, business income worked out on a presumptive basis, or farm income, and it assumes you live in India for tax purposes. Your return is the final word, so check it on the income tax e-filing site or with a tax adviser.",
   "tool.incomeTaxCalc.faq5q": "Do senior citizens get a bigger tax-free amount?",
   "tool.incomeTaxCalc.faq5a": "Only in the old regime. There, residents aged 60 to 79 pay no tax on the first ₹3,00,000 and residents aged 80 or more on the first ₹5,00,000, against ₹2,50,000 for everyone else. The new regime has the same slabs at every age, so the age choice changes only the old regime figure.",
-  "tool.incomeTaxCalc.seoTitle": "Income Tax Calculator 2026-27 – Old vs New Regime, Free (India)",
+  "tool.incomeTaxCalc.seoTitle": "Income Tax Calculator 2026-27 – Old vs New Regime",
   "tool.incomeTaxCalc.seoDesc": "Compare income tax for 2026-27 in the old and new regimes: slabs, 12 lakh rebate, standard deduction, 80C, HRA and cess. Free, no login, no upload.",
   "notice.taxEstimate": "This is an estimate to help you compare the two regimes, not tax advice. Check your final tax on the income tax e-filing site or with a tax adviser.",
   "itax.year": "Tax year {year} (income from 1 April 2026 to 31 March 2027), using the figures in force in December 2026.",

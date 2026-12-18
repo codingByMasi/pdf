@@ -1,5 +1,5 @@
 // The day the words of the tool, group and text pages last changed. Change it by hand when those words change, so search engines can trust the sitemap dates. Guides carry their own dates.
-export const PAGES_DATE = '2026-12-16';
+export const PAGES_DATE = '2026-12-18';
 // Pages that changed after PAGES_DATE, by kind and id. A new tool also adds a line to the home page and its group page.
 export const NEWER_DATES = { 'tool:incomeTaxCalc': '2026-12-17', 'home:home': '2026-12-17', 'hub:calc': '2026-12-17' };
 

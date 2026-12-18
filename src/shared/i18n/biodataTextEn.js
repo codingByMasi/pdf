@@ -15,7 +15,7 @@ export const biodataTextEn = {
   "tool.biodataMaker.faq4a": "No. The PDF is made inside your browser. Your details and photo are not uploaded, not saved on any server and are gone when you close the page. Keep a copy of the PDF if you want to change it later.",
   "tool.biodataMaker.faq5q": "Can I make the biodata in Hindi?",
   "tool.biodataMaker.faq5a": "Yes. Choose हिन्दी as the language inside the PDF and all the headings and labels are written in Hindi. You can type your details in Hindi, English or both, and the heading box lets you write your own title at the top.",
-  "tool.biodataMaker.seoTitle": "Marriage Biodata Maker – Free Biodata PDF with Photo (English & Hindi)",
+  "tool.biodataMaker.seoTitle": "Marriage Biodata Maker – Free PDF with Photo | PDF Shortener",
   "tool.biodataMaker.seoDesc": "Make a marriage biodata PDF with photo in English or Hindi. Personal, family and contact details on one A4 page. Free, works on phones, nothing uploaded.",
   "run.biodataMaker": "Make biodata PDF",
   "bio.intro": "Only the name is needed. Fill in what you are happy to share; any box you leave empty is left out of the PDF.",

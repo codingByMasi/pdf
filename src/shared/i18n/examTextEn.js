@@ -9,7 +9,7 @@ export const examTextEn = {
   "tool.examPhoto.faq1a": "No. Everything happens inside your browser. Your photo, signature and thumb impression never leave your device.",
   "tool.examPhoto.faq2q": "What if my exam is not in the list?",
   "tool.examPhoto.faq2a": "Choose Other size and type the width, height and KB range from your notice. The tool works the same way for any form.",
-  "tool.examPhoto.seoTitle": "Exam Photo and Signature Resizer – IBPS, SBI, NEET, JEE, UPSC, SSC",
+  "tool.examPhoto.seoTitle": "Exam Photo and Signature Resizer – SSC, IBPS, UPSC",
   "tool.examPhoto.seoDesc": "Resize your photo, signature, thumb impression and declaration to the exact pixels and KB for bank, NEET, JEE, UPSC, SSC and RRB forms. Free and private.",
   "run.examPhoto": "Make the file",
   "notice.exam": "Use only your own photo, signature and thumb impression. The sizes here come from exam notices checked in December 2026. Your exam's own notice always wins if it differs.",
