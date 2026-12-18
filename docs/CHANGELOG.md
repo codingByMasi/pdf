@@ -1,4 +1,9 @@
 # Changelog
+## SEO: shorter titles and fuller text on five thin tool pages
+- Page titles now keep the "| PDF Shortener" ending only when the whole title is 60 letters or fewer (was 70), so Google stops cutting them. Twelve long English titles were shortened (Marriage Biodata Maker, Income Tax Calculator, Rent Receipt Generator, Exam Photo Resizer and eight form-size guides). The title test now caps English titles at 60.
+- Two more text blocks (English and Hindi) for Stamp PDF, PDF Booklet Maker, PDF Pages per Sheet, Resize PDF Pages and Header and Footer (aboutMore11En/Hi.js).
+- Sitemap date for text-changed pages moved to 2026-12-18.
+
 ## Fix: zero amounts no longer show as "₹-0"
 - The shared rupee formatter (calcKit/formatMoney.js) now shows an amount that rounds to zero from below as ₹0.00, not ₹-0.00. On the Income Tax Calculator the old regime "Other deductions" and "Rebate" rows showed "₹-0" when they were zero. The same fix covers the GST, EMI, SIP, FD, compound and simple interest calculators, the invoice maker and rent receipts. Tests added.
 - The Income Tax Calculator's step table now rounds an amount before it adds a minus sign, so a tiny negative shows as ₹0 and not "− ₹0" (taxMoney.js signed). Tests added.

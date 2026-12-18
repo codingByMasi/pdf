@@ -32,7 +32,7 @@ for (const lang of ['en', 'hi']) {
       expect(new Set(list.map((i) => i.info.title)).size).toBe(total);
       expect(new Set(list.map((i) => i.info.description)).size).toBe(total);
       for (const { route, info } of list) {
-        expect(info.title.length, route.path).toBeLessThanOrEqual(70);
+        expect(info.title.length, route.path).toBeLessThanOrEqual(lang === 'en' ? 60 : 70);
         expect(info.description.length, route.path).toBeGreaterThanOrEqual(40);
         expect(info.description.length, route.path).toBeLessThanOrEqual(160);
         expect(info.body, route.path).toContain('<h1>');

@@ -15,8 +15,10 @@ import { aboutMore9En } from './aboutMore9En.js';
 import { aboutMore9Hi } from './aboutMore9Hi.js';
 import { aboutMore10En } from './aboutMore10En.js';
 import { aboutMore10Hi } from './aboutMore10Hi.js';
+import { aboutMore11En } from './aboutMore11En.js';
+import { aboutMore11Hi } from './aboutMore11Hi.js';
 
-const batches = [[aboutMore5En, aboutMore5Hi], [aboutMore6En, aboutMore6Hi], [aboutMore7En, aboutMore7Hi], [aboutMore8En, aboutMore8Hi], [aboutMore9En, aboutMore9Hi], [aboutMore10En, aboutMore10Hi]];
+const batches = [[aboutMore5En, aboutMore5Hi], [aboutMore6En, aboutMore6Hi], [aboutMore7En, aboutMore7Hi], [aboutMore8En, aboutMore8Hi], [aboutMore9En, aboutMore9Hi], [aboutMore10En, aboutMore10Hi], [aboutMore11En, aboutMore11Hi]];
 
 describe.each(batches.map((b, i) => [i + 6, ...b]))('tool texts, batch %i', (_n, eng, hin) => {
   it('has the same keys in both languages', () => {

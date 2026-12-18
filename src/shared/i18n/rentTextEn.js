@@ -9,7 +9,7 @@ export const rentTextEn = {
   "tool.rentReceipt.faq1a": "No. The receipts are made inside your browser. The names, address, rent and PAN you type stay on your device and are not kept after you leave the page.",
   "tool.rentReceipt.faq2q": "Does my landlord still need to sign?",
   "tool.rentReceipt.faq2a": "Yes. Each receipt has a line for the landlord's signature, and a box for a revenue stamp when rent above ₹5,000 is paid in cash. A receipt is your landlord's word that they were paid, so only your landlord should sign it.",
-  "tool.rentReceipt.seoTitle": "Rent Receipt Generator – Free Monthly Rent Receipts PDF for HRA",
+  "tool.rentReceipt.seoTitle": "Rent Receipt Generator – Free Receipts for HRA",
   "tool.rentReceipt.seoDesc": "Make monthly rent receipts for HRA in one PDF: amount in words, landlord PAN, rent changes and a revenue stamp box. Free, no login, nothing uploaded.",
   "run.rentReceipt": "Make rent receipts PDF",
   "notice.rent": "Make receipts only for rent that was really paid, and let your landlord sign them. A false rent receipt used to claim HRA can lead to extra tax, interest and a penalty.",

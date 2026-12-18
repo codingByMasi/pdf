@@ -19,6 +19,7 @@ import { aboutMore7En } from './aboutMore7En.js';
 import { aboutMore8En } from './aboutMore8En.js';
 import { aboutMore9En } from './aboutMore9En.js';
 import { aboutMore10En } from './aboutMore10En.js';
+import { aboutMore11En } from './aboutMore11En.js';
 import { examTextEn } from './examTextEn.js';
 import { rentTextEn } from './rentTextEn.js';
 import { incomeTaxTextEn } from './incomeTaxTextEn.js';
@@ -3125,6 +3126,7 @@ export const en = {
   ...aboutMore8En,
   ...aboutMore9En,
   ...aboutMore10En,
+  ...aboutMore11En,
   ...hubAboutEn,
   ...hubAbout3En,
   ...hubAbout4En,
